@@ -547,6 +547,7 @@ function petals(n){
 }
 /* ---------- paylaş ---------- */
 function svgImg(svg){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
+function wrapLines(ctx,t,maxW){const w=t.split(' ');const L=[];let line='';for(const word of w){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxW&&line){L.push(line);line=word}else line=test}L.push(line);return L}
 function wrapText(ctx,t,x,y,maxW,lh){const w=t.split(' ');let line='';for(const word of w){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=word}else line=test}ctx.fillText(line,x,y);return y}
 async function shareGarden(){
   const btn=document.getElementById('shareG');if(btn){btn.disabled=true;btn.textContent='Hazırlanıyor…'}
@@ -560,14 +561,18 @@ async function shareGarden(){
     x.fillStyle='#b8506b';x.font='700 44px Nunito, sans-serif';x.fillText('Namaz Bahçem',80,120);
     x.fillStyle='#3b272b';x.font='700 92px "Cormorant Garamond", Georgia, serif';x.fillText(S.name.slice(0,22),80,220);
     x.fillStyle='#7a5f64';x.font='600 40px Nunito, sans-serif';x.fillText(dayN+'. gün · '+done+' çiçek açtı · '+streak()+' günlük seri',80,290);
-    const cw=(W-160)/8,chh=cw*1.2,top=350;
+    let ay=AYET[(Math.max(dayN,1)-1)%AYET.length];if(ay[0].length>150)ay=AYET[5];
+    x.font='italic 500 40px "Cormorant Garamond", Georgia, serif';const vl=wrapLines(x,'“'+ay[0]+'”',W-160);
+    const footY=H-60,refY=footY-80,vStart=refY-44-(vl.length-1)*48;
+    const cw=(W-160)/8,top=350,chh=Math.min(cw*1.2,(vStart-60-top-40)/5);
     x.fillStyle='rgba(255,255,255,.55)';x.beginPath();if(x.roundRect)x.roundRect(60,top-20,W-120,chh*5+40,40);else x.rect(60,top-20,W-120,chh*5+40);x.fill();
+    const iw=Math.min(cw,chh/1.2),ox=(cw-iw)/2;
     const imgs=await Promise.all(ch.map((q,i)=>svgImg(q.k>t?'<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="14" ry="4" fill="none" stroke="#d9b9a6" stroke-dasharray="3 3"/></svg>':flower(stage(q.k),ci*40+i))));
-    imgs.forEach((im,i)=>{if(im)x.drawImage(im,80+(i%8)*cw,top+Math.floor(i/8)*chh,cw,chh)});
+    imgs.forEach((im,i)=>{if(im)x.drawImage(im,80+(i%8)*cw+ox,top+Math.floor(i/8)*chh,iw,iw*1.2)});
     x.fillStyle='#3b272b';x.font='italic 500 40px "Cormorant Garamond", Georgia, serif';
-    let ay=AYET[(Math.max(dayN,1)-1)%AYET.length];if(ay[0].length>150)ay=AYET[5];let y=wrapText(x,'“'+ay[0]+'”',80,top+chh*5+100,W-160,48);
-    x.fillStyle='#7a5f64';x.font='600 30px Nunito, sans-serif';x.fillText(ay[1],80,y+46);
-    x.fillStyle='#b8506b';x.font='800 40px Nunito, sans-serif';x.fillText('namazbahcesi.com',80,H-70);
+    vl.forEach((ln,i)=>x.fillText(ln,80,vStart+i*48));
+    x.fillStyle='#7a5f64';x.font='600 30px Nunito, sans-serif';x.fillText(ay[1],80,refY);
+    x.fillStyle='#b8506b';x.font='800 40px Nunito, sans-serif';x.fillText('namazbahcesi.com',80,footY);
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
     const file=new File([blob],'namaz-bahcem.png',{type:'image/png'});
     gc('bahce-paylasildi','Bahçe paylaşıldı',1);
