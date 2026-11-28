@@ -34,6 +34,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 - **Yedek kodu:** Ayarlar'da kopyala / geri yükle (base64 JSON). Telefon değişince veri bununla taşınır.
 - **iPhone notu:** Ana ekrana eklenen simge kendi hafızasını kullanır. Eski github.io simgeleri her açılışta yeni adrese yönlenir.
 - **Çevrimdışı ve veri tasarrufu (28 Kasım 2026, 1c):** Her bölümün kendi `sw.js`'i var (önbellek adları: `namaz-takibi-kok-vN`, `namaz-bahcem-kadin-vN`, `namaz-fidanim-vN`). **Her yayında ilgili sürüm numarası 1 artırılır.** Her sw yalnızca kendi önekli önbelleğini temizler. HTML ve CSS ağdan gelir (4 sn zaman aşımı, sonra telefondaki kopya). Değişmeyen dosyalar (woff2, png, jpg, svg, ico) ortak `namaz-statik-v1` önbelleğinden gelir (cache-first). **Bir görsel ya da yazı tipi değişirse dosyaya YENİ AD ver** (ya da üç sw.js'te `namaz-statik-vN` numarasını artır), yoksa telefonlar eskisini göstermeye devam eder. Önizleme sitesinde service worker kapalıdır; sw testi yerel sunucuda `/tmp/swt/measure.py` benzeri bir betikle yapılır.
+- **Güvenlik politikası (CSP, 28 Kasım 2026, 1d):** Her sayfada meta CSP var; sadece kendi site, gc.zgo.at (sayaç betiği), namazbahcem.goatcounter.com (sayım), api.web3forms.com (form) izinli. Sayfa içi betikler SHA-256 parmak iziyle izinli. **JavaScript her değiştiğinde `python3 araclar/csp.py` çalıştır; yayından önce `python3 araclar/csp.py --kontrol` GÜNCEL demeli** (yoksa sayfa boş kalır). Yeni bir dış adres eklenecekse `araclar/csp.py` içindeki politika da güncellenir. Referrer: strict-origin-when-cross-origin. Meta CSP ile çerçeveye gömme engellenemiyor (GitHub Pages sınırı; Cloudflare ile çözülür).
+- **Araçlar ve testler** depoda `araclar/` altında (siteye yüklenmez): bkz. `araclar/BENIOKU.md`.
 - **Eski Safari uyumu:** Kod ES2017'yi aşmamalı (`??` ve `?.` yasak). Kod blokları `(function(){ … })()` içinde olmalı, çıplak `{ … }` blok kullanılmamalı (iOS 16'da "Can't find variable" hatası veriyordu). Yüklenemezse sarı uyarı kutusu teknik hatayı gösterir.
 - **Sayaç olayları (GoatCounter):** Sayfalar kadin/… ve erkek/… önekiyle sayılır. Olaylar:
   - Kamp: kamp-basladi, gun-tamamlandi, tam-gun, kamp-bitti, bahce-tamamlandi, bahce-buyutuldu
@@ -77,7 +79,8 @@ Her çalışma oturumunun başında GoatCounter'a bakılır (giriş Kübra'da; p
 - [x] 28 Kasım 2026'da yayına alındı: yerel yazı tipleri, durak işaretli Diyanet sure metinleri, tek Arapça yazı tipi, Âyete'l-Kürsî ve Salli/Bârik Diyanet metni (sw kok v3, kadın v9, erkek v9).
 - [x] 28 Kasım 2026: SEO 1a (başlık/açıklama/WhatsApp kartı/JSON-LD; sw kok v4, kadın v10, erkek v10) ve 1b (sitemap, robots, 404, notlar siteden çıkarıldı) yayında.
 - [x] 28 Kasım 2026: Search Console doğrulandı, sitemap gönderildi (ilk gün "Getirilemedi" görünüyordu, birkaç gün içinde tekrar bakılacak). 1c veri tasarrufu yayında (sw kok v5, kadın v11, erkek v11).
-- [ ] SEO sıradakiler: 1d güvenlik etiketleri (CSP meta, referrer), 2. aşama dualar/sureler/rehber/tesbihat için ayrı statik sayfalar, isteğe bağlı İngilizce tanıtım sayfası, isteğe bağlı notları gizli depoya taşımak.
+- [x] 28 Kasım 2026: 1d güvenlik etiketleri ve Bahçem "Sünnetler ve vitir" yüzdesi düzeltmesi (9 yerine gerçek kalem sayısı, 8) yayında (sw kok v7, kadın v13, erkek v13).
+- [ ] SEO sıradakiler: 2. aşama dualar/sureler/rehber/tesbihat için ayrı statik sayfalar, isteğe bağlı İngilizce tanıtım sayfası, isteğe bağlı notları gizli depoya taşımak.
 - [ ] Kunut dualarına Diyanet portalındaki gibi durak işaretleri eklensin mi? Kübra karar verecek.
 - [x] GitHub "Enforce HTTPS" açık (28 Kasım 2026 kontrol edildi: http ve www adresleri https://namazbahcesi.com adresine yönleniyor).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
