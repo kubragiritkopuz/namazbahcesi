@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light only">
+<title>Namaz Bahçesi · Taşınıyor</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f1e9;color:#2e2a26;font:17px/1.5 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+a{color:#b8506b;font-weight:700}
+</style>
+</head>
+<body>
+<p id="m">Bahçen yeni adresine taşınıyor…</p>
+<script>
+/* Eski adresten (github.io) gelen işaretlemeleri bu adrese aktarır.
+   Veri adresin # kısmında gelir; # kısmı hiçbir sunucuya gönderilmez. */
+(function(){
+  function dec(h){
+    try{return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h)))))}catch(e){return null}
+  }
+  function valid(o){
+    return o&&typeof o==='object'&&typeof o.start==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(o.start)&&o.days&&typeof o.days==='object';
+  }
+  function clean(o){
+    var out={name:String(o.name||'').slice(0,30),start:o.start,days:{}};
+    for(var d in o.days){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;
+      var src=o.days[d],dst={};
+      if(!src||typeof src!=='object')continue;
+      for(var k in src){if(/^[a-z0-9_]{1,12}$/.test(k)&&src[k])dst[k]=1}
+      out.days[d]=dst;
+    }
+    return out;
+  }
+  function merge(key,inc){
+    if(!valid(inc))return;
+    inc=clean(inc);
+    var ex=null;
+    try{ex=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+    if(!valid(ex)){localStorage.setItem(key,JSON.stringify(inc));return}
+    for(var d in inc.days){
+      var a=ex.days[d]||{},b=inc.days[d];
+      for(var k in b){if(!a[k])a[k]=b[k]}
+      ex.days[d]=a;
+    }
+    if(!ex.name)ex.name=inc.name;
+    localStorage.setItem(key,JSON.stringify(ex));
+  }
+  var p=dec(location.hash.slice(1))||{};
+  var to=String(p.to||'index.html');
+  if(!/^(index\.html(#sec)?|(kadin|erkek)\/index\.html(#[a-z0-9\-]*)?)$/.test(to))to='index.html';
+  try{
+    if(!localStorage.getItem('namazTasindi')){
+      merge('namazBahcem40_v1',p.b);
+      merge('namazFidanim40_v1',p.f);
+      if((p.s==='kadin'||p.s==='erkek')&&!localStorage.getItem('namazSecim'))localStorage.setItem('namazSecim',p.s);
+      if(p.b||p.f)localStorage.setItem('namazTasindi',String(Date.now()));
+    }
+  }catch(e){}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  location.replace(to);
+  setTimeout(function(){document.getElementById('m').innerHTML='Yönlendirme olmadıysa <a href="'+to.replace(/"/g,'')+'">buraya dokun</a>.'},2500);
+})();
+</script>
+</body>
+</html>
