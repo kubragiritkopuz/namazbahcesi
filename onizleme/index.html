@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-QXUQKgsAR3JHuJU1iU2/JXcnT3ISOGXi0pZGDjO//Mg=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-b8fzAPNUr1f6shltFw4VPZJZfUr3zJ8RbTq7TfehORA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -116,8 +118,9 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,9vw,48px)
 <body>
 <div id="onizRib" style="position:sticky;top:0;z-index:50;background:#2e2a26;color:#fff;font:700 13px system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px">
 <span>ÖNİZLEME · gerçek verilerin etkilenmez</span>
-<button type="button" onclick="try{Object.keys(localStorage).filter(function(k){return k.indexOf('oniz_')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};location.href='/onizleme/index.html?r='+Date.now()+'#sec'" style="background:#fff;color:#2e2a26;border:0;border-radius:999px;font:800 12px system-ui;padding:6px 12px;min-height:32px">Sıfırla</button>
+<button type="button" id="onizSifirla" style="background:#fff;color:#2e2a26;border:0;border-radius:999px;font:800 12px system-ui;padding:6px 12px;min-height:32px">Sıfırla</button>
 </div>
+<script>document.getElementById('onizSifirla').addEventListener('click',function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf('oniz_')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};location.href='/onizleme/index.html?r='+Date.now()+'#sec'})</script>
 <h1>Günlük Namaz Takibi</h1>
 <p class="purpose"><b>Namaz Bahçesi</b>, beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için hazırlanmış günlük takip uygulamasıdır.</p>
 <p class="lead">Kıldığın her vakti işaretle; her gün bahçende bir çiçek açsın ya da fidanlığında bir ağaç büyüsün. Başlamak için kendine uygun olanı seç.</p>
