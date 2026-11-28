@@ -21,7 +21,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 | Alan adı ve DNS | turkticaret.net | 4 A kaydı (185.199.108–111.153), www → kubragiritkopuz.github.io CNAME. DNS koruması açık (güvenlik sorusu ister). |
 | İstatistik | https://namazbahcem.goatcounter.com | Çerezsiz, kimliksiz sayaç |
 | İletişim formu | Web3Forms, form "Namaz Bahçesi - Bize Ulaşın" | Mesajlar namazbahcesi@gmail.com adresine gelir. Ücretsiz: ayda 250 mesaj. Erişim anahtarı kodda (herkese açık olması sorun değil). |
-| Metin listesi | Masaüstü › Namaz Bahçesi › Namaz Bahçesi Metinler.xlsx | Günün ayetleri ve bütün motivasyon cümleleri |
+| Metin listesi | Masaüstü › Namaz Bahçesi › Namaz Bahçesi Metinler.xlsx | Günün ayetleri, bütün motivasyon cümleleri ve tanıtım ekranı metinleri |
 | Test sürümü | https://namazbahcesi.com/onizleme/ | Ayrı veri (oniz_ önekli), sayaç yok, noindex, "Sıfırla" düğmesi var |
 | Tasarım yönleri | Claude Design tuvali: "Namaz Bahçesi – Tasarım Yönleri" | A Çini Bahçesi, B Suluboya Defter, C Gece ve Hilal. Karar sonraya bırakıldı. |
 
@@ -38,7 +38,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
   - Kamp: kamp-basladi, gun-tamamlandi, tam-gun, kamp-bitti, bahce-tamamlandi, bahce-buyutuldu
   - Kullanım: mesaj-gonderildi, yedek-alindi, yeni-kamp, secim-kadin, secim-erkek
   - Günlük aktiflik: aktif, aktif-gun-N, aktif-bitti, aktif-ozel-gun
-  - Yayın bekleyen: tanitim-bitti, tanitim-atlandi, bahce-paylasildi
+  - Tanıtım ve paylaşım: tanitim-bitti, tanitim-atlandi, bahce-paylasildi
 - Tek kullanıcıyı izleyen kimlik numarası **kullanılmaz** (gizlilik sözü).
 
 ## 4. İçerik kararları
@@ -48,6 +48,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 - Erkek versiyonunda cuma günü öğle kartı "Cuma · cemaatle" olur (4+2+4). Kadın versiyonunda "Özel gün" düğmesi var: seriyi bozmaz, kamp bir gün uzar.
 - Günün ayetleri Kübra'nın verdiği meal metinleridir (10 ayet, sırayla döner). Paylaşım görselinde 150 karakteri aşanların yerine İnşirâh 5 kullanılır.
 - Sadece açık tema (koyu tema kaldırıldı).
+- İlk açılışta 4 tanıtım ekranı çıkar (Atla düğmesi var). 5 vakit farz ya da 40 rekat tamamlanınca yaprak yağmuru olur. Bahçem/Fidanlığım sayfasında "paylaş" düğmesi 1080×1350 görsel üretir.
+- Telefonuna Kaydet sayfasında WhatsApp bölümü yok (kaldırıldı).
 - Arapça metinler ve erkek duruşları bir hocaya kontrol ettirilmeli (açık iş).
 
 ## 5. Çalışma kuralları (Kübra'nın tercihleri)
@@ -59,9 +61,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 6. Yanıtlar Türkçe ve sade olmalı. Yapılan iş ve ne yapacağı adım adım anlatılmalı.
 
 ## 6. Bekleyen işler (28 Kasım 2026)
-- [ ] **Yayın bekliyor (`onizleme` dalında):** Tanıtım ekranları (4 ekran, Atla), 5 vakit tamamlanınca yaprak yağmuru, "Bahçemi/Fidanlığımı paylaş" görseli (1080×1350), erkek versiyonu ek düzeltmeleri. Test adresi: /onizleme/
+- [x] 28 Kasım 2026'da yayına alındı: tanıtım ekranları, yaprak yağmuru, bahçe paylaşma görseli, erkek versiyonu düzeltmeleri, WhatsApp bölümünün kaldırılması (sw v7).
 - [ ] GitHub'da "Enforce HTTPS" kutusunu işaretle (sertifika hazır olunca).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
 - [ ] Arapça metinleri ve erkek duruşlarını bir hocaya kontrol ettir.
-- [ ] Tanıtım yayına girince metinlerini Excel'e ekle.
 - [ ] Fikir aşamasında: haftalık özet, uygulamaya (App Store / Play) dönüştürme. Bunun için gizlilik ve destek sayfaları gerekecek.
