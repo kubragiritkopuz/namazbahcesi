@@ -23,7 +23,7 @@ with sync_playwright() as p:
         for v in ['bahce','rehber','dualar','ayarlar','kurulum','bugun']:
             pg.evaluate(f"location.hash='#{v}'");pg.wait_for_timeout(300)
         pg.evaluate("location.hash='#dualar'");pg.wait_for_timeout(300)
-        for nm in ['Sureler','Tesbihat']:
+        for nm in ['Sûreler','Tesbihat']:
             pg.get_by_role('button',name=nm).click();pg.wait_for_timeout(500)
         pg.evaluate("location.hash='#bahce'");pg.wait_for_timeout(300)
         btn=pg.locator('#shareG')
