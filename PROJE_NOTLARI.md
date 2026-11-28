@@ -49,7 +49,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 - Günün ayetleri Kübra'nın verdiği meal metinleridir (10 ayet, sırayla döner). Paylaşım görselinde 150 karakteri aşanların yerine İnşirâh 5 kullanılır.
 - Sadece açık tema (koyu tema kaldırıldı).
 - İlk açılışta 4 tanıtım ekranı çıkar (Atla düğmesi var). 5 vakit farz ya da 40 rekat tamamlanınca yaprak yağmuru olur. Bahçem/Fidanlığım sayfasında "paylaş" düğmesi 1080×1350 görsel üretir.
-- Telefonuna Kaydet sayfasında WhatsApp bölümü yok (kaldırıldı).
+- Telefonuna Kaydet sayfasında WhatsApp bölümü yok (kaldırıldı). iPhone adımları yeni Safari'ye göre (≡ → Paylaş → Daha Fazla → Ana Ekrana Ekle), Android adımları Chrome 150'ye göre (⋮ → "Yükle ve kısayol oluştur" → Yükle → Yükle). Her bölümde "Resimli anlatımı göster" linki var: `ana-ekran-iphone.jpg` (pembe) ve `ana-ekran-android.jpg` (yeşil), iki versiyonda da aynı görseller. Kaynak PNG'ler masaüstündeki klasörde. iOS ya da Chrome menüsü değişirse metin ve görsel birlikte güncellenir.
 - Arapça metinler ve erkek duruşları bir hocaya kontrol ettirilmeli (açık iş).
 
 ## 5. Çalışma kuralları (Kübra'nın tercihleri)
@@ -60,8 +60,9 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 5. Metin ya da ayet değişince **Namaz Bahçesi Metinler.xlsx** de güncellenir.
 6. Yanıtlar Türkçe ve sade olmalı. Yapılan iş ve ne yapacağı adım adım anlatılmalı.
 
-## 6. Bekleyen işler (28 Kasım 2026)
+## 6. Bekleyen işler (28 Kasım 2026, akşam)
 - [x] 28 Kasım 2026'da yayına alındı: tanıtım ekranları, yaprak yağmuru, bahçe paylaşma görseli, erkek versiyonu düzeltmeleri, WhatsApp bölümünün kaldırılması (sw v7).
+- [x] 28 Kasım 2026'da yayına alındı: resimli ana ekrana ekleme anlatımı, güncel iPhone/Android adımları (sw v8).
 - [ ] GitHub'da "Enforce HTTPS" kutusunu işaretle (sertifika hazır olunca).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
 - [ ] Arapça metinleri ve erkek duruşlarını bir hocaya kontrol ettir.
