@@ -67,7 +67,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 - [x] 28 Kasım 2026'da yayına alındı: resimli ana ekrana ekleme anlatımı, güncel iPhone/Android adımları (sw v8).
 - [x] 28 Kasım 2026'da yayına alındı: yerel yazı tipleri, durak işaretli Diyanet sure metinleri, tek Arapça yazı tipi, Âyete'l-Kürsî ve Salli/Bârik Diyanet metni (sw kok v3, kadın v9, erkek v9).
 - [ ] Kunut dualarına Diyanet portalındaki gibi durak işaretleri eklensin mi? Kübra karar verecek.
-- [ ] GitHub'da "Enforce HTTPS" kutusunu işaretle (sertifika hazır olunca).
+- [x] GitHub "Enforce HTTPS" açık (28 Kasım 2026 kontrol edildi: http ve www adresleri https://namazbahcesi.com adresine yönleniyor).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
 - [ ] Arapça metinleri ve erkek duruşlarını bir hocaya kontrol ettir.
 - [ ] Fikir aşamasında: haftalık özet, uygulamaya (App Store / Play) dönüştürme. Bunun için gizlilik ve destek sayfaları gerekecek.
