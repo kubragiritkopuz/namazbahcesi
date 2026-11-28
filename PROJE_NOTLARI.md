@@ -51,6 +51,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 - Günün ayetleri Kübra'nın verdiği meal metinleridir (10 ayet, sırayla döner). Paylaşım görselinde 150 karakteri aşanların yerine İnşirâh 5 kullanılır.
 - Sadece açık tema (koyu tema kaldırıldı).
 - İlk açılışta 4 tanıtım ekranı çıkar (Atla düğmesi var). 5 vakit farz ya da 40 rekat tamamlanınca yaprak yağmuru olur. Bahçem/Fidanlığım sayfasında "paylaş" düğmesi 1080×1350 görsel üretir.
+- **SEO (28 Kasım 2026):** Her sayfada başlık, açıklama, canonical, Open Graph (WhatsApp kartı: og-genel.jpg, og-kadin.jpg, og-erkek.jpg, 1200×630) ve JSON-LD (WebApplication) var. `sitemap.xml` (3 adres + görseller) ve `robots.txt` (/onizleme/ ve /tasi.html taranmaz) kökte. **Sayfa içeriği ya da başlık/açıklama önemli ölçüde değişen her yayında sitemap.xml'deki ilgili `<lastmod>` tarihini güncelle** (küçük düzeltmelerde değiştirme). `404.html` özel hata sayfası. `_config.yml` PROJE_NOTLARI.md'yi siteden hariç tutar (depo yine herkese açık; notlara şifre/gizli bilgi yazılmaz). Hedef aramalar: "namaz takip uygulaması", "günlük namaz takibi", "namazdan sonra okunan dualar", "tesbihat zikirmatik" gibi uzun ifadeler; meta keywords kullanılmaz.
 - Telefonuna Kaydet sayfasında WhatsApp bölümü yok (kaldırıldı). iPhone adımları yeni Safari'ye göre (≡ → Paylaş → Daha Fazla → Ana Ekrana Ekle), Android adımları Chrome 150'ye göre (⋮ → "Yükle ve kısayol oluştur" → Yükle → Yükle). Her bölümde "Resimli anlatımı göster" linki var: `ana-ekran-iphone.jpg` (pembe) ve `ana-ekran-android.jpg` (yeşil), iki versiyonda da aynı görseller. Kaynak PNG'ler masaüstündeki klasörde. iOS ya da Chrome menüsü değişirse metin ve görsel birlikte güncellenir.
 - Arapça metinler ve erkek duruşları bir hocaya kontrol ettirilmeli (açık iş).
 
@@ -73,6 +74,8 @@ Her çalışma oturumunun başında GoatCounter'a bakılır (giriş Kübra'da; p
 - [x] 28 Kasım 2026'da yayına alındı: tanıtım ekranları, yaprak yağmuru, bahçe paylaşma görseli, erkek versiyonu düzeltmeleri, WhatsApp bölümünün kaldırılması (sw v7).
 - [x] 28 Kasım 2026'da yayına alındı: resimli ana ekrana ekleme anlatımı, güncel iPhone/Android adımları (sw v8).
 - [x] 28 Kasım 2026'da yayına alındı: yerel yazı tipleri, durak işaretli Diyanet sure metinleri, tek Arapça yazı tipi, Âyete'l-Kürsî ve Salli/Bârik Diyanet metni (sw kok v3, kadın v9, erkek v9).
+- [x] 28 Kasım 2026: SEO 1a (başlık/açıklama/WhatsApp kartı/JSON-LD; sw kok v4, kadın v10, erkek v10) ve 1b (sitemap, robots, 404, notlar siteden çıkarıldı) yayında.
+- [ ] SEO sıradakiler: Google Search Console doğrulaması + sitemap gönderimi (Kübra), 1c veri tasarrufu (service worker önbellek stratejisi), 1d güvenlik etiketleri (CSP meta, referrer), 2. aşama dualar/sureler/rehber/tesbihat için ayrı statik sayfalar, isteğe bağlı İngilizce tanıtım sayfası, isteğe bağlı notları gizli depoya taşımak.
 - [ ] Kunut dualarına Diyanet portalındaki gibi durak işaretleri eklensin mi? Kübra karar verecek.
 - [x] GitHub "Enforce HTTPS" açık (28 Kasım 2026 kontrol edildi: http ve www adresleri https://namazbahcesi.com adresine yönleniyor).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
