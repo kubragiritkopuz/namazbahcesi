@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-GRaa+lKt1GKkZF4RWc5vGlGF0I38uDJTsk1hDp3i8y8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-GRaa+lKt1GKkZF4RWc5vGlGF0I38uDJTsk1hDp3i8y8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -224,11 +224,6 @@ a[href^="#"],.zbtn,.chip{-webkit-touch-callout:none}.nav a,.zbtn{-webkit-user-se
 </style>
 </head>
 <body>
-<div id="onizRib" style="position:sticky;top:0;z-index:50;background:#2e2a26;color:#fff;font:700 13px system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px">
-<span>ÖNİZLEME · gerçek verilerin etkilenmez</span>
-<button type="button" id="onizSifirla" style="background:#fff;color:#2e2a26;border:0;border-radius:999px;font:800 12px system-ui;padding:6px 12px;min-height:32px">Sıfırla</button>
-</div>
-<script>document.getElementById('onizSifirla').addEventListener('click',function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf('oniz_')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};location.href='/onizleme/index.html?r='+Date.now()+'#sec'})</script>
 <script>
 window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.push((e.message||'?')+' · satır '+(e.lineno||'?')+':'+(e.colno||'?'))}catch(x){}});window.addEventListener('load',function(){setTimeout(function(){if(!window.__appOk){var m=document.getElementById('jsErr');if(m){m.style.display='block';var d=document.createElement('small');d.style.display='block';d.style.marginTop='8px';d.style.fontSize='12px';d.style.wordBreak='break-word';d.textContent='Teknik bilgi: '+(window.__errs.length?window.__errs.slice(0,3).join(' | '):'hata mesajı yok')+' · '+navigator.userAgent;m.appendChild(d)}}},300)});
 </script>
@@ -354,6 +349,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 <!-- AYARLAR -->
 <section class="view" id="v-ayarlar" aria-label="Ayarlar">
   <div id="ayarDyn"></div>
+  <div class="card" id="onizKart"><h3>Önizleme sürümü</h3><p class="small muted">Bu test sürümüdür; buradaki işaretlemeler gerçek uygulamadaki verilerini etkilemez. Testi baştan almak için sıfırla: tanıtım ve kurulum yeniden açılır.</p><button class="btn ghost" type="button" id="onizSifirla">Önizlemeyi sıfırla</button></div><script>document.getElementById('onizSifirla').addEventListener('click',function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf('oniz_')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};location.href='/onizleme/index.html?r='+Date.now()+'#sec'})</script>
   <div class="card" id="kaynaklar"><h3>Kaynaklar ve gizlilik</h3>
     <ul class="src">
       <li><b>Diyanet İşleri Başkanlığı, Namaz İlmihali</b>: namazın şartları, rükünleri, kılınışı, rekat sayıları, vitir ve kadınlara özel duruşlar.<br><a href="https://namaz.diyanet.gov.tr" target="_blank" rel="noopener">namaz.diyanet.gov.tr</a></li>
