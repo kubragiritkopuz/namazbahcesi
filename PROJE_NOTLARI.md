@@ -33,7 +33,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
   - `namazSecim`, `namazTanitim_kadin/erkek`, `namazAktif_kadin/erkek`, `namazTasindi`
 - **Yedek kodu:** Ayarlar'da kopyala / geri yükle (base64 JSON). Telefon değişince veri bununla taşınır.
 - **iPhone notu:** Ana ekrana eklenen simge kendi hafızasını kullanır. Eski github.io simgeleri her açılışta yeni adrese yönlenir.
-- **Çevrimdışı:** Her bölümün kendi `sw.js`'i var (önbellek adları: `namaz-takibi-kok-vN`, `namaz-bahcem-kadin-vN`, `namaz-fidanim-vN`). **Her yayında ilgili sürüm numarası 1 artırılır.** Her sw yalnızca kendi önekli önbelleğini temizler.
+- **Çevrimdışı ve veri tasarrufu (28 Kasım 2026, 1c):** Her bölümün kendi `sw.js`'i var (önbellek adları: `namaz-takibi-kok-vN`, `namaz-bahcem-kadin-vN`, `namaz-fidanim-vN`). **Her yayında ilgili sürüm numarası 1 artırılır.** Her sw yalnızca kendi önekli önbelleğini temizler. HTML ve CSS ağdan gelir (4 sn zaman aşımı, sonra telefondaki kopya). Değişmeyen dosyalar (woff2, png, jpg, svg, ico) ortak `namaz-statik-v1` önbelleğinden gelir (cache-first). **Bir görsel ya da yazı tipi değişirse dosyaya YENİ AD ver** (ya da üç sw.js'te `namaz-statik-vN` numarasını artır), yoksa telefonlar eskisini göstermeye devam eder. Önizleme sitesinde service worker kapalıdır; sw testi yerel sunucuda `/tmp/swt/measure.py` benzeri bir betikle yapılır.
 - **Eski Safari uyumu:** Kod ES2017'yi aşmamalı (`??` ve `?.` yasak). Kod blokları `(function(){ … })()` içinde olmalı, çıplak `{ … }` blok kullanılmamalı (iOS 16'da "Can't find variable" hatası veriyordu). Yüklenemezse sarı uyarı kutusu teknik hatayı gösterir.
 - **Sayaç olayları (GoatCounter):** Sayfalar kadin/… ve erkek/… önekiyle sayılır. Olaylar:
   - Kamp: kamp-basladi, gun-tamamlandi, tam-gun, kamp-bitti, bahce-tamamlandi, bahce-buyutuldu
@@ -76,7 +76,8 @@ Her çalışma oturumunun başında GoatCounter'a bakılır (giriş Kübra'da; p
 - [x] 28 Kasım 2026'da yayına alındı: resimli ana ekrana ekleme anlatımı, güncel iPhone/Android adımları (sw v8).
 - [x] 28 Kasım 2026'da yayına alındı: yerel yazı tipleri, durak işaretli Diyanet sure metinleri, tek Arapça yazı tipi, Âyete'l-Kürsî ve Salli/Bârik Diyanet metni (sw kok v3, kadın v9, erkek v9).
 - [x] 28 Kasım 2026: SEO 1a (başlık/açıklama/WhatsApp kartı/JSON-LD; sw kok v4, kadın v10, erkek v10) ve 1b (sitemap, robots, 404, notlar siteden çıkarıldı) yayında.
-- [ ] SEO sıradakiler: Google Search Console doğrulaması + sitemap gönderimi (Kübra), 1c veri tasarrufu (service worker önbellek stratejisi), 1d güvenlik etiketleri (CSP meta, referrer), 2. aşama dualar/sureler/rehber/tesbihat için ayrı statik sayfalar, isteğe bağlı İngilizce tanıtım sayfası, isteğe bağlı notları gizli depoya taşımak.
+- [x] 28 Kasım 2026: Search Console doğrulandı, sitemap gönderildi (ilk gün "Getirilemedi" görünüyordu, birkaç gün içinde tekrar bakılacak). 1c veri tasarrufu yayında (sw kok v5, kadın v11, erkek v11).
+- [ ] SEO sıradakiler: 1d güvenlik etiketleri (CSP meta, referrer), 2. aşama dualar/sureler/rehber/tesbihat için ayrı statik sayfalar, isteğe bağlı İngilizce tanıtım sayfası, isteğe bağlı notları gizli depoya taşımak.
 - [ ] Kunut dualarına Diyanet portalındaki gibi durak işaretleri eklensin mi? Kübra karar verecek.
 - [x] GitHub "Enforce HTTPS" açık (28 Kasım 2026 kontrol edildi: http ve www adresleri https://namazbahcesi.com adresine yönleniyor).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
