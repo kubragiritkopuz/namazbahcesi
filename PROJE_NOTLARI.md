@@ -44,6 +44,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 ## 4. İçerik kararları
 - Fıkıh: Hanefi mezhebi. Kaynaklar: Diyanet Namaz İlmihali, İlmihal I, Diyanet Kur'an Meali, Din İşleri Yüksek Kurulu. Kaynaklar Ayarlar sayfasının altında.
 - Dualar (9), sureler (Fâtiha + Fil'den Nâs'a 10 sure), tesbihat ve zikirmatik var. Mealler Diyanet esas alınarak sadeleştirildi.
+- **Arapça metin kaynakları:** Sureler ve Âyete'l-Kürsî, Diyanet Kur'an-ı Kerim Portalı'ndaki mushaf metninin birebir aynısı, durak işaretleri dahil (kuran.diyanet.gov.tr/kuran?page=0, 41, 601–604; karakter karakter karşılaştırıldı). Dualar Diyanet Namaz Portalı → Sureler ve Dualar → "Dualar (Hanefilere Göre)" ile kelime kelime aynı; Salli ve Bârik portal yazımıyla karakter karakter aynı. Sübhâneke'ye "ve celle senâük" eklenmedi (Kübra'nın kararı). Diyanet'te karşılığı bulunamayanlar: Eûzü ve tesbihat cümleleri (İstiğfar, Allâhümme ente's-selâm, Sübhânallâh/Elhamdülillâh/Allâhu ekber, Tevhid), hoca kontrolünde bakılmalı. Diyanet Kur'an sitesi metni sayfa açıldıktan sonra yüklüyor; metin tarayıcıdan okunuyor (API şifreli).
+- **Yazı tipleri** kendi sitemizde: `/fonts/` (Nunito, Cormorant Garamond, Amiri, Noto Naskh Arabic; hepsi SIL OFL, lisans `fonts/OFL.txt`). Google Fonts kullanılmıyor, uygulama dış sunucuya bağlanmıyor (sayaç ve iletişim formu hariç). Bütün Arapça metinler Noto Naskh Arabic ile, sadece ayet numaraları (﴿١﴾) Amiri ile gösteriliyor. Amiri, Türk mushafındaki bazı durak işaretlerini (ؕ, ࣕ, 𐻾, 𐻿) göstermediği için değiştirildi.
 - Rekatlar: Sabah 4 · Öğle 10 · İkindi 8 · Akşam 5 · Yatsı 13 = 40.
 - Erkek versiyonunda cuma günü öğle kartı "Cuma · cemaatle" olur (4+2+4). Kadın versiyonunda "Özel gün" düğmesi var: seriyi bozmaz, kamp bir gün uzar.
 - Günün ayetleri Kübra'nın verdiği meal metinleridir (10 ayet, sırayla döner). Paylaşım görselinde 150 karakteri aşanların yerine İnşirâh 5 kullanılır.
@@ -63,6 +65,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 ## 6. Bekleyen işler (28 Kasım 2026, akşam)
 - [x] 28 Kasım 2026'da yayına alındı: tanıtım ekranları, yaprak yağmuru, bahçe paylaşma görseli, erkek versiyonu düzeltmeleri, WhatsApp bölümünün kaldırılması (sw v7).
 - [x] 28 Kasım 2026'da yayına alındı: resimli ana ekrana ekleme anlatımı, güncel iPhone/Android adımları (sw v8).
+- [x] 28 Kasım 2026'da yayına alındı: yerel yazı tipleri, durak işaretli Diyanet sure metinleri, tek Arapça yazı tipi, Âyete'l-Kürsî ve Salli/Bârik Diyanet metni (sw kok v3, kadın v9, erkek v9).
+- [ ] Kunut dualarına Diyanet portalındaki gibi durak işaretleri eklensin mi? Kübra karar verecek.
 - [ ] GitHub'da "Enforce HTTPS" kutusunu işaretle (sertifika hazır olunca).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
 - [ ] Arapça metinleri ve erkek duruşlarını bir hocaya kontrol ettir.
