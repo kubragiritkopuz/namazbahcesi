@@ -23,7 +23,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 | İstatistik | https://namazbahcem.goatcounter.com | Çerezsiz, kimliksiz sayaç |
 | İletişim formu | Web3Forms, form "Namaz Bahçesi - Bize Ulaşın" | Mesajlar namazbahcesi@gmail.com adresine gelir. Ücretsiz: ayda 250 mesaj. Erişim anahtarı kodda (herkese açık olması sorun değil). |
 | Metin listesi | Masaüstü › Namaz Bahçesi › Namaz Bahçesi Metinler.xlsx | Günün ayetleri, bütün motivasyon cümleleri ve tanıtım ekranı metinleri |
-| Test sürümü | https://namazbahcesi.com/onizleme/ | Ayrı veri (oniz_ önekli), sayaç yok, noindex, "Sıfırla" düğmesi var |
+| Test sürümü | https://namazbahcesi.com/onizleme/ | Ayrı veri (oniz_ önekli), sayaç yok, noindex. Üstte şerit yok; sıfırlama Ayarlar'daki "Önizleme sürümü" kartında ("Önizlemeyi sıfırla"), seçim ekranında altta küçük "Sıfırla" linki. `araclar/onizleme_uret.py` ile üretilir. |
 | Tasarım yönleri | Claude Design tuvali: "Namaz Bahçesi – Tasarım Yönleri" | A Çini Bahçesi, B Suluboya Defter, C Gece ve Hilal. Karar sonraya bırakıldı. |
 
 ## 3. Teknik yapı
