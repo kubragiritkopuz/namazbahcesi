@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) ayarı: bu dosyalar siteye konmaz, sadece depoda durur.
+exclude:
+  - PROJE_NOTLARI.md
+  - README.md

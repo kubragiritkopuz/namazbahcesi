@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /onizleme/
+Disallow: /tasi.html
+
+Sitemap: https://namazbahcesi.com/sitemap.xml

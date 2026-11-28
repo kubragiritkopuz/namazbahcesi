@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://namazbahcesi.com/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <image:image><image:loc>https://namazbahcesi.com/og-genel.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://namazbahcesi.com/kadin/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <image:image><image:loc>https://namazbahcesi.com/og-kadin.jpg</image:loc></image:image>
+    <image:image><image:loc>https://namazbahcesi.com/kadin/ana-ekran-iphone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://namazbahcesi.com/kadin/ana-ekran-android.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://namazbahcesi.com/erkek/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <image:image><image:loc>https://namazbahcesi.com/og-erkek.jpg</image:loc></image:image>
+    <image:image><image:loc>https://namazbahcesi.com/erkek/ana-ekran-iphone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://namazbahcesi.com/erkek/ana-ekran-android.jpg</image:loc></image:image>
+  </url>
+</urlset>
