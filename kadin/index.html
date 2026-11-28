@@ -85,6 +85,8 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .slot{aspect-ratio:3/4;display:grid;place-items:end center;position:relative}
 .slot svg{width:100%;height:100%}
 .slot b{position:absolute;top:0;left:2px;font-size:10px;color:var(--soft);font-weight:700}
+.gsec{margin:0 0 14px}.ghead{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 6px}.ghead b{font-family:"Cormorant Garamond",serif;font-size:22px}.ghead span{font-weight:800;color:var(--rose)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.badges span{font-size:13px;font-weight:800;color:#fff;background:var(--rose);border-radius:999px;padding:4px 12px}
 .slot.today{background:var(--blush);border-radius:10px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:4px}.legend svg{width:22px;height:26px}
@@ -438,7 +440,8 @@ const D=k=>(S.days[k]||{});
 const fc=k=>VAKIT.filter(v=>D(k)[v.id+'_f']).length;
 const rk=k=>{let r=0;VAKIT.forEach(v=>v.p.forEach(p=>{if(D(k)[v.id+'_'+p[0]])r+=p[2]}));return r};
 function stage(k){const d=D(k);if(d.ozel)return 'oz';const f=fc(k),r=rk(k);if(r===40)return 4;if(f===5)return 3;if(f>=3)return 2;if(r>0)return 1;return 0}
-function camp(){const out=[];let k=S.start,n=0,i=0;while(n<40&&i<400){const oz=!!D(k).ozel;if(!oz)n++;out.push({k,oz,n:oz?0:n});k=addD(k,1);i++}return out}
+const L=()=>Math.max(40,Math.min(4000,(S&&+S.len)||40));
+function camp(){const out=[];let k=S.start,n=0,i=0;const len=L(),cap=len*10;while(n<len&&i<cap){const oz=!!D(k).ozel;if(!oz)n++;out.push({k,oz,n:oz?0:n});k=addD(k,1);i++}return out}
 function streak(){const t=today();let c=0;const list=camp().filter(x=>x.k<=t).reverse();for(const x of list){if(x.oz)continue;if(fc(x.k)===5)c++;else if(x.k===t)continue;else break}return c}
 function best(){let b=0,c=0;camp().filter(x=>x.k<=today()).forEach(x=>{if(x.oz)return;if(fc(x.k)===5){c++;b=Math.max(b,c)}else if(x.k!==today())c=0});return b}
 
@@ -481,6 +484,23 @@ function bindSetup(){const f=document.getElementById('setup');if(!f)return;f.add
 
 /* ---------- BUGÜN ---------- */
 let view=today();
+function grow(){
+  if(!S)return;S.len=L()+40;save();closeModal();
+  gc('bahce-buyutuldu','Bahçeni büyüttü ('+S.len+' gün)',1);
+  view=today();render();toast(nm('Bahçen büyüdü {ad}! {n} yeni çiçek yeri seni bekliyor.'.replace('{n}','40')),1,0);
+}
+function askGrow(){
+  modal(`<h3>Bahçeni büyüt</h3><p>Bahçene 40 gün daha eklenir. Bütün çiçeklerin ve işaretlemelerin yerinde kalır, sayacın ${L()+1}. günden devam eder.</p><div class="row"><button class="btn" id="gyes">+40 gün ekle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
+  document.getElementById('gyes').onclick=grow;
+}
+function doneCard(){
+  const k=Math.round(L()/40);
+  return `<div class="card" style="text-align:center;background:linear-gradient(160deg,var(--blush),var(--card))"><h3>${k>1?k+'. ':''}Bahçen tamamlandı!</h3><p>${L()} günü geride bıraktın. Devam etmek ister misin?</p><div class="row" style="justify-content:center"><button class="btn" data-grow>Bahçeni büyüt (+40 gün)</button><button class="btn ghost" data-newcamp>Yeni bahçe başlat</button></div></div>`;
+}
+function bindDone(el){
+  el.querySelectorAll('[data-grow]').forEach(b=>b.onclick=askGrow);
+  el.querySelectorAll('[data-newcamp]').forEach(b=>b.onclick=()=>{location.hash='#ayarlar';setTimeout(()=>{const n=document.getElementById('new');if(n)n.click()},120)});
+}
 function renderBugun(){
   const el=document.getElementById('v-bugun');
   if(!S){el.innerHTML=setupHTML();bindSetup();return}
@@ -492,10 +512,10 @@ function renderBugun(){
   const ay=AYET[(Math.max(n,1)-1)%AYET.length];
   let head;
   if(t<first)head=`<p class="muted">Kampın <b>${esc(fmt(first,{day:'numeric',month:'long'}))}</b> günü başlıyor.</p>`;
-  else if(t>last)head=`<p class="muted">40 günlük kampın tamamlandı. Bahçem sekmesinden yeni bir kamp başlatabilirsin.</p>`;
+  else if(t>last)head=doneCard();
   else head='';
   el.innerHTML=`<div class="hero"><div><p class="muted" style="margin:0">Hoş geldin, <b>${esc(S.name)}</b></p>
-  <div class="day">${d.ozel?'<span style="font-size:34px">Özel gün</span>':n+'<span style="font-size:24px;color:var(--soft)"> / 40</span>'}</div>
+  <div class="day">${d.ozel?'<span style="font-size:34px">Özel gün</span>':n+'<span style="font-size:24px;color:var(--soft)"> / '+L()+'</span>'}</div>
   <p style="margin:6px 0 0;font-weight:700">${esc(STAGE_TXT[st])}</p><p class="small muted" style="margin:0">${fc(view)}/5 farz · ${rk(view)}/40 rekat</p></div>
   <div class="big" id="bigF">${flower(st,idx)}</div></div>
   ${head}
@@ -510,6 +530,7 @@ function renderBugun(){
   <button type="button" class="switch" id="oz" role="switch" aria-checked="${!!d.ozel}" aria-label="Özel gün" ${fut?'disabled':''}></button></div>
   <div class="card verse">“${esc(ay[0])}”<small>${esc(ay[1])} · anlamı</small></div>
   <p class="small muted" style="text-align:center">Toplam ${done} gün tamamlandı · Seri: ${streak()} gün<br><a href="#kurulum">Telefonuma nasıl kaydederim?</a></p>`;
+  bindDone(el);
   document.getElementById('prev').onclick=()=>{view=addD(view,-1);renderBugun()};
   document.getElementById('next').onclick=()=>{view=addD(view,1);renderBugun()};
   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>toggle(b.dataset.k));
@@ -526,10 +547,10 @@ function toggle(key){
   const bf=document.getElementById('bigF');if(bf){bf.classList.remove('pop');void bf.offsetWidth;bf.classList.add('pop')}
   if(!on)return;
   let msg;const part=key.split('_')[1];
-  if(fc(view)===5&&!d.c){d.c=1;save();gc('gun-tamamlandi','Bir gün tamamlandı (5 vakit)',1);const nd2=camp().filter(x=>!x.oz&&fc(x.k)===5).length;if(nd2===40)gc('kamp-bitti','40 gün tamamlandı',1)}
+  if(fc(view)===5&&!d.c){d.c=1;save();gc('gun-tamamlandi','Bir gün tamamlandı (5 vakit)',1);const nd2=camp().filter(x=>!x.oz&&fc(x.k)===5).length;if(nd2===40)gc('kamp-bitti','40 gün tamamlandı',1);if(nd2>=40&&nd2%40===0){gc('bahce-tamamlandi','Bahçe tamamlandı ('+nd2+' gün)',1);if(nd2===L())setTimeout(()=>{modal(doneCard().replace('class="card"','class="card" style="box-shadow:none;margin:0"')+'<div class="row" style="justify-content:center"><button class="btn ghost" data-close>Sonra karar veririm</button></div>');bindDone(document.getElementById('modalBody'))},1600)}}
   if(rk(view)===40&&!d.t){d.t=1;save();gc('tam-gun','40 rekatın hepsi kılındı',1)}
   if(rk(view)===40&&before.r<40)msg=pick(MSG.full);
-  else if(fc(view)===5&&before.f<5){const nd=camp().filter(x=>!x.oz&&fc(x.k)===5).length;msg=MILE[nd]||pick(MSG.day)}
+  else if(fc(view)===5&&before.f<5){const nd=camp().filter(x=>!x.oz&&fc(x.k)===5).length;msg=MILE[nd]||(nd>40&&nd%40===0?'{ad}, {k}. bahçen tamamlandı! {d} gün boyunca namazına sahip çıktın. Allah kabul etsin.'.replace('{k}',nd/40).replace('{d}',nd):'')||pick(MSG.day)}
   else msg=pick(part==='f'?MSG.f:part==='v'?MSG.v:MSG.s);
   toast(nm(msg),st,idx,part==='f'||part==='v'?['Tesbih çek',goTesb]:null);
 }
@@ -547,10 +568,13 @@ function renderBahce(){
   const done=past.filter(x=>fc(x.k)===5).length;
   const totF=past.reduce((a,x)=>a+fc(x.k),0),totR=past.reduce((a,x)=>a+rk(x.k),0);
   const oz=C.filter(x=>x.oz).length,last=C[C.length-1].k;
+  const chunks=[];for(let q=0;q<slots.length;q+=40)chunks.push(slots.slice(q,q+40));
+  const finished=chunks.filter(ch=>ch[ch.length-1].k<t).length;
   const pv=v=>past.length?Math.round(past.filter(x=>D(x.k)[v.id+'_f']).length/past.length*100):0;
   const sun=past.length?Math.round(past.reduce((a,x)=>a+VAKIT.reduce((b,v)=>b+v.p.filter(p=>p[0]!=='f'&&D(x.k)[v.id+'_'+p[0]]).length,0),0)/(past.length*9)*100):0;
-  el.innerHTML=`<h1>Bahçem</h1><p class="muted">${esc(S.name)}, bahçende ${done} çiçek açtı. ${40-done} çiçek daha yolda.</p>
-  <div class="garden" role="img" aria-label="40 günlük bahçe, ${done} gün tamamlandı">${slots.map((x,i)=>`<div class="slot ${x.k===t?'today':''}" title="${esc(fmt(x.k,{day:'numeric',month:'short'}))}"><b>${x.n}</b>${x.k>t?`<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="14" ry="4" fill="none" stroke="#d9b9a6" stroke-dasharray="3 3"/></svg>`:flower(stage(x.k),i)}</div>`).join('')}</div>
+  el.innerHTML=`<h1>Bahçem</h1><p class="muted">${esc(S.name)}, bahçende ${done} çiçek açtı. ${L()-done} çiçek daha yolda.</p>
+  ${finished?`<p class="badges">${chunks.slice(0,finished).map((_,q)=>`<span>${q+1}. bahçe tamam</span>`).join('')}</p>`:''}${t>last?doneCard():''}
+  ${chunks.map((ch,ci)=>{const ok=ch.filter(x=>x.k<=t&&fc(x.k)===5).length,fin=ch[ch.length-1].k<t||(ch.every(x=>x.k<=t)&&ok===40);return `<div class="gsec"><div class="ghead"><b>${chunks.length>1?(ci+1)+'. ':''}Bahçe</b><span>${ok}/40${fin?' ✓':''}</span></div><div class="garden" role="img" aria-label="${ci+1}. bahçe, ${ok} gün tamamlandı">${ch.map((x,j)=>{const i=ci*40+j;return `<div class="slot ${x.k===t?'today':''}" title="${esc(fmt(x.k,{day:'numeric',month:'short'}))}"><b>${x.n}</b>${x.k>t?`<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="14" ry="4" fill="none" stroke="#d9b9a6" stroke-dasharray="3 3"/></svg>`:flower(stage(x.k),i)}</div>`}).join('')}</div></div>`}).join('')}
   <div class="legend">${[0,1,2,3,4].map(s=>`<span>${flower(s,0)}${STAGE_TXT[s]}</span>`).join('')}</div>
   <p class="small muted">Tohum: henüz işaret yok · Filiz: 1-2 farz · Tomurcuk: 3-4 farz · Çiçek: 5 farz · Tam gül: sünnetler ve vitirle 40 rekat</p>
   <div class="stats" style="margin-top:14px">
@@ -566,6 +590,7 @@ function renderBahce(){
   <div class="card"><p style="margin:0"><b>Başlangıç:</b> ${esc(fmt(S.start,{day:'numeric',month:'long',year:'numeric'}))}<br><b>Tahmini bitiş:</b> ${esc(fmt(last,{day:'numeric',month:'long',year:'numeric'}))}<br><b>Özel gün:</b> ${oz} gün (kampa eklendi)</p></div>
   <p class="small muted" style="text-align:center">Adını, başlangıç gününü ve yedeğini <a href="#ayarlar">Ayarlar</a> sayfasından değiştirebilirsin.</p>
   </div>`;
+  bindDone(el);
 }
 function renderAyarlar(){
   const el=document.getElementById('v-ayarlar');
@@ -597,18 +622,20 @@ function renderAyarlar(){
     <p id="cfStatus" class="small" role="status" aria-live="polite"></p>
    </form>
   </div>
+  ${S?`<div class="card"><h3>Bahçeni büyüt</h3><p class="small muted">Bahçen şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; çiçeklerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button></div></div>`:''}
   ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
   <p class="small muted" style="text-align:center">Namaz Bahçesi · namazbahcesi.com</p>`;
   if(S){
   document.getElementById('saveSet').onclick=()=>{const n=document.getElementById('en').value.trim();const s=document.getElementById('es').value;if(n)S.name=n;if(s)S.start=s;save();renderAyarlar();toast('Kaydedildi.')};
   document.getElementById('bak').onclick=backup;
   document.getElementById('res').onclick=()=>{modal(`<h3>Yedekten geri yükle</h3><p class="small muted">Daha önce kopyaladığın yedek kodunu buraya yapıştır.</p><textarea id="rt" rows="5"></textarea><div class="row"><button class="btn" id="rgo">Geri yükle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
-    document.getElementById('rgo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rt').value.trim()))));if(!o||!o.start||!o.days)throw 0;S={name:String(o.name||''),start:String(o.start),days:o.days};save();closeModal();view=today();render();toast(nm('Bahçen geri geldi {ad}!'),3,0)}catch(e){toast('Bu kod okunamadı. Kodun tamamını kopyaladığından emin ol.')}}};
+    document.getElementById('rgo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rt').value.trim()))));if(!o||!o.start||!o.days)throw 0;S={name:String(o.name||''),start:String(o.start),days:o.days,len:Math.max(40,Math.min(4000,+o.len||40))};save();closeModal();view=today();render();toast(nm('Bahçen geri geldi {ad}!'),3,0)}catch(e){toast('Bu kod okunamadı. Kodun tamamını kopyaladığından emin ol.')}}};
   document.getElementById('new').onclick=()=>{modal(`<h3>Yeni kamp başlatılsın mı?</h3><p>Şu anki bahçendeki bütün işaretlemeler silinir. İstersen önce yedek kodunu kopyala.</p><div class="row"><button class="btn" id="ngo">Evet, yeni kamp</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
     document.getElementById('ngo').onclick=()=>{S={name:S.name,start:today(),days:{}};save();closeModal();gc('yeni-kamp','Yeni kamp başlatıldı',1);view=today();render();toast(nm('Yeni bahçen hazır {ad}. Bismillah!'),1,0)}};
   }
   const nameIn=document.getElementById('cfName');if(S&&S.name)nameIn.value=S.name;
   document.getElementById('cf').addEventListener('submit',sendContact);
+  bindDone(el);
 }
 const W3F_KEY='f2c152c1-a158-4db8-bce6-d9fb111210c5';
 let cfBusy=false;
