@@ -48,6 +48,10 @@ button,input,textarea{font:inherit;color:inherit}
 .btn:focus-visible,.chip:focus-visible,.nav a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,textarea{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
 label{display:block;font-weight:700;margin:12px 0 6px}
+select{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:inherit;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.alist a{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}.alist a:last-child{border-bottom:0}.alist a span{color:var(--rose)}
+#cfStatus.ok{color:var(--sage);font-weight:700}#cfStatus.err{color:#b3261e;font-weight:700}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;min-width:0;width:100%;line-height:1.2}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type=date]::-webkit-calendar-picker-indicator{margin:0}
@@ -112,7 +116,7 @@ details{border-top:1px solid var(--line);padding:10px 0}details summary{cursor:p
 a{color:var(--rose)}
 .src li{margin-bottom:10px}
 /* nav */
-.nav{position:-webkit-sticky;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px 6px;z-index:10;box-shadow:0 2px 10px rgba(47,107,79,.08)}
+.nav{position:-webkit-sticky;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 6px;z-index:10;box-shadow:0 2px 10px rgba(47,107,79,.08)}
 .nav-in{max-width:640px;margin:0 auto;display:contents}
 .nav a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--soft);text-decoration:none;min-height:52px;justify-content:center;border-radius:14px}
 .nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -164,6 +168,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
   <a href="#bahce" data-v="bahce"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M4 21h16"/></svg>Fidanlığım</a>
   <a href="#rehber" data-v="rehber"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Rehber</a>
   <a href="#dualar" data-v="dualar"><svg viewBox="0 0 24 24"><path d="M8 21c-2-3-3-6-1-10l3-6 2 1-1 5"/><path d="M16 21c2-3 3-6 1-10l-3-6-2 1 1 5"/></svg>Dualar</a>
+  <a href="#ayarlar" data-v="ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</a>
 </nav>
 <main>
 <p id="jsErr" style="display:none;margin:18px 0;padding:14px 16px;border-radius:16px;background:#fff3cd;color:#5c4400;font-size:15px">Uygulama bu telefonda tam yüklenemedi. Sayfayı yenilemeyi dene. Düzelmezse telefonunun iOS sürümünü <b>Ayarlar → Genel → Yazılım Güncelleme</b> bölümünden güncellemek yardımcı olabilir.</p>
@@ -282,7 +287,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
       <li><b>Diyanet İşleri Başkanlığı, Kur'an-ı Kerim Meali</b>: surelerin Arapça metni ve anlamı için.<br><a href="https://kuran.diyanet.gov.tr" target="_blank" rel="noopener">kuran.diyanet.gov.tr</a></li>
       <li><b>Din İşleri Yüksek Kurulu</b>: sık sorulan dini sorular.<br><a href="https://kurul.diyanet.gov.tr" target="_blank" rel="noopener">kurul.diyanet.gov.tr</a></li>
     </ul>
-    <p class="small muted"><b>Gizlilik:</b> İşaretlemelerin yalnızca senin telefonunda saklanır. Sitede çerez kullanmayan, kişisel veri toplamayan anonim bir ziyaretçi sayacı (GoatCounter) kullanılır. Bu sayaç sadece toplam sayıları görür, kimin ne işaretlediğini görmez.</p>
+    <p class="small muted"><b>Gizlilik:</b> İşaretlemelerin yalnızca senin telefonunda saklanır. Sitede çerez kullanmayan, kişisel veri toplamayan anonim bir ziyaretçi sayacı (GoatCounter) kullanılır. Bu sayaç sadece toplam sayıları görür, kimin ne işaretlediğini görmez. Ayarlar sayfasındaki "Bize ulaşın" formundan bir mesaj gönderirsen, yazdığın bilgiler Web3Forms aracılığıyla bize e-posta olarak iletilir.</p>
     <p class="small muted">Mealler, Diyanet meali esas alınarak sade bir dille yazılmıştır. Ayrıntılı meal için kuran.diyanet.gov.tr'ye bakabilirsin. Okunuşlar öğrenmeye yardımcı olmak içindir. Doğru telaffuz için bir hocadan ya da Diyanet'in sesli kaynaklarından dinleyerek öğrenmek en sağlıklısıdır.</p>
   </div>
 </section>
@@ -300,6 +305,9 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
   </div>
   <div id="duaList"></div>
 </section>
+
+<!-- AYARLAR -->
+<section class="view" id="v-ayarlar" aria-label="Ayarlar"></section>
 
 <!-- KURULUM -->
 <section class="view" id="v-kurulum" aria-label="Ana ekrana ekle">
@@ -555,20 +563,72 @@ function renderBahce(){
    <div class="brow"><span>Sünnetler ve vitir</span><span>%${sun}</span></div><div class="bar"><i style="width:${sun}%;background:linear-gradient(90deg,#b9d3b2,var(--sage))"></i></div>
   </div>
   <div class="card"><p style="margin:0"><b>Başlangıç:</b> ${esc(fmt(S.start,{day:'numeric',month:'long',year:'numeric'}))}<br><b>Tahmini bitiş:</b> ${esc(fmt(last,{day:'numeric',month:'long',year:'numeric'}))}</p></div>
-  <div class="card"><h3>Ayarlar ve yedek</h3>
+  <p class="small muted" style="text-align:center">Adını, başlangıç gününü ve yedeğini <a href="#ayarlar">Ayarlar</a> sayfasından değiştirebilirsin.</p>
+  </div>`;
+}
+function renderAyarlar(){
+  const el=document.getElementById('v-ayarlar');
+  el.innerHTML=`<h1>Ayarlar</h1>
+  ${S?`<div class="card"><h3>Bilgilerim</h3>
    <label for="en">Adım</label><input id="en" maxlength="30" value="${esc(S.name)}">
    <label for="es">Başlangıç günü</label><input id="es" type="date" value="${esc(S.start)}">
    <div class="row"><button class="btn" id="saveSet">Kaydet</button></div>
+  </div>
+  <div class="card"><h3>Yedek</h3>
+   <p class="small muted">İşaretlemelerin sadece bu telefonda saklanır. Arada bir yedek kodunu kopyalayıp WhatsApp'ta kendine gönderirsen, telefon değişse de kaldığın yerden devam edebilirsin.</p>
    <div class="row"><button class="btn ghost" id="bak">Yedek kodumu kopyala</button><button class="btn ghost" id="res">Yedekten geri yükle</button></div>
-   <div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div>
-   <p class="small" style="margin-top:14px"><a href="../index.html#sec" data-ext>Kadın / erkek versiyonunu değiştir</a></p>
-  </div>`;
-  document.getElementById('saveSet').onclick=()=>{const n=document.getElementById('en').value.trim();const s=document.getElementById('es').value;if(n)S.name=n;if(s)S.start=s;save();renderBahce();toast('Kaydedildi.')};
+  </div>`:`<div class="card"><p style="margin:0">Kampa başlamak için <a href="#bugun">Bugün</a> sayfasından adını ve başlangıç gününü gir.</p></div>`}
+  <div class="card alist"><h3>Uygulama</h3>
+   <a href="#kurulum">Telefonuma kaydet (ana ekrana ekle)<span>›</span></a>
+   <a href="#kaynaklar">Kaynaklar ve gizlilik<span>›</span></a>
+   <a href="../index.html#sec" data-ext>Kadın / erkek versiyonunu değiştir<span>›</span></a>
+  </div>
+  <div class="card" id="iletisim"><h3>Bize ulaşın</h3>
+   <p class="small muted">Önerin, sorun ya da fark ettiğin bir hata mı var? Yaz, okuyalım.</p>
+   <form id="cf" novalidate>
+    <label for="cfName">Adın</label><input id="cfName" maxlength="40" autocomplete="name">
+    <label for="cfMail">E-posta adresin <span class="small muted" style="font-weight:600">(cevap almak istersen)</span></label><input id="cfMail" type="email" inputmode="email" autocomplete="email" maxlength="80">
+    <label for="cfTopic">Konu</label><select id="cfTopic"><option>Öneri</option><option>Hata bildirimi</option><option>Soru</option><option>Teşekkür</option><option>Diğer</option></select>
+    <label for="cfMsg">Mesajın</label><textarea id="cfMsg" rows="5" maxlength="1500"></textarea>
+    <label class="hp" aria-hidden="true">Boş bırak<input type="checkbox" id="cfBot" tabindex="-1" autocomplete="off"></label>
+    <p class="small muted">Mesajın, Web3Forms form servisi aracılığıyla bize e-posta olarak iletilir. İşaretlemelerin ve bahçen gönderilmez.</p>
+    <div class="row"><button class="btn" type="submit" id="cfSend">Gönder</button></div>
+    <p id="cfStatus" class="small" role="status" aria-live="polite"></p>
+   </form>
+  </div>
+  ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
+  <p class="small muted" style="text-align:center">Namaz Bahçesi · namazbahcesi.com</p>`;
+  if(S){
+  document.getElementById('saveSet').onclick=()=>{const n=document.getElementById('en').value.trim();const s=document.getElementById('es').value;if(n)S.name=n;if(s)S.start=s;save();renderAyarlar();toast('Kaydedildi.')};
   document.getElementById('bak').onclick=backup;
   document.getElementById('res').onclick=()=>{modal(`<h3>Yedekten geri yükle</h3><p class="small muted">Daha önce kopyaladığın yedek kodunu buraya yapıştır.</p><textarea id="rt" rows="5"></textarea><div class="row"><button class="btn" id="rgo">Geri yükle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
     document.getElementById('rgo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rt').value.trim()))));if(!o||!o.start||!o.days)throw 0;S={name:String(o.name||''),start:String(o.start),days:o.days};save();closeModal();view=today();render();toast(nm('Fidanlığın geri geldi {ad}!'),3,0)}catch(e){toast('Bu kod okunamadı. Kodun tamamını kopyaladığından emin ol.')}}};
   document.getElementById('new').onclick=()=>{modal(`<h3>Yeni kamp başlatılsın mı?</h3><p>Şu anki fidanlığındaki bütün işaretlemeler silinir. İstersen önce yedek kodunu kopyala.</p><div class="row"><button class="btn" id="ngo">Evet, yeni kamp</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
     document.getElementById('ngo').onclick=()=>{S={name:S.name,start:today(),days:{}};save();closeModal();gc('yeni-kamp','Yeni kamp başlatıldı',1);view=today();render();toast(nm('Yeni fidanlığın hazır {ad}. Bismillah!'),1,0)}};
+  }
+  const nameIn=document.getElementById('cfName');if(S&&S.name)nameIn.value=S.name;
+  document.getElementById('cf').addEventListener('submit',sendContact);
+}
+const W3F_KEY='__WEB3FORMS_KEY__';
+let cfBusy=false;
+function sendContact(e){
+  e.preventDefault();
+  const st=document.getElementById('cfStatus'),btn=document.getElementById('cfSend');
+  const set=(t,c)=>{st.textContent=t;st.className='small '+(c||'')};
+  const name=document.getElementById('cfName').value.trim(),mail=document.getElementById('cfMail').value.trim(),topic=document.getElementById('cfTopic').value,msg=document.getElementById('cfMsg').value.trim();
+  if(document.getElementById('cfBot').checked)return;
+  if(cfBusy)return;
+  if(msg.length<3){set('Lütfen mesajını yaz.','err');document.getElementById('cfMsg').focus();return}
+  if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){set('E-posta adresini kontrol eder misin?','err');document.getElementById('cfMail').focus();return}
+  if(W3F_KEY.indexOf('__')===0){set('Form henüz kurulum aşamasında, mesaj gönderilemedi.','err');return}
+  cfBusy=true;btn.disabled=true;set('Gönderiliyor…');
+  const body={access_key:W3F_KEY,subject:'Namaz Bahçesi · '+topic,from_name:'Namaz Bahçesi',name:name||'(isim yazılmadı)',message:msg,Konu:topic,Versiyon:'Erkek (Namaz Fidanım)',Tarih:new Date().toLocaleString('tr-TR'),botcheck:false};
+  if(mail)body.email=mail;
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+   .then(r=>r.json()).then(j=>{if(!j||!j.success)throw 0;
+     document.getElementById('cfMsg').value='';set('Mesajın bize ulaştı. Teşekkür ederiz!','ok');toast(nm(S&&S.name?'Mesajın ulaştı {ad}, teşekkürler!':'Mesajın ulaştı, teşekkürler!'));gc('mesaj-gonderildi','Bize ulaşın: mesaj gönderildi',1);
+     setTimeout(()=>{cfBusy=false;btn.disabled=false},20000)})
+   .catch(()=>{cfBusy=false;btn.disabled=false;set('Mesaj gönderilemedi. İnternet bağlantını kontrol edip tekrar dener misin?','err')});
 }
 function backup(){
   gc('yedek-alindi','Yedek kodu kopyalandı',1);const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
@@ -621,7 +681,7 @@ document.getElementById('az').onclick=()=>setAr(arSize-3);
 document.getElementById('aZ').onclick=()=>setAr(arSize+3);
 
 /* ---------- yönlendirme ---------- */
-const VIEWS=['bugun','bahce','rehber','dualar','kurulum'];
+const VIEWS=['bugun','bahce','rehber','dualar','ayarlar','kurulum'];
 const ANCH={kaynaklar:'rehber','r-rekat':'rehber','r-sart':'rehber','r-kilinis':'rehber','r-fark':'rehber','r-vitir':'rehber','r-cuma':'rehber'};
 let lastV='';
 function route(force){
@@ -629,8 +689,8 @@ function route(force){
   let v=VIEWS.includes(h)?h:(ANCH[h]||'bugun');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
-  if(v!==lastV){lastV=v;gc('/'+v,{bugun:'Bugün',bahce:'Fidanlığım',rehber:'Rehber',dualar:'Dualar',kurulum:'Telefona kaydet'}[v]||v)}
-  if(v==='bugun')renderBugun();if(v==='bahce')renderBahce();if(v==='dualar')renderDua();
+  if(v!==lastV){lastV=v;gc('/'+v,{bugun:'Bugün',bahce:'Fidanlığım',rehber:'Rehber',dualar:'Dualar',ayarlar:'Ayarlar',kurulum:'Telefona kaydet'}[v]||v)}
+  if(v==='bugun')renderBugun();if(v==='bahce')renderBahce();if(v==='dualar')renderDua();if(v==='ayarlar')renderAyarlar();
   if(ANCH[h]){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),30)}else window.scrollTo(0,0);
 }
 function render(){route()}
