@@ -62,7 +62,14 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 5. Metin ya da ayet değişince **Namaz Bahçesi Metinler.xlsx** de güncellenir.
 6. Yanıtlar Türkçe ve sade olmalı. Yapılan iş ve ne yapacağı adım adım anlatılmalı.
 
-## 6. Bekleyen işler (28 Kasım 2026, akşam)
+## 6. Trafik eşiği ve uyarı kuralı (Kübra'nın isteği, 28 Kasım 2026)
+GitHub Pages güvenlik başlıklarını (HSTS, CSP başlığı, frame-ancestors vb.) sunucudan göndermeye izin vermiyor; bir kısmı sayfa içinde meta etiketle karşılanıyor. Trafik büyüyünce önüne Cloudflare (ücretsiz) konması önerilecek. **Aşağıdakilerden biri görülürse Kübra'yı hemen uyar:**
+- Günlük tekil aktif kullanıcı (GoatCounter "aktif" olayı) **1.000'i** geçerse ya da aylık sayfa görüntüleme **100.000'e** yaklaşırsa.
+- Kısa sürede açıklanamayan sıçrama (bot ya da saldırı belirtisi), iletişim formunda spam ya da Web3Forms aylık 250 mesaj sınırına yaklaşma.
+- GitHub Pages'ten bant genişliği / kullanım uyarısı (aylık ~100 GB yumuşak sınır).
+Her çalışma oturumunun başında GoatCounter'a bakılır (giriş Kübra'da; panel herkese açık değil).
+
+## 7. Bekleyen işler (28 Kasım 2026, akşam)
 - [x] 28 Kasım 2026'da yayına alındı: tanıtım ekranları, yaprak yağmuru, bahçe paylaşma görseli, erkek versiyonu düzeltmeleri, WhatsApp bölümünün kaldırılması (sw v7).
 - [x] 28 Kasım 2026'da yayına alındı: resimli ana ekrana ekleme anlatımı, güncel iPhone/Android adımları (sw v8).
 - [x] 28 Kasım 2026'da yayına alındı: yerel yazı tipleri, durak işaretli Diyanet sure metinleri, tek Arapça yazı tipi, Âyete'l-Kürsî ve Salli/Bârik Diyanet metni (sw kok v3, kadın v9, erkek v9).
