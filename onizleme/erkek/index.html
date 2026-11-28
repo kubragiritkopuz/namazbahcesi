@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-CitLYW7qqw8dmoKnjRkJmfRD9rVbUeSvL2NvKDdYmcI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -222,8 +224,9 @@ body.introOn .nav{display:none}
 <body>
 <div id="onizRib" style="position:sticky;top:0;z-index:50;background:#2e2a26;color:#fff;font:700 13px system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px">
 <span>ÖNİZLEME · gerçek verilerin etkilenmez</span>
-<button type="button" onclick="try{Object.keys(localStorage).filter(function(k){return k.indexOf('oniz_')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};location.href='/onizleme/index.html?r='+Date.now()+'#sec'" style="background:#fff;color:#2e2a26;border:0;border-radius:999px;font:800 12px system-ui;padding:6px 12px;min-height:32px">Sıfırla</button>
+<button type="button" id="onizSifirla" style="background:#fff;color:#2e2a26;border:0;border-radius:999px;font:800 12px system-ui;padding:6px 12px;min-height:32px">Sıfırla</button>
 </div>
+<script>document.getElementById('onizSifirla').addEventListener('click',function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf('oniz_')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){};location.href='/onizleme/index.html?r='+Date.now()+'#sec'})</script>
 <script>
 window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.push((e.message||'?')+' · satır '+(e.lineno||'?')+':'+(e.colno||'?'))}catch(x){}});window.addEventListener('load',function(){setTimeout(function(){if(!window.__appOk){var m=document.getElementById('jsErr');if(m){m.style.display='block';var d=document.createElement('small');d.style.display='block';d.style.marginTop='8px';d.style.fontSize='12px';d.style.wordBreak='break-word';d.textContent='Teknik bilgi: '+(window.__errs.length?window.__errs.slice(0,3).join(' | '):'hata mesajı yok')+' · '+navigator.userAgent;m.appendChild(d)}}},300)});
 </script>
@@ -715,7 +718,7 @@ function renderBahce(){
   const chunks=[];for(let q=0;q<slots.length;q+=40)chunks.push(slots.slice(q,q+40));
   const finished=chunks.filter(ch=>ch[ch.length-1].k<t).length;
   const pv=v=>past.length?Math.round(past.filter(x=>D(x.k)[v.id+'_f']).length/past.length*100):0;
-  const sun=past.length?Math.round(past.reduce((a,x)=>a+VK(x.k).reduce((b,v)=>b+v.p.filter(p=>p[0]!=='f'&&D(x.k)[v.id+'_'+p[0]]).length,0),0)/(past.length*9)*100):0;
+  const sun=past.length?Math.round(past.reduce((a,x)=>a+VK(x.k).reduce((b,v)=>b+v.p.filter(p=>p[0]!=='f'&&D(x.k)[v.id+'_'+p[0]]).length,0),0)/Math.max(1,past.reduce((a,x)=>a+VK(x.k).reduce((b,v)=>b+v.p.filter(p=>p[0]!=='f').length,0),0))*100):0;
   el.innerHTML=`<h1>Fidanlığım</h1><p class="muted">${esc(S.name)}, fidanlığında ${done} ağaç yükseldi. ${L()-done} fidan daha yolda.</p>
   ${finished?`<p class="badges">${chunks.slice(0,finished).map((_,q)=>`<span>${q+1}. fidanlık tamam</span>`).join('')}</p>`:''}${t>last?doneCard():''}
   ${chunks.map((ch,ci)=>{const ok=ch.filter(x=>x.k<=t&&fc(x.k)===5).length,fin=ch[ch.length-1].k<t||(ch.every(x=>x.k<=t)&&ok===40);return `<div class="gsec"><div class="ghead"><b>${chunks.length>1?(ci+1)+'. ':''}Fidanlık</b><span>${ok}/40${fin?' ✓':''}</span></div><div class="garden" role="img" aria-label="${ci+1}. fidanlık, ${ok} gün tamamlandı">${ch.map((x,j)=>{const i=ci*40+j;return `<div class="slot ${x.k===t?'today':''}" title="${esc(fmt(x.k,{day:'numeric',month:'short'}))}"><b>${x.n}</b>${x.k>t?`<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="14" ry="4" fill="none" stroke="#d9b9a6" stroke-dasharray="3 3"/></svg>`:flower(stage(x.k),i)}</div>`}).join('')}</div></div>`}).join('')}
