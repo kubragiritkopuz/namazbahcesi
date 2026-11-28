@@ -176,6 +176,7 @@ body.introOn .nav{display:none}
 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}
 .warn{background:#fff3cd;color:#5c4400;border-radius:14px;padding:10px 14px;font-size:14px;display:none}
 @media(max-width:400px){.hero{grid-template-columns:minmax(0,1fr) 110px}.hero .big{width:110px;height:130px}.hero .day{font-size:44px}.garden{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.howimg{margin-top:12px}.howimg summary{display:inline-block;color:var(--rose);font-weight:800;cursor:pointer;list-style:none;padding:8px 0;min-height:44px}.howimg summary::-webkit-details-marker{display:none}.howimg[open] summary{margin-bottom:6px}.howimg img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -342,11 +343,12 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
     <h3>iPhone (Safari)</h3>
     <ol class="steps">
       <li>Sayfayı <b>Safari</b>'de aç.</li>
-      <li>Alttaki <b>Paylaş</b> simgesine dokun (yukarı ok çıkan kare).</li>
-      <li>Listeyi aşağı kaydırıp <b>"Ana Ekrana Ekle"</b>ye dokun.</li>
-      <li>İsim "Namaz Fidanım" olarak gelir. Sağ üstten <b>Ekle</b>'ye dokun.</li>
+      <li>Alttaki adres çubuğunda <b>≡</b> düğmesine, sonra <b>Paylaş</b>'a dokun. Eski iPhone'larda <b>Paylaş</b> simgesi (yukarı ok çıkan kare) doğrudan ekranın altındadır.</li>
+      <li><b>Daha Fazla</b>'ya dokun, listeyi aşağı kaydırıp <b>"Ana Ekrana Ekle"</b>yi seç.</li>
+      <li>İsim "Namaz Fidanım" olarak gelir. <b>Web Uygulaması Olarak Aç</b> açık kalsın, sağ üstten <b>Ekle</b>'ye dokun.</li>
       <li>Bundan sonra uygulamayı <b>hep ana ekrandaki simgeden</b> aç.</li>
     </ol>
+    <details class="howimg"><summary>Resimli anlatımı göster ›</summary><img src="ana-ekran-iphone.jpg" alt="iPhone'da ana ekrana ekleme adımları" loading="lazy" width="1080" height="1920"></details>
     <p class="note"><b>Önemli:</b> iPhone'da ana ekrandaki simge kendi hafızasını kullanır. Simgeyi ekledikten sonra adını ve başlangıç tarihini simgeden açtığın sayfada gir. İşaretlemelerini de hep orada yap.</p>
   </div>
 
@@ -355,9 +357,10 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
     <ol class="steps">
       <li>Sayfayı <b>Chrome</b>'da aç.</li>
       <li>Sağ üstteki <b>⋮</b> (üç nokta) menüsüne dokun.</li>
-      <li><b>"Ana ekrana ekle"</b> ya da <b>"Uygulamayı yükle"</b>ye dokun.</li>
-      <li><b>Ekle</b>'ye dokun. Simge ana ekranında görünür.</li>
+      <li><b>"Yükle ve kısayol oluştur"</b>a dokun. Eski Chrome'larda bu satırın adı <b>"Ana ekrana ekle"</b> ya da <b>"Uygulamayı yükle"</b>dir.</li>
+      <li><b>Yükle</b>'yi seç, açılan pencerede tekrar <b>Yükle</b>'ye dokun. Simge ana ekranında görünür.</li>
     </ol>
+    <details class="howimg"><summary>Resimli anlatımı göster ›</summary><img src="ana-ekran-android.jpg" alt="Android'de ana ekrana ekleme adımları" loading="lazy" width="1080" height="1920"></details>
   </div>
 
   <div class="card">
