@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f1e9">
 <meta name="color-scheme" content="light only">
 <title>40 Gün Namaz Takibi</title>
-<meta name="description" content="40 günlük namaz takip kampı: kadınlar için Namaz Bahçem, erkekler için Namaz Fidanım.">
+<meta name="description" content="Namaz Bahçesi: beş vakit namazı düzenli kılma alışkanlığı için ücretsiz 40 günlük takip uygulaması. Kadınlar için Namaz Bahçem, erkekler için Namaz Fidanım.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -46,7 +46,17 @@ LAYOUT: one column on phones, two columns on wide screens
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:clamp(24px,6vw,56px) 18px calc(28px + env(safe-area-inset-bottom))}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,9vw,48px);line-height:1.05;margin:0 0 6px;text-align:center;text-wrap:balance}
+.purpose{font-size:18px;line-height:1.5;text-align:center;margin:4px 0 8px;max-width:32em}
 .lead{color:var(--soft);text-align:center;margin:0 0 22px;max-width:30em}
+.about{width:100%;max-width:760px;margin-top:30px}
+.about h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.1;margin:0 0 12px;text-align:center}
+.feats{display:grid;gap:12px}
+@media(min-width:640px){.feats{grid-template-columns:1fr 1fr}}
+.f{background:#fffdf9;border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.f i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:#b8506b}
+.f:nth-child(even) i{background:#2f6b4f}
+.f b{display:block;font-size:16px;margin-bottom:2px}
+.f span{color:var(--soft);font-size:15px}
 .cards{display:grid;gap:16px;width:100%;max-width:760px}
 @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
 .c{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:12px;text-decoration:none;color:inherit;border-radius:26px;padding:18px;border:1.5px solid transparent;box-shadow:0 8px 24px rgba(60,40,20,.08);transition:transform .15s}
@@ -67,7 +77,8 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,9vw,48px)
 </head>
 <body>
 <h1>40 Gün Namaz Takibi</h1>
-<p class="lead">Beş vaktini işaretle, her gün biraz daha büyüdüğünü gör. Başlamak için kendine uygun olanı seç.</p>
+<p class="purpose"><b>Namaz Bahçesi</b>, beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için hazırlanmış ücretsiz bir 40 günlük takip uygulamasıdır.</p>
+<p class="lead">Kıldığın her vakti işaretle; her gün bahçende bir çiçek açsın ya da fidanlığında bir ağaç büyüsün. Başlamak için kendine uygun olanı seç.</p>
 
 <div class="cards">
   <a class="c k" href="kadin/index.html" data-v="kadin">
@@ -80,7 +91,19 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,9vw,48px)
   </a>
 </div>
 
-<p class="note">Seçimin bu telefonda hatırlanır; bir dahaki açışında doğrudan kendi uygulamana gidersin. İşaretlemelerin yalnızca senin telefonunda saklanır.</p>
+<section class="about" aria-labelledby="hakkinda">
+  <h2 id="hakkinda">Neler var?</h2>
+  <div class="feats">
+    <div class="f"><i>1</i><div><b>40 günlük namaz kampı</b><span>Farz, sünnet ve vitri vakit vakit işaretle. Serini, gelişimini ve tamamladığın günleri gör.</span></div></div>
+    <div class="f"><i>2</i><div><b>Her işarette bir motivasyon</b><span>İsminle seslenen cesaret verici sözler ve her gün yeni bir ayet anlamı.</span></div></div>
+    <div class="f"><i>3</i><div><b>Namaz rehberi</b><span>Rekat sayıları ve namazın adım adım kılınışı, Diyanet İşleri Başkanlığı kaynaklarına dayanarak.</span></div></div>
+    <div class="f"><i>4</i><div><b>Dualar, sureler ve tesbihat</b><span>Arapçası, okunuşu ve anlamıyla; namaz sonrası için dokunmatik zikirmatik.</span></div></div>
+    <div class="f"><i>5</i><div><b>Kayıt yok, hesap yok</b><span>İşaretlemelerin yalnızca senin telefonunda saklanır, kimseyle paylaşılmaz.</span></div></div>
+    <div class="f"><i>6</i><div><b>Uygulama gibi çalışır</b><span>Ana ekranına ekle, tek dokunuşla aç; bir kez açtıktan sonra internetsiz de çalışır.</span></div></div>
+  </div>
+</section>
+
+<p class="note">Seçimin bu telefonda hatırlanır; bir dahaki açışında doğrudan kendi uygulamana gidersin.</p>
 
 <script>
 (function(){
