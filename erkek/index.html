@@ -136,6 +136,24 @@ a{color:var(--rose)}
 .modal.on{display:grid}.modal .card{max-width:420px;width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .pop{animation:pop .6s ease}
+body.introOn .nav{display:none}
+.intro{min-height:calc(100vh - 40px);display:flex;flex-direction:column;padding-top:6px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:8px 4px 0}
+.slide h2{margin:6px 0 0;font-size:30px}.slide p{margin:0;color:var(--soft);max-width:30em}
+.ivis{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--shadow)}
+.igarden{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.igarden .slot{aspect-ratio:3/4}
+.igarden .slot svg{animation:grow .5s ease both}
+@keyframes grow{from{transform:scale(.2) translateY(30%);opacity:0}to{transform:none;opacity:1}}
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0 8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--rose);width:24px;border-radius:5px}
+.ibar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 14px}
+.skip{background:none;border:0;color:var(--soft);font-weight:700;min-height:44px;padding:0 10px;cursor:pointer}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.petals i{position:absolute;top:-30px;width:12px;height:18px;border-radius:60% 0 60% 0;opacity:.9;animation:fall var(--d,2.4s) cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x,40px),110vh) rotate(var(--r,540deg));opacity:.6}}
+@media (prefers-reduced-motion:reduce){.petals{display:none}}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 /* eski iPhone (iOS 12-14) için yedekler */
 @supports not (aspect-ratio:1){
@@ -491,6 +509,86 @@ function setupHTML(){return `<div class="hero"><div><h1>40 Gün<br>Namaz Fidanı
 <p class="small muted" style="text-align:center">iPhone kullanıyorsan önce uygulamayı ana ekrana ekle, sonra buradan başla.<br><a href="#kurulum">Telefonuma nasıl kaydederim?</a></p>`}
 function bindSetup(){const f=document.getElementById('setup');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('nm').value.trim();const d=document.getElementById('sd').value||today();if(!n)return;S={name:n,start:d,days:{}};save();view=today();render();gc('kamp-basladi','Kampa başladı',1);toast(nm("Hoş geldin {ad}! Fidanlığın seni bekliyor."),1,0)})}
 
+
+/* ---------- tanıtım ---------- */
+const INTRO_K='namazTanitim_erkek';
+function introSeen(){try{return !!localStorage.getItem(INTRO_K)}catch(e){return true}}
+function introHTML(){
+  const demo=['full','bloom','bloom','full','bud','bloom','full','bloom','bud','bloom','full','bloom','bloom','bud','full','bloom','sprout'];
+  const stOf={full:4,bloom:3,bud:2,sprout:1};
+  const cells=Array.from({length:24},(_,i)=>{const d=demo[i];return `<div class="slot">${d?flower(stOf[d],i).replace('<svg ','<svg style="animation-delay:'+(i*0.08)+'s" '):flower(0,i)}</div>`}).join('');
+  const chip=(t,on,farz)=>`<span class="chip${farz?' farz':''}" aria-pressed="${on}" style="pointer-events:none"><span class="dot"></span>${t}</span>`;
+  return `<div class="intro">
+  <div class="ibar"><b style="font-family:'Cormorant Garamond',serif;font-size:22px">Namaz Fidanım</b><button class="skip" type="button" id="iskip">Atla</button></div>
+  <div class="slides" id="slides">
+   <section class="slide"><div class="ivis"><div class="igarden">${cells}</div></div><h2>Her vakit, fidanına bir yaprak</h2><p>Kıldığın her gün fidanlığında bir ağaç büyür. 40 günün sonunda yemyeşil bir fidanlığın olur.</p></section>
+   <section class="slide"><div class="ivis" style="text-align:left"><div class="vhead" style="display:flex;justify-content:space-between"><h3>Öğle</h3><span class="small muted">10 rekat</span></div><div class="chips" style="margin-top:8px">${chip('İlk sünnet',true)}${chip('Farz',true,1)}${chip('Son sünnet',false)}</div>
+     <div style="margin-top:14px;display:flex;gap:10px;align-items:center;border:1.5px solid var(--rose2);border-radius:16px;padding:10px">${flower(3,2).replace('<svg ','<svg style="width:40px;height:46px;flex:none" ')}<b style="font-size:15px">Maşallah, bir vakit daha kıldın.</b></div></div>
+     <h2>Dokun, işaretle</h2><p>Farz, sünnet ve vitri vakit vakit işaretle. Her işarette seni yüreklendiren bir söz seni bekler. Cuma günleri öğle kartı kendiliğinden Cuma namazına dönüşür.</p></section>
+   <section class="slide"><div class="ivis"><div style="display:grid;place-items:center;gap:8px"><div class="zbtn" style="width:150px;cursor:default"><span class="zar" lang="ar" style="font-size:24px">سُبْحَانَ اللّٰهِ</span><span class="zn" style="font-size:40px">33</span></div>
+     <p class="small" style="margin:0">Sübhâneke · Ettehiyyâtü · Fâtiha · Kunut</p></div></div>
+     <h2>Rehberin yanında</h2><p>Namazın kılınışı, dualar ve sureler Arapçası, okunuşu ve anlamıyla. Namazdan sonra zikirmatikle tesbihatını çek.</p></section>
+   <section class="slide"><div class="ivis" style="display:grid;gap:10px;text-align:left">
+     <p style="margin:0"><b>Kayıt yok, hesap yok.</b><br><span class="small muted">İşaretlemelerin yalnızca bu telefonda saklanır, kimseyle paylaşılmaz.</span></p>
+     <p style="margin:0"><b>Uygulama gibi çalışır.</b><br><span class="small muted">Ana ekranına ekle, tek dokunuşla aç. İnternet olmadan da açılır.</span></p></div>
+     <h2>Sadece senin</h2><p>Hazırsan fidanlığını kuralım. Bismillah.</p></section>
+  </div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="row" style="justify-content:center;margin:0 0 10px"><button class="btn" type="button" id="inext" style="min-width:220px">İleri</button></div>
+  </div>`;
+}
+function bindIntro(){
+  document.body.classList.add('introOn');
+  const sl=document.getElementById('slides'),dots=[...document.querySelectorAll('#dots i')],nx=document.getElementById('inext');
+  const idx=()=>Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));
+  const upd=()=>{const i=idx();dots.forEach((d,j)=>d.classList.toggle('on',j===i));nx.textContent=i>=3?'Fidanlığımı kur':'İleri'};
+  const done=()=>{try{localStorage.setItem(INTRO_K,'1')}catch(e){}document.body.classList.remove('introOn');gc('tanitim-bitti','Tanıtım tamamlandı',1);renderBugun();window.scrollTo(0,0)};
+  sl.addEventListener('scroll',()=>{clearTimeout(sl._t);sl._t=setTimeout(upd,60)});
+  nx.onclick=()=>{const i=idx();if(i>=3)done();else sl.scrollTo({left:(i+1)*sl.clientWidth,behavior:'smooth'})};
+  document.getElementById('iskip').onclick=()=>{gc('tanitim-atlandi','Tanıtım atlandı',1);done()};
+  sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')nx.click();if(e.key==='ArrowLeft')sl.scrollTo({left:Math.max(0,idx()-1)*sl.clientWidth,behavior:'smooth'})});
+}
+/* ---------- kutlama ---------- */
+function petals(n){
+  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const box=document.createElement('div');box.className='petals';box.setAttribute('aria-hidden','true');
+  const C=['#5f9e74', '#78ad6a', '#8bb25c', '#e5b45a'];
+  for(let i=0;i<(n||22);i++){const p=document.createElement('i');p.style.left=(Math.random()*100)+'%';p.style.background=C[i%C.length];
+    p.style.setProperty('--d',(1.8+Math.random()*1.4).toFixed(2)+'s');p.style.setProperty('--x',(Math.random()*120-60).toFixed(0)+'px');p.style.setProperty('--r',(Math.random()*720-360).toFixed(0)+'deg');
+    p.style.animationDelay=(Math.random()*.5).toFixed(2)+'s';box.appendChild(p)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3600);
+}
+/* ---------- paylaş ---------- */
+function svgImg(svg){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
+function wrapText(ctx,t,x,y,maxW,lh){const w=t.split(' ');let line='';for(const word of w){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=word}else line=test}ctx.fillText(line,x,y);return y}
+async function shareGarden(){
+  const btn=document.getElementById('shareG');if(btn){btn.disabled=true;btn.textContent='Hazırlanıyor…'}
+  try{
+    try{await document.fonts.ready}catch(e){}
+    const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e2eee5');g.addColorStop(1,'#f2f4ec');x.fillStyle=g;x.fillRect(0,0,W,H);
+    const C=camp(),t=today(),slots=C.filter(q=>!q.oz);let ci=0;for(let q=0;q<slots.length;q+=40){if(slots[q].k<=t)ci=q/40}
+    const ch=slots.slice(ci*40,ci*40+40),done=ch.filter(q=>q.k<=t&&fc(q.k)===5).length;
+    const cur=C.find(q=>q.k===t),dayN=cur&&cur.n?cur.n:slots.filter(q=>q.k<=t).length;
+    x.fillStyle='#2f6b4f';x.font='700 44px Nunito, sans-serif';x.fillText('Namaz Fidanım',80,120);
+    x.fillStyle='#22302a';x.font='700 92px "Cormorant Garamond", Georgia, serif';x.fillText(S.name.slice(0,22),80,220);
+    x.fillStyle='#5b6a61';x.font='600 40px Nunito, sans-serif';x.fillText(dayN+'. gün · '+done+' ağaç açtı · '+streak()+' günlük seri',80,290);
+    const cw=(W-160)/8,chh=cw*1.2,top=350;
+    x.fillStyle='rgba(255,255,255,.55)';x.beginPath();if(x.roundRect)x.roundRect(60,top-20,W-120,chh*5+40,40);else x.rect(60,top-20,W-120,chh*5+40);x.fill();
+    const imgs=await Promise.all(ch.map((q,i)=>svgImg(q.k>t?'<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="14" ry="4" fill="none" stroke="#d9b9a6" stroke-dasharray="3 3"/></svg>':flower(stage(q.k),ci*40+i))));
+    imgs.forEach((im,i)=>{if(im)x.drawImage(im,80+(i%8)*cw,top+Math.floor(i/8)*chh,cw,chh)});
+    x.fillStyle='#22302a';x.font='italic 500 40px "Cormorant Garamond", Georgia, serif';
+    let ay=AYET[(Math.max(dayN,1)-1)%AYET.length];if(ay[0].length>150)ay=AYET[5];let y=wrapText(x,'“'+ay[0]+'”',80,top+chh*5+100,W-160,48);
+    x.fillStyle='#5b6a61';x.font='600 30px Nunito, sans-serif';x.fillText(ay[1],80,y+46);
+    x.fillStyle='#2f6b4f';x.font='800 40px Nunito, sans-serif';x.fillText('namazbahcesi.com',80,H-70);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    const file=new File([blob],'namaz-fidanim.png',{type:'image/png'});
+    gc('bahce-paylasildi','Fidanlık paylaşıldı',1);
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'Namaz Fidanım · namazbahcesi.com'})}catch(e){}}
+    else{const u=URL.createObjectURL(blob);modal(`<h3>Fidanlığın hazır</h3><img src="${u}" alt="Fidanlık görseli" style="width:100%;border-radius:16px;border:1px solid var(--line)"><p class="small muted">Görseli kaydetmek için üzerine basılı tut ya da aşağıdaki düğmeye dokun.</p><div class="row"><a class="btn" href="${u}" download="${file.name}">Görseli indir</a><button class="btn ghost" data-close>Kapat</button></div>`)}
+  }catch(e){toast('Görsel hazırlanamadı. Tekrar dener misin?')}
+  if(btn){btn.disabled=false;btn.textContent='Fidanlığımı paylaş'}
+}
 /* ---------- BUGÜN ---------- */
 let view=today();
 function grow(){
@@ -499,12 +597,12 @@ function grow(){
   view=today();render();toast(nm('Fidanlığın büyüdü {ad}! {n} yeni fidan yeri seni bekliyor.'.replace('{n}','40')),1,0);
 }
 function askGrow(){
-  modal(`<h3>Fidanlığını büyüt</h3><p>Fidanlıkne 40 gün daha eklenir. Bütün ağaçlerin ve işaretlemelerin yerinde kalır, sayacın ${L()+1}. günden devam eder.</p><div class="row"><button class="btn" id="gyes">+40 gün ekle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
+  modal(`<h3>Fidanlığını büyüt</h3><p>Fidanlığına 40 gün daha eklenir. Bütün ağaçların ve işaretlemelerin yerinde kalır, sayacın ${L()+1}. günden devam eder.</p><div class="row"><button class="btn" id="gyes">+40 gün ekle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
   document.getElementById('gyes').onclick=grow;
 }
 function doneCard(){
   const k=Math.round(L()/40);
-  return `<div class="card" style="text-align:center;background:linear-gradient(160deg,var(--blush),var(--card))"><h3>${k>1?k+'. ':''}Fidanlıkn tamamlandı!</h3><p>${L()} günü geride bıraktın. Devam etmek ister misin?</p><div class="row" style="justify-content:center"><button class="btn" data-grow>Fidanlığını büyüt (+40 gün)</button><button class="btn ghost" data-newcamp>Yeni fidanlık başlat</button></div></div>`;
+  return `<div class="card" style="text-align:center;background:linear-gradient(160deg,var(--blush),var(--card))"><h3>${k>1?k+'. ':''}Fidanlığın tamamlandı!</h3><p>${L()} günü geride bıraktın. Devam etmek ister misin?</p><div class="row" style="justify-content:center"><button class="btn" data-grow>Fidanlığını büyüt (+40 gün)</button><button class="btn ghost" data-newcamp>Yeni fidanlık başlat</button></div></div>`;
 }
 function bindDone(el){
   el.querySelectorAll('[data-grow]').forEach(b=>b.onclick=askGrow);
@@ -512,6 +610,8 @@ function bindDone(el){
 }
 function renderBugun(){
   const el=document.getElementById('v-bugun');
+  if(!S&&!introSeen()){el.innerHTML=introHTML();bindIntro();return}
+  document.body.classList.remove('introOn');
   if(!S){el.innerHTML=setupHTML();bindSetup();return}
   const C=camp(),first=C[0].k,last=C[C.length-1].k,t=today();
   if(view<first)view=first; if(view>t&&t>=first)view=t; if(view>last)view=last;
@@ -555,6 +655,7 @@ function toggle(key){
   let msg;const part=key.split('_')[1];
   if(fc(view)===5&&!d.c){d.c=1;save();gc('gun-tamamlandi','Bir gün tamamlandı (5 vakit)',1);const nd2=camp().filter(x=>!x.oz&&fc(x.k)===5).length;if(nd2===40)gc('kamp-bitti','40 gün tamamlandı',1);if(nd2>=40&&nd2%40===0){gc('bahce-tamamlandi','Bahçe tamamlandı ('+nd2+' gün)',1);if(nd2===L())setTimeout(()=>{modal(doneCard().replace('class="card"','class="card" style="box-shadow:none;margin:0"')+'<div class="row" style="justify-content:center"><button class="btn ghost" data-close>Sonra karar veririm</button></div>');bindDone(document.getElementById('modalBody'))},1600)}}
   if(rk(view)===40&&!d.t){d.t=1;save();gc('tam-gun','40 rekatın hepsi kılındı',1)}
+  if((rk(view)===40&&before.r<40)||(fc(view)===5&&before.f<5))petals(rk(view)===40?34:22);
   if(rk(view)===40&&before.r<40)msg=pick(MSG.full);
   else if(fc(view)===5&&before.f<5){const nd=camp().filter(x=>!x.oz&&fc(x.k)===5).length;msg=MILE[nd]||(nd>40&&nd%40===0?'{ad}, {k}. fidanlığın tamamlandı! {d} gün boyunca namazına sahip çıktın. Allah kabul etsin.'.replace('{k}',nd/40).replace('{d}',nd):'')||pick(MSG.day)}
   else msg=pick(part==='f'?MSG.f:part==='v'?MSG.v:MSG.s);
@@ -578,6 +679,7 @@ function renderBahce(){
   ${chunks.map((ch,ci)=>{const ok=ch.filter(x=>x.k<=t&&fc(x.k)===5).length,fin=ch[ch.length-1].k<t||(ch.every(x=>x.k<=t)&&ok===40);return `<div class="gsec"><div class="ghead"><b>${chunks.length>1?(ci+1)+'. ':''}Fidanlık</b><span>${ok}/40${fin?' ✓':''}</span></div><div class="garden" role="img" aria-label="${ci+1}. fidanlık, ${ok} gün tamamlandı">${ch.map((x,j)=>{const i=ci*40+j;return `<div class="slot ${x.k===t?'today':''}" title="${esc(fmt(x.k,{day:'numeric',month:'short'}))}"><b>${x.n}</b>${x.k>t?`<svg viewBox="0 0 100 120"><ellipse cx="50" cy="110" rx="14" ry="4" fill="none" stroke="#d9b9a6" stroke-dasharray="3 3"/></svg>`:flower(stage(x.k),i)}</div>`}).join('')}</div></div>`}).join('')}
   <div class="legend">${[0,1,2,3,4].map(s=>`<span>${flower(s,0)}${STAGE_TXT[s]}</span>`).join('')}</div>
   <p class="small muted">Tohum: henüz işaret yok · Filiz: 1-2 farz · Fidan: 3-4 farz · Ağaç: 5 farz · Meyveli ağaç: sünnetler ve vitirle 40 rekat</p>
+  <div class="row" style="margin:10px 0 4px"><button class="btn" type="button" id="shareG">Fidanlığımı paylaş</button></div>
   <div class="stats" style="margin-top:14px">
    <div class="stat"><strong>${streak()}</strong>günlük seri</div>
    <div class="stat"><strong>${best()}</strong>en uzun seri</div>
@@ -592,6 +694,7 @@ function renderBahce(){
   <p class="small muted" style="text-align:center">Adını, başlangıç gününü ve yedeğini <a href="#ayarlar">Ayarlar</a> sayfasından değiştirebilirsin.</p>
   </div>`;
   bindDone(el);
+  const sg=document.getElementById('shareG');if(sg)sg.onclick=shareGarden;
 }
 function renderAyarlar(){
   const el=document.getElementById('ayarDyn');
@@ -623,7 +726,7 @@ function renderAyarlar(){
     <p id="cfStatus" class="small" role="status" aria-live="polite"></p>
    </form>
   </div>
-  ${S?`<div class="card"><h3>Fidanlığını büyüt</h3><p class="small muted">Fidanlıkn şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; ağaçlerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button></div></div>`:''}
+  ${S?`<div class="card"><h3>Fidanlığını büyüt</h3><p class="small muted">Fidanlığın şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; ağaçların ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button></div></div>`:''}
   ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
 `;
   if(S){
@@ -719,6 +822,7 @@ function route(force){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   if(v!==lastV){lastV=v;gc('/'+v,{bugun:'Bugün',bahce:'Fidanlığım',rehber:'Rehber',dualar:'Dualar',ayarlar:'Ayarlar',kurulum:'Telefona kaydet'}[v]||v)}
+  if(v!=='bugun')document.body.classList.remove('introOn');
   if(v==='bugun')renderBugun();if(v==='bahce')renderBahce();if(v==='dualar')renderDua();if(v==='ayarlar')renderAyarlar();
   if(ANCH[h]){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),30)}else window.scrollTo(0,0);
 }
