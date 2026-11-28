@@ -185,7 +185,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 <section class="view" id="v-rehber" aria-label="Namaz rehberi">
   <h1>Namaz Rehberi</h1>
   <p class="muted">Hanefi mezhebine ve Diyanet İşleri Başkanlığı'nın namaz ilmihaline göre hazırlanmıştır.</p>
-  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-kilinis">Kılınış</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a><a href="#r-ozel">Özel günler</a><a href="#kaynaklar">Kaynaklar</a></nav>
+  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-kilinis">Kılınış</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a></nav>
 
   <div class="card" id="r-rekat">
     <h3>Beş vakit namaz kaç rekattır?</h3>
@@ -268,23 +268,6 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
     <p class="small muted">Kunut dualarını henüz bilmeyen kişi ezberleyene kadar "Rabbenâ âtinâ..." duasını ya da üç kez "Allâhümmağfirlî" okuyabilir.</p>
   </div>
 
-  <div class="card" id="r-ozel">
-    <h3>Özel günler</h3>
-    <p>Kadınlar özel günlerinde (hayız ve lohusalık) namaz kılmaz. Bu günlerde kılınmayan namazlar <b>kaza edilmez</b>. Bu günler dua, zikir ve tesbihle değerlendirilebilir.</p>
-    <p>Bu uygulamada o günleri <b>"Özel gün"</b> olarak işaretleyebilirsin. Seri bozulmaz, kamp o kadar gün uzar. Böylece 40 günün hep tamamlanır.</p>
-  </div>
-
-  <h2 id="kaynaklar">Kaynaklar</h2>
-  <div class="card">
-    <ul class="src">
-      <li><b>Diyanet İşleri Başkanlığı, Namaz İlmihali</b>: namazın şartları, rükünleri, kılınışı, rekat sayıları, vitir ve kadınlara özel duruşlar.<br><a href="https://namaz.diyanet.gov.tr" target="_blank" rel="noopener">namaz.diyanet.gov.tr</a></li>
-      <li><b>Diyanet İşleri Başkanlığı, İlmihal I: İman ve İbadetler</b> (Hanefi fıkhı esas alınmıştır): özel günlerde namaz ve kaza hükmü.</li>
-      <li><b>Diyanet İşleri Başkanlığı, Kur'an-ı Kerim Meali</b>: surelerin Arapça metni ve anlamı için.<br><a href="https://kuran.diyanet.gov.tr" target="_blank" rel="noopener">kuran.diyanet.gov.tr</a></li>
-      <li><b>Din İşleri Yüksek Kurulu</b>: sık sorulan dini sorular.<br><a href="https://kurul.diyanet.gov.tr" target="_blank" rel="noopener">kurul.diyanet.gov.tr</a></li>
-    </ul>
-    <p class="small muted"><b>Gizlilik:</b> İşaretlemelerin yalnızca senin telefonunda saklanır. Sitede çerez kullanmayan, kişisel veri toplamayan anonim bir ziyaretçi sayacı (GoatCounter) kullanılır. Bu sayaç sadece toplam sayıları görür, kimin ne işaretlediğini görmez. Ayarlar sayfasındaki "Bize ulaşın" formundan bir mesaj gönderirsen, yazdığın bilgiler Web3Forms aracılığıyla bize e-posta olarak iletilir.</p>
-    <p class="small muted">Mealler, Diyanet meali esas alınarak sade bir dille yazılmıştır. Ayrıntılı meal için kuran.diyanet.gov.tr'ye bakabilirsin. Okunuşlar öğrenmeye yardımcı olmak içindir. Doğru telaffuz için bir hocadan ya da Diyanet'in sesli kaynaklarından dinleyerek öğrenmek en sağlıklısıdır.</p>
-  </div>
 </section>
 
 <!-- DUALAR -->
@@ -302,7 +285,20 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 </section>
 
 <!-- AYARLAR -->
-<section class="view" id="v-ayarlar" aria-label="Ayarlar"></section>
+<section class="view" id="v-ayarlar" aria-label="Ayarlar">
+  <div id="ayarDyn"></div>
+  <div class="card" id="kaynaklar"><h3>Kaynaklar ve gizlilik</h3>
+    <ul class="src">
+      <li><b>Diyanet İşleri Başkanlığı, Namaz İlmihali</b>: namazın şartları, rükünleri, kılınışı, rekat sayıları, vitir ve kadınlara özel duruşlar.<br><a href="https://namaz.diyanet.gov.tr" target="_blank" rel="noopener">namaz.diyanet.gov.tr</a></li>
+      <li><b>Diyanet İşleri Başkanlığı, İlmihal I: İman ve İbadetler</b> (Hanefi fıkhı esas alınmıştır): özel günlerde namaz ve kaza hükmü.</li>
+      <li><b>Diyanet İşleri Başkanlığı, Kur'an-ı Kerim Meali</b>: surelerin Arapça metni ve anlamı için.<br><a href="https://kuran.diyanet.gov.tr" target="_blank" rel="noopener">kuran.diyanet.gov.tr</a></li>
+      <li><b>Din İşleri Yüksek Kurulu</b>: sık sorulan dini sorular.<br><a href="https://kurul.diyanet.gov.tr" target="_blank" rel="noopener">kurul.diyanet.gov.tr</a></li>
+    </ul>
+    <p class="small muted"><b>Gizlilik:</b> İşaretlemelerin yalnızca senin telefonunda saklanır. Sitede çerez kullanmayan, kişisel veri toplamayan anonim bir ziyaretçi sayacı (GoatCounter) kullanılır. Bu sayaç sadece toplam sayıları görür, kimin ne işaretlediğini görmez. Yukarıdaki "Bize ulaşın" formundan bir mesaj gönderirsen, yazdığın bilgiler Web3Forms aracılığıyla bize e-posta olarak iletilir.</p>
+    <p class="small muted">Mealler, Diyanet meali esas alınarak sade bir dille yazılmıştır. Ayrıntılı meal için kuran.diyanet.gov.tr'ye bakabilirsin. Okunuşlar öğrenmeye yardımcı olmak içindir. Doğru telaffuz için bir hocadan ya da Diyanet'in sesli kaynaklarından dinleyerek öğrenmek en sağlıklısıdır.</p>
+  </div>
+  <p class="small muted" style="text-align:center">Namaz Bahçesi · namazbahcesi.com</p>
+</section>
 
 <!-- KURULUM -->
 <section class="view" id="v-kurulum" aria-label="Ana ekrana ekle">
@@ -593,7 +589,7 @@ function renderBahce(){
   bindDone(el);
 }
 function renderAyarlar(){
-  const el=document.getElementById('v-ayarlar');
+  const el=document.getElementById('ayarDyn');
   el.innerHTML=`<h1>Ayarlar</h1>
   ${S?`<div class="card"><h3>Bilgilerim</h3>
    <label for="en">Adım</label><input id="en" maxlength="30" value="${esc(S.name)}">
@@ -624,7 +620,7 @@ function renderAyarlar(){
   </div>
   ${S?`<div class="card"><h3>Bahçeni büyüt</h3><p class="small muted">Bahçen şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; çiçeklerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button></div></div>`:''}
   ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
-  <p class="small muted" style="text-align:center">Namaz Bahçesi · namazbahcesi.com</p>`;
+`;
   if(S){
   document.getElementById('saveSet').onclick=()=>{const n=document.getElementById('en').value.trim();const s=document.getElementById('es').value;if(n)S.name=n;if(s)S.start=s;save();renderAyarlar();toast('Kaydedildi.')};
   document.getElementById('bak').onclick=backup;
@@ -700,7 +696,7 @@ function renderDua(){
   if(filt==='tesb'){renderTesb();return}
   const list=filt==='dua'?DUA:SURE;
   document.getElementById('duaList').innerHTML=list.map(x=>`<article class="card"><span class="tag">${esc(x.w)}</span><h3>${esc(x.t)}</h3>
-  <p class="ar" lang="ar">${x.ar}</p><p class="lbl">Okunuşu</p><p class="ok">${esc(x.ok)}</p><p class="lbl">Anlamı</p><p class="meal">${esc(x.m)}</p></article>`).join('')+(filt==='sure'?'<p class="small muted">Mealler Diyanet Kur\'an Meali esas alınarak sadeleştirilmiştir. Kaynaklar Rehber sekmesinin sonundadır.</p>':'');
+  <p class="ar" lang="ar">${x.ar}</p><p class="lbl">Okunuşu</p><p class="ok">${esc(x.ok)}</p><p class="lbl">Anlamı</p><p class="meal">${esc(x.m)}</p></article>`).join('')+(filt==='sure'?'<p class="small muted">Mealler Diyanet Kur\'an Meali esas alınarak sadeleştirilmiştir. Kaynaklar Ayarlar sayfasındadır.</p>':'');
   document.querySelectorAll('.seg [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
 }
 document.querySelectorAll('.seg [data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;renderDua()});
@@ -710,7 +706,7 @@ document.getElementById('aZ').onclick=()=>setAr(arSize+3);
 
 /* ---------- yönlendirme ---------- */
 const VIEWS=['bugun','bahce','rehber','dualar','ayarlar','kurulum'];
-const ANCH={kaynaklar:'rehber','r-rekat':'rehber','r-sart':'rehber','r-kilinis':'rehber','r-fark':'rehber','r-vitir':'rehber','r-ozel':'rehber'};
+const ANCH={kaynaklar:'ayarlar','r-rekat':'rehber','r-sart':'rehber','r-kilinis':'rehber','r-fark':'rehber','r-vitir':'rehber'};
 let lastV='';
 function route(force){
   const h=force||(location.hash||'').slice(1);
