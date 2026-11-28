@@ -81,6 +81,7 @@ Her çalışma oturumunun başında GoatCounter'a bakılır (giriş Kübra'da; p
 - [x] 28 Kasım 2026: Search Console doğrulandı, sitemap gönderildi (ilk gün "Getirilemedi" görünüyordu, birkaç gün içinde tekrar bakılacak). 1c veri tasarrufu yayında (sw kok v5, kadın v11, erkek v11).
 - [x] 28 Kasım 2026: 1d güvenlik etiketleri ve Bahçem "Sünnetler ve vitir" yüzdesi düzeltmesi (9 yerine gerçek kalem sayısı, 8) yayında (sw kok v7, kadın v13, erkek v13).
 - [ ] SEO sıradakiler: 2. aşama dualar/sureler/rehber/tesbihat için ayrı statik sayfalar, isteğe bağlı İngilizce tanıtım sayfası, isteğe bağlı notları gizli depoya taşımak.
+- [ ] **Koyu tema (sonra çalışılacak, Kübra'nın kararı 28 Kasım 2026):** Samsung Internet, telefon koyu moddayken sitenin renklerini kendisi koyulaştırıyor ("light only" ayarını dikkate almıyor; Samsung'a göre geliştirici tarafında kapatma yolu yok, site kendi koyu temasını sunarsa onunki uygulanıyor). Plan: önce tek sayfada basit koyu tema ile Samsung telefonda deneme, işe yararsa pembe/yeşil paletleri, çizimleri ve tesbihi koyu zemin için tasarlama; Ayarlar'a Açık / Koyu / Telefona göre seçeneği.
 - [ ] Kunut dualarına Diyanet portalındaki gibi durak işaretleri eklensin mi? Kübra karar verecek.
 - [x] GitHub "Enforce HTTPS" açık (28 Kasım 2026 kontrol edildi: http ve www adresleri https://namazbahcesi.com adresine yönleniyor).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
