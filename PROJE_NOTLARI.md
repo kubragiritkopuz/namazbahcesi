@@ -19,6 +19,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 | Ana depo | github.com/kubragiritkopuz/namazbahcesi | `main` = canlı, `onizleme` = yayın bekleyen işler |
 | Eski depo (köprü) | github.com/kubragiritkopuz/namaz-bahcem | Eski github.io linkini, veriyi taşıyarak namazbahcesi.com'a yönlendirir. **Silinmemeli.** |
 | Alan adı ve DNS | turkticaret.net | 4 A kaydı (185.199.108–111.153), www → kubragiritkopuz.github.io CNAME. DNS koruması açık (güvenlik sorusu ister). |
+| Google Search Console | URL ön eki mülkü: https://namazbahcesi.com/ | HTML dosyasıyla doğrulandı: kökteki `googled2734a0381adc888.html` **silinmemeli** (silinirse doğrulama düşer). |
 | İstatistik | https://namazbahcem.goatcounter.com | Çerezsiz, kimliksiz sayaç |
 | İletişim formu | Web3Forms, form "Namaz Bahçesi - Bize Ulaşın" | Mesajlar namazbahcesi@gmail.com adresine gelir. Ücretsiz: ayda 250 mesaj. Erişim anahtarı kodda (herkese açık olması sorun değil). |
 | Metin listesi | Masaüstü › Namaz Bahçesi › Namaz Bahçesi Metinler.xlsx | Günün ayetleri, bütün motivasyon cümleleri ve tanıtım ekranı metinleri |
