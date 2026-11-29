@@ -87,7 +87,7 @@ Her çalışma oturumunun başında GoatCounter'a bakılır (giriş Kübra'da; p
 - [x] 29 Kasım 2026: Seçim ekranı 4. maddedeki "dokunmatik zikirmatik" ifadesi Kübra'nın kararıyla böyle kalıyor.
 - [ ] SEO sıradakiler: 2. aşama dualar/sureler/rehber/tesbihat için ayrı statik sayfalar, isteğe bağlı İngilizce tanıtım sayfası, isteğe bağlı notları gizli depoya taşımak.
 - [ ] **Koyu tema (sonra çalışılacak, Kübra'nın kararı 28 Kasım 2026):** Samsung Internet, telefon koyu moddayken sitenin renklerini kendisi koyulaştırıyor ("light only" ayarını dikkate almıyor; Samsung'a göre geliştirici tarafında kapatma yolu yok, site kendi koyu temasını sunarsa onunki uygulanıyor). Plan: önce tek sayfada basit koyu tema ile Samsung telefonda deneme, işe yararsa pembe/yeşil paletleri, çizimleri ve tesbihi koyu zemin için tasarlama; Ayarlar'a Açık / Koyu / Telefona göre seçeneği.
-- [ ] Kunut dualarına Diyanet portalındaki gibi durak işaretleri eklensin mi? Kübra karar verecek.
+- [ ] Kunut dualarına durak işaretleri: 29 Kasım 2026'da Kübra "şimdilik böyle kalsın" dedi (durak işareti yok). İleride istenirse Diyanet Namaz Portalı esas alınır.
 - [x] GitHub "Enforce HTTPS" açık (28 Kasım 2026 kontrol edildi: http ve www adresleri https://namazbahcesi.com adresine yönleniyor).
 - [ ] Tasarım yönü kararı (A / B / C ya da karışım).
 - [ ] Arapça metinleri ve erkek duruşlarını bir hocaya kontrol ettir.
