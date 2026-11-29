@@ -101,6 +101,7 @@ with sync_playwright() as p:
         if v=='erkek':
             c=newctx(b);pg=c.new_page()
             c.add_init_script("localStorage.setItem('namazFidanim40_v1',JSON.stringify({name:'A',start:'2026-11-20',days:{}}))")
+            import datetime as _dt;pg.clock.set_fixed_time(_dt.datetime(2026,11,28,12,0))  # Cumartesi: bir gün geri = Cuma
             pg.goto(U+'erkek/index.html');pg.wait_for_timeout(500);pg.click('#prev');pg.wait_for_timeout(200)
             ok('[erkek] Cuma günü öğle yerine Cuma kartı',('Cuma' in pg.inner_text('#v-bugun')) and ('cemaatle' in pg.inner_text('#v-bugun')))
             c.close()
