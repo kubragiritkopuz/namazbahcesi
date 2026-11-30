@@ -64,7 +64,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 
 - **Ana ekrana ekleme rehber resimleri:** Android resmi ağaç simgeli ve ortaktır; kadın sürümünde de böyle kalacak (Kübra'nın kararı, 1 Aralık 2026). Erkek sürümünde ad "Namaz Fidanım" (`erkek/ana-ekran-android-2.jpg`).
 
-- **Büyütmeyi geri alma (1 Aralık 2026, önizlemede):** Ayarlar › Bahçeni/Fidanlığını büyüt kartında, bahçe 40 günden uzunsa "Son eklenen 40 günü kaldır" düğmesi çıkar. Sadece kaldırılacak günlerde hiç işaretleme yoksa izin verir (veri kaybolmaz); varsa "Kaldırılamıyor" der. Büyütme mesajında "Yanlışlıkla eklediysen Ayarlar'dan geri alabilirsin." yazar. Sayaç olayı: bahce-kucultuldu / fidanlik-kucultuldu. Test: `araclar/test/kucultme_test.py`.
+- **Büyütmeyi geri alma (1 Aralık 2026'da yayına alındı):** Ayarlar › Bahçeni/Fidanlığını büyüt kartında, bahçe 40 günden uzunsa "Son eklenen 40 günü kaldır" düğmesi çıkar. Sadece kaldırılacak günlerde hiç işaretleme yoksa izin verir (veri kaybolmaz); varsa "Kaldırılamıyor" der. Büyütme mesajında "Yanlışlıkla eklediysen Ayarlar'dan geri alabilirsin." yazar. Sayaç olayı: bahce-kucultuldu / fidanlik-kucultuldu. Test: `araclar/test/kucultme_test.py`.
 
 ## 5. Çalışma kuralları (Kübra'nın tercihleri)
 1. **Hiçbir değişiklik onay olmadan canlıya alınmaz.** Önce önizleme (ekran görüntüsü, gerekirse /onizleme/ test sürümü), sonra "yayına al".
@@ -83,6 +83,7 @@ Her çalışma oturumunun başında GoatCounter'a bakılır (giriş Kübra'da; p
 
 ## 7. Bekleyen işler (29 Kasım 2026)
 - [x] 28 Kasım 2026'da yayına alındı: tanıtım ekranları, yaprak yağmuru, bahçe paylaşma görseli, erkek versiyonu düzeltmeleri, WhatsApp bölümünün kaldırılması (sw v7).
+- [x] 1 Aralık 2026 (ikinci yayın): büyütmeyi geri alma ("Son eklenen 40 günü kaldır"). SW: kadın v19, erkek v19, minik bahçem v2, minik fidanım v2 (kök v11 değişmedi).
 - [x] 1 Aralık 2026 yayını: çocuk sürümleri (Minik Bahçem /cocuk/kiz/, Minik Fidanım /cocuk/erkek/), seçim ekranında çocuk kartları, Rehber'de Nasıl kılınır (resimli, PNG kaydet), Ayarlar yeni sırası, erkek Android rehber resmi. SW: kök v11, kadın v18, erkek v18, minik bahçem v1, minik fidanım v1.
 - [x] 28 Kasım 2026'da yayına alındı: resimli ana ekrana ekleme anlatımı, güncel iPhone/Android adımları (sw v8).
 - [x] 28 Kasım 2026'da yayına alındı: yerel yazı tipleri, durak işaretli Diyanet sure metinleri, tek Arapça yazı tipi, Âyete'l-Kürsî ve Salli/Bârik Diyanet metni (sw kok v3, kadın v9, erkek v9).
