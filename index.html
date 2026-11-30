@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-Oz5jrE7QXrIZZzm0j21CYcPhTJUe2H9+6f4HTzWtkxw=' 'sha256-sivJKlz4Bf9QZx/mtCuxzYwcn5nvFtH5UqC03ApYV4g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-julaJzyFFDcfUsDQwF9XoEkAMF/KTSZ0mWIB5+j/8Ug=' 'sha256-WYXpBpaEmHynxnuukyKKMEuvvCCRTM39Lw/zwJjdZQg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,10 +38,13 @@
     s=localStorage.getItem('namazSecim');
     if(!s&&localStorage.getItem('namazBahcem40_v1'))s='kadin';
     if(!s&&localStorage.getItem('namazFidanim40_v1'))s='erkek';
+    if(!s&&localStorage.getItem('namazMinikBahcem40_v1'))s='cocuk-kiz';
+    if(!s&&localStorage.getItem('namazMinikFidanim40_v1'))s='cocuk-erkek';
   }catch(e){}
-  if(s==='kadin'||s==='erkek'){
+  var y={kadin:'kadin/',erkek:'erkek/','cocuk-kiz':'cocuk/kiz/','cocuk-erkek':'cocuk/erkek/'}[s];
+  if(y){
     document.documentElement.style.visibility='hidden';
-    location.replace(s+'/index.html'+(h||''));
+    location.replace(y+'index.html'+(h||''));
   }
 })();
 </script>
@@ -112,7 +115,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,9vw,48px)
 .c p{margin:0;color:var(--soft);font-size:15px}
 .go{display:inline-flex;align-items:center;min-height:42px;margin-top:10px;padding:0 16px;border-radius:999px;color:#fff;font-weight:800;font-size:15px}
 .k .go{background:#b8506b}.e .go{background:#2f6b4f}
-.note{color:var(--soft);font-size:14px;text-align:center;margin-top:22px;max-width:32em}
+.kidsh{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;margin:30px 0 12px;text-align:center}.note{color:var(--soft);font-size:14px;text-align:center;margin-top:22px;max-width:32em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 a,.zbtn,.chip{-webkit-touch-callout:none}.nav a,.zbtn{-webkit-user-select:none;user-select:none}
 .feats{gap:0 28px}.f{background:none;border:0;border-radius:0;padding:14px 2px;border-bottom:1px solid var(--line);grid-template-columns:28px minmax(0,1fr)}
@@ -135,6 +138,18 @@ a,.zbtn,.chip{-webkit-touch-callout:none}.nav a,.zbtn{-webkit-user-select:none;u
   </a>
 </div>
 
+<h2 class="kidsh">Çocuklar için</h2>
+<div class="cards">
+  <a class="c k" href="cocuk/kiz/index.html" data-v="cocuk-kiz">
+    <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M-4 128 C30 112 70 136 124 116" stroke="#f6e6d6" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-4 128 C30 112 70 136 124 116" stroke="#e9cdb5" stroke-width="1.6" stroke-dasharray="4 6" fill="none"/><ellipse cx="60" cy="121" rx="30" ry="9" fill="#fff" stroke="#f3d6de" stroke-width="2.5"/><svg x="12" y="2" width="96" height="115" viewBox="0 0 100 120"><ellipse cx="50" cy="114" rx="22" ry="5" fill="#c9a48a" opacity=".55"/><path d="M50 112 C50 90 48 78 50 60" stroke="#6f9a68" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 92 C38 88 32 80 30 72 C42 74 48 82 50 92Z" fill="#8fb886"/><path d="M50 84 C62 80 68 72 70 64 C58 66 52 74 50 84Z" fill="#7aa771"/><g transform="translate(50 46)"><ellipse rx="10" ry="17" cy="-15" fill="#e98fa6" opacity="1" transform="rotate(0)"/><ellipse rx="10" ry="17" cy="-15" fill="#c25a73" opacity="0.85" transform="rotate(45)"/><ellipse rx="10" ry="17" cy="-15" fill="#e98fa6" opacity="1" transform="rotate(90)"/><ellipse rx="10" ry="17" cy="-15" fill="#c25a73" opacity="0.85" transform="rotate(135)"/><ellipse rx="10" ry="17" cy="-15" fill="#e98fa6" opacity="1" transform="rotate(180)"/><ellipse rx="10" ry="17" cy="-15" fill="#c25a73" opacity="0.85" transform="rotate(225)"/><ellipse rx="10" ry="17" cy="-15" fill="#e98fa6" opacity="1" transform="rotate(270)"/><ellipse rx="10" ry="17" cy="-15" fill="#c25a73" opacity="0.85" transform="rotate(315)"/><circle r="9" fill="#e5b45a"/><circle r="3" cx="-2" cy="-2" fill="#f7dc9a"/></g><g fill="#e5b45a"><circle cx="18" cy="22" r="2.4"/><circle cx="84" cy="30" r="2"/><circle cx="80" cy="12" r="1.6"/><circle cx="14" cy="44" r="1.6"/></g></svg><g transform="translate(84 6) scale(.6)"><ellipse cx="15" cy="17" rx="11" ry="9" fill="#b48ad9"/><ellipse cx="33" cy="17" rx="11" ry="9" fill="#b48ad9"/><ellipse cx="16" cy="31" rx="8" ry="7" fill="#ec6f96"/><ellipse cx="32" cy="31" rx="8" ry="7" fill="#ec6f96"/><rect x="22.5" y="12" width="3" height="26" rx="1.5" fill="#4a3540"/><path d="M23 12 L19 6 M25 12 L29 6" stroke="#4a3540" stroke-width="1.6" stroke-linecap="round"/></g></svg>
+    <div><small>Kız çocuklar için</small><h2>Minik Bahçem</h2><p>Bahçe yolunda her gün bir taşa çiçek dikilir, yolda misafirler gelir.</p><span class="go">Minik Bahçeme git →</span></div>
+  </a>
+  <a class="c e" href="cocuk/erkek/index.html" data-v="cocuk-erkek">
+    <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M-4 128 C30 112 70 136 124 116" stroke="#efe3cf" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-4 128 C30 112 70 136 124 116" stroke="#d7c3a3" stroke-width="1.6" stroke-dasharray="4 6" fill="none"/><ellipse cx="60" cy="121" rx="30" ry="9" fill="#fff" stroke="#cfe3c8" stroke-width="2.5"/><svg x="12" y="2" width="96" height="115" viewBox="0 0 100 120"><ellipse cx="50" cy="114" rx="24" ry="5" fill="#b89a74" opacity=".55"/><path d="M45 112 C47 96 47 82 48 66 L52 66 C53 82 53 96 55 112Z" fill="#8a6a3d"/><path d="M50 84 L38 72M50 78 L63 68" stroke="#8a6a3d" stroke-width="3" stroke-linecap="round"/><g><circle cx="50" cy="42" r="26" fill="#3f7d57"/><circle cx="31" cy="54" r="17" fill="#5f9e74"/><circle cx="69" cy="54" r="17" fill="#5f9e74"/><circle cx="50" cy="30" r="17" fill="#5f9e74"/><circle cx="44" cy="30" r="5" fill="#fff" opacity=".15"/></g><g fill="#e5b45a"><circle cx="38" cy="44" r="3.4"/><circle cx="60" cy="36" r="3.4"/><circle cx="66" cy="56" r="3.2"/><circle cx="46" cy="58" r="3"/><circle cx="30" cy="58" r="2.8"/></g><g fill="#c9563f"><circle cx="54" cy="48" r="3"/><circle cx="40" cy="30" r="2.6"/></g></svg><g transform="translate(84 6) scale(.6)"><circle cx="22" cy="28" r="13" fill="#b07a4a"/><circle cx="30" cy="20" r="8" fill="#b07a4a"/><path d="M37 20 L44 22 L37 24Z" fill="#ef8f2f"/><circle cx="32" cy="18" r="1.8" fill="#263a2b"/><path d="M12 28 C18 23 26 25 28 32 C21 34 15 33 12 28Z" fill="#8a5a33"/><circle cx="22" cy="33" r="5" fill="#f0dcc0"/></g></svg>
+    <div><small>Erkek çocuklar için</small><h2>Minik Fidanım</h2><p>Orman yolunda her gün bir adım; beş vakit tamam olunca bir ağaç yetişir.</p><span class="go">Minik Fidanıma git →</span></div>
+  </a>
+</div>
+
 <section class="about" aria-labelledby="hakkinda">
   <h2 id="hakkinda">Neler var?</h2>
   <div class="feats">
@@ -154,7 +169,7 @@ a,.zbtn,.chip{-webkit-touch-callout:none}.nav a,.zbtn{-webkit-user-select:none;u
   document.querySelectorAll('.c').forEach(a=>a.addEventListener('click',()=>{
     const v=a.dataset.v;
     try{localStorage.setItem('namazSecim',v)}catch(e){}
-    try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'secim-'+v,title:'Seçim: '+(v==='kadin'?'Kadın':'Erkek'),event:true})}catch(e){}
+    try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'secim-'+v,title:'Seçim: '+({kadin:'Kadın',erkek:'Erkek','cocuk-kiz':'Kız çocuk','cocuk-erkek':'Erkek çocuk'}[v]||v),event:true})}catch(e){}
   }));
   const s=document.getElementById('gcjs');
   if(s)s.addEventListener('load',()=>{try{window.goatcounter.count({path:'/',title:'Karşılama (seçim) ekranı'})}catch(e){}});

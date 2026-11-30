@@ -2,21 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://namazbahcesi.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://namazbahcesi.com/og-genel-2.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://namazbahcesi.com/kadin/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://namazbahcesi.com/og-kadin-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://namazbahcesi.com/kadin/ana-ekran-iphone.jpg</image:loc></image:image>
     <image:image><image:loc>https://namazbahcesi.com/kadin/ana-ekran-android.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://namazbahcesi.com/erkek/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://namazbahcesi.com/og-erkek-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://namazbahcesi.com/erkek/ana-ekran-iphone.jpg</image:loc></image:image>
     <image:image><image:loc>https://namazbahcesi.com/erkek/ana-ekran-android.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://namazbahcesi.com/cocuk/kiz/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://namazbahcesi.com/cocuk/erkek/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

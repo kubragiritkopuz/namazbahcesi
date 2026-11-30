@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sayfa içi <script> bloklarının SHA-256 parmak izlerini hesaplayıp CSP meta etiketini yeniler.
-Kullanım: python3 araclar/csp.py [dosya ...]   (dosya verilmezse index.html, kadin/index.html, erkek/index.html, tasi.html)
+Kullanım: python3 araclar/csp.py [dosya ...]   (dosya verilmezse index.html, kadin/, erkek/, cocuk/kiz/, cocuk/erkek/ index.html ve tasi.html)
 Sayfadaki JavaScript her değiştiğinde yayından önce ÇALIŞTIRILMALI; yoksa tarayıcı kodu engeller ve sayfa boş kalır."""
 import re,sys,hashlib,base64,os
 POL=("default-src 'self'; script-src 'self' https://gc.zgo.at {H}; style-src 'self' 'unsafe-inline'; "
@@ -27,7 +27,7 @@ def kontrol(f):
     return once==sonra
 if __name__=='__main__':
     a=sys.argv[1:]; kont='--kontrol' in a; a=[x for x in a if x!='--kontrol']
-    fs=a or ['index.html','kadin/index.html','erkek/index.html','tasi.html']
+    fs=a or ['index.html','kadin/index.html','erkek/index.html','cocuk/kiz/index.html','cocuk/erkek/index.html','tasi.html']
     if kont:
         bad=[f for f in fs if not kontrol(f)]
         print('CSP parmak izleri GÜNCEL' if not bad else 'CSP parmak izleri ESKİ: '+', '.join(bad)+'  -> python3 araclar/csp.py çalıştır'); sys.exit(1 if bad else 0)
