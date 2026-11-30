@@ -171,6 +171,57 @@ const MILE={1:"İlk ağacın meyve verdi {ad}! Yolculuk başladı.",3:"3 gün ta
 }
 
 
+def mini_yol(cins):
+    """Tanıtımın ilk ekranı için küçük, sabit bir yol çizimi."""
+    h = AYAR[cins]['harita']; agac = cins == 'erkek'
+    P = []
+    for i in range(10):
+        r, c = divmod(i, 5); col = 4 - c if r % 2 else c
+        P.append((42 + col * 64, 46 + r * 96 + (18 if col % 2 else 0)))
+    road = 'M' + ' L'.join(f'{x} {y}' for x, y in P)
+    s = f'<svg viewBox="0 0 340 196" aria-hidden="true" style="display:block;width:100%;height:auto"><rect width="340" height="196" rx="22" fill="{h["bg"]}"/>'
+    s += f'<path d="{road}" fill="none" stroke="{h["yol"]}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="{road}" fill="none" stroke="{h["cizgi"]}" stroke-width="2.5" stroke-dasharray="6 9"/>'
+    durum = ['F', 'F', 'S', 'F', 'F', 'F', 'F', 'T', 'N', 'M']
+    for i, ((x, y), d) in enumerate(zip(P, durum)):
+        R = 24 if d == 'M' else 19
+        st = h['bugun'] if d == 'T' else h['mil'] if d == 'M' else h['ring'] if d in 'FS' else h['ring2']
+        s += f'<circle cx="{x}" cy="{y}" r="{R}" fill="{"#fff" if d != "N" else h["taslar"]}" stroke="{st}" stroke-width="3"/>'
+        c = h['renk'][i % len(h['renk'])]
+        if d == 'F':
+            if agac:
+                s += (f'<g transform="translate({x} {y}) scale(.58)"><rect x="-2.5" y="6" width="5" height="20" rx="2" fill="#8a6a3d"/>' +
+                      ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="{c}"/>' for a, b, r in ((0, -15, 10), (-12, -5, 9), (12, -5, 9), (-10, 7, 7.5), (10, 7, 7.5))) +
+                      '<g fill="#e2513f"><circle cx="-4" cy="-13" r="2.6"/><circle cx="6" cy="-17" r="2.6"/><circle cx="12" cy="-3" r="2.4"/></g></g>')
+            else:
+                s += f'<g transform="translate({x} {y}) scale(.58)">' + ''.join(f'<ellipse rx="8" ry="12" cy="-12" fill="{c}" transform="rotate({r})"/>' for r in (0, 72, 144, 216, 288)) + '<circle r="6.5" fill="#f6c445"/></g>'
+        elif d in 'ST':
+            s += f'<g transform="translate({x} {y})"><path d="M0 11V-1" stroke="#5f9a58" stroke-width="2.5" stroke-linecap="round"/><path d="M0 3C-6 2-8-3-8-7C-2-6 0-2 0 3Z" fill="#8fc485"/><path d="M0 1C6 0 8-5 8-9C2-8 0-4 0 1Z" fill="#74b06a"/></g>'
+        elif d == 'N':
+            s += f'<text x="{x}" y="{y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="{h["no"]}" font-family="Nunito,sans-serif">{i + 1}</text>'
+        elif d == 'M':
+            s += f'<g transform="translate({x - 18} {y - 18}) scale(.75)" opacity=".4">{G[AYAR[cins]["misafir"][1][0]]}</g>'
+        if d == 'T':
+            s += f'<g transform="translate({x} {y - 37})"><rect x="-28" y="-12" width="56" height="22" rx="11" fill="{h["bugun"]}"/><text y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">Bugün</text></g>'
+    return s + '</svg>'
+
+
+def intro_slides(cins):
+    a = AYAR[cins]; k = cins == 'kiz'
+    mis = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0"><svg viewBox="0 0 48 48" style="width:44px;height:44px">{G[m[0]]}</svg><span class="small" style="font-size:11px;line-height:1.2;text-align:center"><b>{m[1]}</b><br>{m[2]}</span></div>' for m in a['misafir'])
+    vak = ''.join("${chip('" + v + "'," + ('true' if i < 3 else 'false') + ",1)}" for i, v in enumerate(['Sabah', 'Öğle', 'İkindi', 'Akşam', 'Yatsı']))
+    return f'''<div class="slides" id="slides">
+   <section class="slide"><div class="ivis">{mini_yol(cins)}</div><h2>{'Her gün bir taş' if k else 'Her gün bir adım'}</h2><p>{'Beş vaktini kıldığın her gün bahçe yolunda bir taşa çiçek dikilir. Biraz eksik kalırsa filiz çıkar.' if k else 'Beş vaktini kıldığın her gün orman yolunda bir ağaç meyve verir. Biraz eksik kalırsa filiz çıkar.'}</p></section>
+   <section class="slide"><div class="ivis" style="text-align:left"><div class="chips">{vak}</div>
+     <div style="margin-top:14px;display:flex;gap:10px;align-items:center;border:1.5px solid var(--rose2);border-radius:16px;padding:10px">${{flower(3,2).replace('<svg ','<svg style="width:40px;height:46px;flex:none" ')}}<b style="font-size:15px">Aferin! {'Bahçe' if k else 'Orman'} yolunda bir adım daha.</b></div></div>
+     <h2>Kıldıkça dokun</h2><p>Namazını kılınca o vaktin düğmesine dokun. Her dokunuşta seni bir aferin bekler. İstersen sünnetleri ve vitri de işaretleyebilirsin.{'' if k else ' Cuma günleri öğle düğmesi Cuma namazına dönüşür.'}</p></section>
+   <section class="slide"><div class="ivis"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">{mis}</div></div>
+     <h2>Yolda misafirler var</h2><p>{'10, 20, 30 ve 40. taşlarda bahçene yeni misafirler gelir. 5 gün üst üste kılarsan kelebek de gelir!' if k else '10, 20, 30 ve 40. adımlarda ormanına yeni misafirler gelir. 5 gün üst üste kılarsan serçe de gelir!'}</p></section>
+   <section class="slide"><div class="ivis"><div style="display:grid;place-items:center;gap:8px"><div class="zbtn tsb itsb" style="cursor:default">${{beads(11)}}<span class="zar" lang="ar">سُبْحَانَ اللّٰهِ</span><span class="zn">11</span><span class="zt">Sübhânallâh · 33</span></div></div></div>
+     <h2>Dualar ve tesbih</h2><p>Namazda okunan sûreleri ve duaları öğren, namazdan sonra tesbihini çek. Hazırsan başlayalım. Bismillah.</p>
+     <p class="small muted" style="margin-top:6px">Büyüklere: Kayıt ve hesap yok. İşaretlemeler sadece bu telefonda saklanır.</p></section>
+  '''
+
+
 def uret(cins):
     a = AYAR[cins]
     src = os.path.join(KOK, a['src']); dst = os.path.join(KOK, a['dst'])
@@ -215,11 +266,12 @@ def uret(cins):
         t = R(t, 'Her kıldığın gün bahçende bir çiçek açacak.', 'Beş vaktini kıldığın her gün bahçe yolunda bir taşa çiçek dikilir.', 1, ad)
         t = R(t, 'Her vakit için farz, sünnet ve vitri ayrı ayrı işaretleyebilirsin. Özel günler kampı bozmaz.',
               'Kıldığın her namazı işaretle. İstersen sünnetleri ve vitri de ekleyebilirsin.', 1, ad)
-        t = R(t, 'Kıldığın her gün bahçende bir çiçek açar. 40 günün sonunda rengârenk bir bahçen olur.',
-              'Beş vaktini kıldığın her gün bahçe yolunda bir taşa çiçek dikilir. Yolda seni kelebek, arı ve tavus kuşu gibi misafirler bekler.', 1, ad)
-        t = R(t, ' Özel günlerini de işaretleyebilirsin; serin bozulmaz, kampın bir gün uzar.', '', 1, ad)
     else:
         t = R(t, 'Her kıldığın gün fidanlığında bir ağaç büyüyecek.', 'Beş vaktini kıldığın her gün orman yolunda bir ağaç meyve verir.', 1, ad)
+
+    # --- tanıtım ekranları
+    t = blok(t, '<div class="slides" id="slides">', '</div>\n  <div class="dots" id="dots">', intro_slides(cins), ad)
+    t = R(t, "i>=3?'" + ('Bahçemi kur' if cins == 'kiz' else 'Fidanlığımı kur') + "'", "i>=3?'Hadi başlayalım'", 1, ad)
 
     # --- mesajlar
     t = blok(t, 'const MSG={', 'const COLORS=', MSGK[cins] + '\n', ad)
