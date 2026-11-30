@@ -252,6 +252,7 @@ def uret(cins):
     t = R(t, f"Versiyon:'{vers} ({a['eski']})'", f"Versiyon:'{'Kız çocuk' if cins == 'kiz' else 'Erkek çocuk'} ({a['ad']})'", 1, ad)
     t = R(t, a['eski'], a['ad'], 'all', ad)
 
+    t = R(t, 'Kadın / erkek versiyonunu değiştir', 'Başka bir versiyona geç', 'all', ad)
     # --- kurulum metni
     t = R(t, 'Kampın başlangıç günü', 'Başlangıç günü', 1, ad)
     t = R(t, '>Kampa başla</button>', '>' + ('Bahçeme başla' if cins == 'kiz' else 'Fidanlığıma başla') + '</button>', 1, ad)
@@ -277,7 +278,7 @@ def uret(cins):
         t = R(t, "document.getElementById('oz').onclick=toggleOz;", "const ozb=document.getElementById('oz');if(ozb)ozb.onclick=toggleOz;", 1, ad)
         kart = ('''  <div class="card ozel"><div><b>Özel gün düğmesi</b><br><span class="small muted">Açarsan Bugün sayfasında özel gün düğmesi görünür. İşaretlediğin özel gün yolunu bozmaz, yolun bir gün uzar.</span></div>'''
                 '''<button type="button" class="switch" id="ozOn" role="switch" aria-checked="${!!S.ozOn}" aria-label="Özel gün düğmesi"></button></div>\n''')
-        t = R(t, '  <div class="card"><h3>Yedek</h3>', kart + '  <div class="card"><h3>Yedek</h3>', 1, ad)
+        t = R(t, '  ${S?`<div class="card"><h3>Bahçeni büyüt</h3>', '  ${S?`' + kart.strip() + '`:\'\'}\n  ${S?`<div class="card"><h3>Bahçeni büyüt</h3>', 1, ad)
         t = R(t, "  document.getElementById('saveSet').onclick=",
               "  const oo=document.getElementById('ozOn');if(oo)oo.onclick=()=>{S.ozOn=!S.ozOn;if(!S.ozOn)delete S.ozOn;save();renderAyarlar()};\n  document.getElementById('saveSet').onclick=", 1, ad)
         t = R(t, "len:Math.max(40,Math.min(4000,+o.len||40))};", "len:Math.max(40,Math.min(4000,+o.len||40))};if(o.ozOn)S.ozOn=true;", 1, ad)

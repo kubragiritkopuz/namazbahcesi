@@ -21,8 +21,8 @@ for d in ['','kadin/','erkek/','cocuk/kiz/','cocuk/erkek/']:
     s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">',1)
     s=s.replace('<title>','<title>ÖNİZLEME · ',1)
     if d: 
-        assert '<div class="card" id="kaynaklar">' in s
-        s=s.replace('<div class="card" id="kaynaklar">',KART+'\n  <div class="card" id="kaynaklar">',1)
+        assert s.count('<div id="ayarDyn"></div>')==1
+        s=s.replace('<div id="ayarDyn"></div>',KART+'\n  <div id="ayarDyn"></div>',1)
     else:
         s=s.replace('</body>',ALT+'\n</body>',1)
     i=s.index('</head>');s=s[:i].replace('https://namazbahcesi.com/','https://namazbahcesi.com/onizleme/')+s[i:]  # HEADFIX

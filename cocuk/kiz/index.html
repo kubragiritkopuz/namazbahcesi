@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-f41RLv2rGWr4nuBceu2T54/M6IWK1cnDg2j5ZKUNOgk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-S6/LtHCCPiFOWLdNLJl2aTUt+Lc3Fj9HGZVtFKUT65k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -360,6 +360,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 
 <!-- AYARLAR -->
 <section class="view" id="v-ayarlar" aria-label="Ayarlar">
+  <h1>Ayarlar</h1>
   <div id="ayarDyn"></div>
   <div class="card" id="kaynaklar"><h3>Kaynaklar ve gizlilik</h3>
     <ul class="src">
@@ -760,22 +761,24 @@ function renderBahce(){
 }
 function renderAyarlar(){
   const el=document.getElementById('ayarDyn');
-  el.innerHTML=`<h1>Ayarlar</h1>
+  el.innerHTML=`
   ${S?`<div class="card"><h3>Bilgilerim</h3>
    <label for="en">Adım</label><input id="en" maxlength="30" value="${esc(S.name)}">
    <label for="es">Başlangıç günü</label><input id="es" type="date" value="${esc(S.start)}">
    <div class="row"><button class="btn" id="saveSet">Kaydet</button></div>
-  </div>
-  <div class="card ozel"><div><b>Özel gün düğmesi</b><br><span class="small muted">Açarsan Bugün sayfasında özel gün düğmesi görünür. İşaretlediğin özel gün yolunu bozmaz, yolun bir gün uzar.</span></div><button type="button" class="switch" id="ozOn" role="switch" aria-checked="${!!S.ozOn}" aria-label="Özel gün düğmesi"></button></div>
-  <div class="card"><h3>Yedek</h3>
-   <p class="small muted">İşaretlemelerin sadece bu telefonda saklanır. Arada bir yedek kodunu kopyalayıp WhatsApp'ta kendine gönderirsen, telefon değişse de kaldığın yerden devam edebilirsin.</p>
-   <div class="row"><button class="btn ghost" id="bak">Yedek kodumu kopyala</button><button class="btn ghost" id="res">Yedekten geri yükle</button></div>
   </div>`:`<div class="card"><p style="margin:0">Kampa başlamak için <a href="#bugun">Bugün</a> sayfasından adını ve başlangıç gününü gir.</p></div>`}
   <div class="card alist"><h3>Uygulama</h3>
    <a href="#kurulum">Telefonuma kaydet (ana ekrana ekle)<span>›</span></a>
    <a href="#kaynaklar">Kaynaklar ve gizlilik<span>›</span></a>
-   <a href="../../index.html#sec" data-ext>Kadın / erkek versiyonunu değiştir<span>›</span></a>
+   <a href="../../index.html#sec" data-ext>Başka bir versiyona geç<span>›</span></a>
   </div>
+  ${S?`<div class="card ozel"><div><b>Özel gün düğmesi</b><br><span class="small muted">Açarsan Bugün sayfasında özel gün düğmesi görünür. İşaretlediğin özel gün yolunu bozmaz, yolun bir gün uzar.</span></div><button type="button" class="switch" id="ozOn" role="switch" aria-checked="${!!S.ozOn}" aria-label="Özel gün düğmesi"></button></div>`:''}
+  ${S?`<div class="card"><h3>Bahçeni büyüt</h3><p class="small muted">Bahçen şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; çiçeklerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button></div></div>`:''}
+  ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
+  ${S?`<div class="card"><h3>Yedek</h3>
+   <p class="small muted">İşaretlemelerin sadece bu telefonda saklanır. Arada bir yedek kodunu kopyalayıp WhatsApp'ta kendine gönderirsen, telefon değişse de kaldığın yerden devam edebilirsin.</p>
+   <div class="row"><button class="btn ghost" id="bak">Yedek kodumu kopyala</button><button class="btn ghost" id="res">Yedekten geri yükle</button></div>
+  </div>`:''}
   <div class="card" id="iletisim"><h3>Bize ulaşın</h3>
    <p class="small muted">Önerin, sorun ya da fark ettiğin bir hata mı var? Yaz, okuyalım.</p>
    <form id="cf" novalidate>
@@ -789,8 +792,6 @@ function renderAyarlar(){
     <p id="cfStatus" class="small" role="status" aria-live="polite"></p>
    </form>
   </div>
-  ${S?`<div class="card"><h3>Bahçeni büyüt</h3><p class="small muted">Bahçen şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; çiçeklerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button></div></div>`:''}
-  ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
 `;
   if(S){
   const oo=document.getElementById('ozOn');if(oo)oo.onclick=()=>{S.ozOn=!S.ozOn;if(!S.ozOn)delete S.ozOn;save();renderAyarlar()};
