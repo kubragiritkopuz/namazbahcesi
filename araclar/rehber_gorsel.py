@@ -58,7 +58,9 @@ def adimlar(g):
         ('oturus', 'Son oturuş', '4. rekat',
          f'4. rekatın ikinci secdesinden sonra oturulur. Okunur: {B("Ettehiyyâtü")}, {B("Allâhümme salli")}, {B("Allâhümme bârik")} ve {B("Rabbenâ")} duaları.'),
         ('selam', 'Selam', '',
-         f'Baş önce sağa çevrilerek {B("“Esselâmü aleyküm ve rahmetullâh”")} denir, sonra sola çevrilerek aynısı söylenir. Namaz tamamlanır; ardından tesbihat yapılır.'),
+         f'Baş önce sağa çevrilerek {B("“Esselâmü aleyküm ve rahmetullâh”")} denir, sonra sola çevrilerek aynısı söylenir. Böylece namaz tamamlanır.'),
+        ('dua', 'Tesbihat ve dua', 'namazdan sonra',
+         f'3 kez {B("İstiğfar")}, {B("Allâhümme ente’s-selâm")} ve {B("Âyete’l-Kürsî")} okunur. 33 kez {B("Sübhânallâh")}, 33 kez {B("Elhamdülillâh")}, 33 kez {B("Allâhu ekber")} denir; {B("Tevhid")} ile 100’e tamamlanır. Ardından dua edilir.'),
     ]
 
 
@@ -128,6 +130,42 @@ Duaların tam metinleri uygulamanın Dualar bölümündedir.<br><b>namazbahcesi.
 </div></body></html>'''
 
 
+def parca(g):
+    """Uygulamadaki 'Nasıl kılınır?' bölümünün HTML'i (resimdeki içerikle aynı)."""
+    kim = 'kadınlara' if g == 'kadin' else 'erkeklere'
+    li = ''
+    for i, (poz, baslik, etiket, metin) in enumerate(adimlar(g), 1):
+        et = f'<span class="net">{etiket}</span>' if etiket else ''
+        if poz == 'dua':
+            metin += ' Metinleri <a href="#dualar">Dualar → Tesbihat</a> bölümündedir.'
+        li += (f'<li><div class="nfig">{figur(g, poz).replace(' xmlns="http://www.w3.org/2000/svg"', '')}</div><div>'
+               f'<div class="nbas"><span class="nno">{i}</span><b>{baslik}</b>{et}</div><p>{metin}</p></div></li>\n')
+    har = ''.join(f'<div class="rk"><span class="rn">{r[0]}.</span><div><span>{r[1]}</span>'
+                  + (f'<small>{r[2]}</small>' if len(r) > 2 else '') + '</div></div>' for r in HARITA)
+    return f"""<!--NASIL:BAS-->
+  <div class="card" id="r-resim">
+    <h3>Namaz nasıl kılınır?</h3>
+    <p class="small muted">4 rekatlı farz namaz, örnek: öğle namazının farzı. Duruşlar {kim} göre anlatılmıştır. Duaların metinleri "Dualar" sekmesindedir.</p>
+    <div class="row"><button class="btn rsave" type="button">Resim olarak kaydet</button></div>
+    <ol class="nadim" id="r-kilinis">
+{li}    </ol>
+    <div class="nhar"><h4>Dört rekatta neler okunur?</h4>{har}</div>
+    <div class="row"><button class="btn rsave" type="button">Resim olarak kaydet</button></div>
+    <p class="small muted">Telefonda açılan menüden "Resmi Kaydet"i seçerek resmi galerine ekleyebilirsin.</p>
+  </div>
+<!--NASIL:SON-->"""
+
+
+def uygulamaya_yaz():
+    import re
+    for g in ('kadin', 'erkek'):
+        f = os.path.join(KOK, g, 'index.html')
+        t = open(f, encoding='utf-8').read()
+        t2 = re.sub(r'<!--NASIL:BAS-->.*?<!--NASIL:SON-->', lambda m: parca(g), t, flags=re.S)
+        assert t2 != t or parca(g) in t, g + ': işaretler bulunamadı'
+        open(f, 'w', encoding='utf-8').write(t2)
+
+
 def uret(goster=False):
     from playwright.sync_api import sync_playwright
     out = []
@@ -148,5 +186,6 @@ def uret(goster=False):
 
 
 if __name__ == '__main__':
+    uygulamaya_yaz()
     for f in uret():
         print(f, os.path.getsize(f) // 1024, 'KB')

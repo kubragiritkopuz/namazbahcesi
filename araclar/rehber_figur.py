@@ -188,15 +188,39 @@ def kadin_selam():
     return s
 
 
+def erkek_dua():
+    c = P['erkek']
+    s = rug(c)
+    s += f'<path d="M44 128 Q80 112 116 128 L120 142 L40 142Z" fill="{c["pants"]}"/>'
+    s += f'<rect x="76" y="40" width="8" height="10" fill="{c["skin"]}"/>'
+    s += f'<path d="M60 52 Q80 44 100 52 L102 124 L58 124Z" fill="{c["shirt"]}"/>'
+    s += PL([(62, 56), (56, 84), (68, 76)], c['shirt2'], 9) + PL([(98, 56), (104, 84), (92, 76)], c['shirt2'], 9)
+    s += E(71, 72, 8, 4.5, c['skin'], -20) + E(89, 72, 8, 4.5, c['skin'], 20)
+    s += C(80, 30, 13, c['skin'])
+    s += f'<path d="M67 27 A13 11 0 0 1 93 27 Z" fill="{c["cap"]}" stroke="#d9d3c2" stroke-width="1"/>'
+    return s
+
+
+def kadin_dua():
+    c = P['kadin']
+    s = rug(c)
+    s += f'<path d="M42 128 Q80 112 118 128 L122 142 L38 142Z" fill="{c["dress"]}"/>'
+    s += f'<path d="M80 12 C63 12 58 26 58 38 C52 56 48 92 50 128 L110 128 C112 92 108 56 102 38 C102 26 97 12 80 12Z" fill="{c["hijab"]}"/>'
+    s += E(80, 33, 9, 11, c['skin'])
+    s += PL([(58, 92), (62, 84), (70, 80)], c['hijab2'], 9) + PL([(102, 92), (98, 84), (90, 80)], c['hijab2'], 9)
+    s += E(72, 76, 8, 4.5, c['skin'], -20) + E(88, 76, 8, 4.5, c['skin'], 20)
+    return s
+
+
 def figur(cins, poz):
     if cins == 'erkek':
         m = {'niyet': lambda: erkek_ayakta('yan'), 'tekbir': lambda: erkek_ayakta('tekbir'),
              'kiyam': lambda: erkek_ayakta('kiyam'), 'ruku': erkek_ruku, 'kavme': lambda: erkek_ayakta('yan'),
-             'secde': erkek_secde, 'oturus': erkek_oturus, 'selam': erkek_selam}
+             'secde': erkek_secde, 'oturus': erkek_oturus, 'selam': erkek_selam, 'dua': erkek_dua}
     else:
         m = {'niyet': lambda: kadin_ayakta('yan'), 'tekbir': lambda: kadin_ayakta('tekbir'),
              'kiyam': lambda: kadin_ayakta('kiyam'), 'ruku': kadin_ruku, 'kavme': lambda: kadin_ayakta('yan'),
-             'secde': kadin_secde, 'oturus': kadin_oturus, 'selam': kadin_selam}
+             'secde': kadin_secde, 'oturus': kadin_oturus, 'selam': kadin_selam, 'dua': kadin_dua}
     return f'<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{m[poz]()}</svg>'
 
 
