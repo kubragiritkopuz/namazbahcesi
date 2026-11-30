@@ -73,8 +73,8 @@ with sync_playwright() as p:
         ok(pre + 'bugün 13. ' + birim, f'Bugün 13. {birim}' in bt)
         ok(pre + '10 tam gün sayıldı', pg.locator('.kst .stat strong').first.inner_text() == '10')
         ok(pre + 'seri misafiri geldi (5 gün)', 'on' in (pg.locator('.kmis > div').first.get_attribute('class') or ''))
-        ok(pre + '10. ' + birim + ' misafiri geldi', 'on' in (pg.locator('.kmis > div').nth(1).get_attribute('class') or ''))
-        ok(pre + '20. ' + birim + ' misafiri henüz yok', 'on' not in (pg.locator('.kmis > div').nth(2).get_attribute('class') or ''))
+        ok(pre + '10 çiçek/ağaç misafiri geldi', 'on' in (pg.locator('.kmis > div').nth(1).get_attribute('class') or ''))
+        ok(pre + '20 çiçek/ağaç misafiri henüz yok', 'on' not in (pg.locator('.kmis > div').nth(2).get_attribute('class') or ''))
         ok(pre + 'Bugün etiketi haritada', pg.locator('.kyol svg text', has_text='Bugün').count() == 1)
         ok(pre + 'ilk ad selamlamada', 'Zeynep,' in bt and 'Nur' not in bt.split('\n')[1])
         pg.evaluate("location.hash='#ayarlar'"); pg.wait_for_timeout(300)
@@ -91,6 +91,12 @@ with sync_playwright() as p:
         else:
             ok(pre + 'Ayarlarda özel gün yok', pg.locator('#ozOn').count() == 0)
         ok(pre + 'dolu veride JS hatası yok', not errs, errs)
+        c.close()
+
+        # zaman geçti ama az namaz -> misafir gelmez
+        c = ctx(init=f"localStorage.setItem('{IK}','1');localStorage.setItem('{K}',{json.dumps(json.dumps(veri([5,5,5], 45)))})")
+        pg = c.new_page(); pg.goto(U + f'cocuk/{g}/index.html#bahce'); pg.wait_for_timeout(600)
+        ok(pre + 'sadece zaman geçince misafir gelmiyor', pg.locator('.kmis > div.on').count() == 0, pg.locator('.kmis > div.on').count())
         c.close()
 
         # kamp bitti -> doneCard ve büyütme

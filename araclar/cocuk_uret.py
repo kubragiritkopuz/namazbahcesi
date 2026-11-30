@@ -47,12 +47,12 @@ AYAR = {
         cache='namaz-minik-bahcem', cacheold='namaz-bahcem-kadin',
         title='Minik Bahçem – Kız Çocuklar İçin Namaz Takibi',
         desc='Kız çocuklar için ücretsiz namaz takip uygulaması: beş vakti işaretle, bahçe yolunda her gün bir taşa çiçek dikilsin, yolda misafirler gelsin. Dualar, sûreler ve tesbihat bir arada.',
-        misafir=[('kelebek', 'Kelebek', '5 gün seri'), ('ugur', 'Uğur böceği', '10. taş'), ('ari', 'Arı', '20. taş'),
-                 ('kus', 'Kuş', '30. taş'), ('tavsan', 'Tavşan', '40. taş')],
+        misafir=[('kelebek', 'Kelebek', '5 gün seri'), ('ugur', 'Uğur böceği', '10 çiçek'), ('ari', 'Arı', '20 çiçek'),
+                 ('kus', 'Kuş', '30 çiçek'), ('tavsan', 'Tavşan', '40 çiçek')],
         harita=dict(bg='#eaf6e6', yol='#f6e6d6', cizgi='#e9cdb5', taslar='#fbf6f1', ring='#f3d6de', ring2='#ecdfd4',
                     bugun='#b0476b', mil='#f2a93b', renk=['#ec6f96', '#b48ad9', '#f4889a', '#f2a93b'], no='#a08a90'),
-        bas='{ad}, her gün bir taş ilerliyorsun. {L}. taşta tavşan seni bekliyor.',
-        bugun='Bugün {n}. taştasın', eksik='{x} vakit daha, sonra taşına çiçek dikilir.', tamam='Bugünün çiçeği dikildi!',
+        bas='{ad}, her gün bir taş ilerliyorsun. {L} çiçek açınca tavşan bahçene gelir.',
+        bugun='Bugün {n}. taştasın', eksik='{x} vakit daha, sonra taşına çiçek dikilir.', tamam='Bugünün çiçeği dikildi! Sünnetleri de kılarsan daha gür açar.', tam4='Bugünün çiçeği gür açtı!',
         s1='taşa çiçek dikildi', s2='taş kaldı', misbas='Bahçeme gelen misafirler',
         not_='Çiçek: o gün 5 vakit tamam · Gür çiçek: sünnetler ve vitir de tamam · Tomurcuk ve filiz: biraz eksik · Geçmiş günler kaybolmaz, yol sadece ileri gider.',
         paylas='Bahçemi paylaş', yolno='yol',
@@ -64,12 +64,12 @@ AYAR = {
         cache='namaz-minik-fidanim', cacheold='namaz-fidanim',
         title='Minik Fidanım – Erkek Çocuklar İçin Namaz Takibi',
         desc='Erkek çocuklar için ücretsiz namaz takip uygulaması: beş vakti işaretle, orman yolunda her gün bir adımda ağaç yetişsin, yolda misafirler gelsin. Dualar, sûreler ve tesbihat bir arada.',
-        misafir=[('serce', 'Serçe', '5 gün seri'), ('sincap', 'Sincap', '10. adım'), ('yuva', 'Kuş yuvası', '20. adım'),
-                 ('baykus', 'Baykuş', '30. adım'), ('orman', 'Orman', '40. adım')],
+        misafir=[('serce', 'Serçe', '5 gün seri'), ('sincap', 'Sincap', '10 ağaç'), ('yuva', 'Kuş yuvası', '20 ağaç'),
+                 ('baykus', 'Baykuş', '30 ağaç'), ('orman', 'Orman', '40 ağaç')],
         harita=dict(bg='#dcefd6', yol='#efe3cf', cizgi='#d7c3a3', taslar='#f4f1e8', ring='#cfe3c8', ring2='#e0d8c8',
                     bugun='#2f7d4a', mil='#ef8f2f', renk=['#4fae62', '#3f9b5c', '#62b86a', '#4aa877'], no='#7f8f82'),
-        bas='{ad}, her gün bir adım ilerliyorsun. {L}. adımda ormanın tamamlanıyor.',
-        bugun='Bugün {n}. adımdasın', eksik='{x} vakit daha, sonra buraya ağaç dikilir.', tamam='Bugünün ağacı dikildi! Sünnetleri de kılarsan meyve verir.',
+        bas='{ad}, her gün bir adım ilerliyorsun. {L} ağaç yetişince ormanın tamamlanır.',
+        bugun='Bugün {n}. adımdasın', eksik='{x} vakit daha, sonra buraya ağaç dikilir.', tamam='Bugünün ağacı dikildi! Sünnetleri de kılarsan meyve verir.', tam4='Bugünün ağacı meyve verdi!',
         s1='adımda ağaç yetişti', s2='adım kaldı', misbas='Fidanlığıma gelen misafirler',
         not_='Ağaç: o gün 5 vakit tamam · Meyveli ağaç: sünnetler ve vitir de tamam · Fidan ve filiz: biraz eksik · Geçmiş günler kaybolmaz, yol sadece ileri gider.',
         paylas='Fidanlığımı paylaş', yolno='yol',
@@ -96,15 +96,15 @@ function yolSVG(ch,ci,t,N){{N=N||5;
   const VW=84+64*(N-1),VH=P.length?Math.max.apply(null,P.map(p=>p.y))+52:120,road='M'+P.map(p=>p.x+' '+p.y).join(' L');
   let s='<svg viewBox="0 0 '+VW+' '+VH+'" width="'+VW+'" height="'+VH+'" role="img" aria-label="'+(ci+1)+'. yol: '+ch.filter(x=>x.k<=t&&fc(x.k)===5).length+' {a['birim']} tamamlandı">';
   s+='<rect width="'+VW+'" height="'+VH+'" rx="22" fill="'+H.bg+'"/><path d="'+road+'" fill="none" stroke="'+H.yol+'" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="'+road+'" fill="none" stroke="'+H.cizgi+'" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round"/>';
-  const M={{9:1,19:2,29:3,39:4}};let bug='';
+  const M={{9:1,19:2,29:3,39:4}},nf=ch.filter(e=>e.k<=t&&fc(e.k)===5).length;let bug='',roz='';
   ch.forEach((e,i)=>{{const p=P[i],x=p.x,y=p.y,past=e.k<=t,f=past?fc(e.k):0,isT=e.k===t,mi=M[i],R=mi?26:20,c=H.renk[(ci*40+i)%H.renk.length];
     s+='<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+(past||isT?'#ffffff':H.taslar)+'" stroke="'+(isT?H.bugun:mi?H.mil:past?H.ring:H.ring2)+'" stroke-width="3"/>';
-    if(mi)s+=gIcon(MIS[mi][0],x,y,.75,past);
-    else if(past&&stage(e.k)>0)s+=flower(stage(e.k),ci*40+i).replace('<svg ','<svg x="'+(x-18)+'" y="'+(y-26)+'" width="36" height="43" ');
+    if(mi)roz+='<circle cx="'+(x+19)+'" cy="'+(y-19)+'" r="15" fill="#fff" stroke="'+H.mil+'" stroke-width="2"/>'+gIcon(MIS[mi][0],x+19,y-19,.5,nf>=mi*10);
+    if(past&&stage(e.k)>0)s+=flower(stage(e.k),ci*40+i).replace('<svg ','<svg x="'+(x-18)+'" y="'+(y-26)+'" width="36" height="43" ');
     else if(!past)s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+H.no+'" font-family="Nunito,sans-serif">'+(i+1)+'</text>';
     if(isT)bug='<g transform="translate('+x+' '+(y-R-16)+')"><rect x="-28" y="-12" width="56" height="22" rx="11" fill="'+H.bugun+'"/><text y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">Bugün</text></g>';
   }});
-  return s+bug+'</svg>';
+  return s+roz+bug+'</svg>';
 }}
 function renderBahce(){{
   const el=document.getElementById('v-bahce');
@@ -114,14 +114,14 @@ function renderBahce(){{
   const oz=C.filter(x=>x.oz).length,last=C[C.length-1].k;
   const chunks=[];for(let q=0;q<slots.length;q+=40)chunks.push(slots.slice(q,q+40));
   let cur=chunks.findIndex(ch=>ch.some(x=>x.k>=t));if(cur<0)cur=chunks.length-1;
-  const reach=chunks[cur].filter(x=>x.k<=t).length;
+  const reach=chunks[cur].filter(x=>x.k<=t&&fc(x.k)===5).length;
   const te=C.find(x=>x.k===t),ti=slots.findIndex(x=>x.k===t),f=te&&!te.oz?fc(t):0;
   const dots=VAKIT.map(v=>`<span class="kdot${{D(t)[v.id+'_f']?' on':''}}" title="${{v.ad}}"></span>`).join('');
   let bugun;
   if(t<C[0].k)bugun=`<b>Yolun ${{esc(fmt(C[0].k,{{day:'numeric',month:'long'}}))}} günü başlıyor.</b>`;
   else if(t>last)bugun='';
   else if(te&&te.oz)bugun='<b>Bugün özel gün</b><span class="small muted">Yolun bir gün uzadı, serin bozulmaz.</span>';
-  else bugun=`<b>${{'{a['bugun']}'.replace('{{n}}',ti%40+1)}}</b><span class="kdots" aria-label="Bugün 5 vakitten ${{f}} tanesi kılındı">${{dots}}</span><span class="small muted">${{f<5?'{a['eksik']}'.replace('{{x}}',5-f):'{a['tamam']}'}}</span>`;
+  else bugun=`<b>${{'{a['bugun']}'.replace('{{n}}',ti%40+1)}}</b><span class="kdots" aria-label="Bugün 5 vakitten ${{f}} tanesi kılındı">${{dots}}</span><span class="small muted">${{f<5?'{a['eksik']}'.replace('{{x}}',5-f):stage(t)===4?'{a['tam4']}':'{a['tamam']}'}}</span>`;
   const earn=[best()>=5,reach>=10,reach>=20,reach>=30,reach>=40];
   el.innerHTML=`<h1>{a['yol']}</h1><p class="muted">${{esc('{a['bas']}'.replace('{{ad}}',ad1()).replace('{{L}}',40))}}</p>
   ${{t>last?doneCard():''}}
@@ -158,7 +158,7 @@ day:["{ad}, bugün beş vaktin hepsini kıldın! Taşına çiçek dikildi.","Be�
 full:["Bugün sünnetleri ve vitri de kıldın {ad}! Çiçeğin gür açtı.","Farzlar, sünnetler, vitir... Hepsi tamam! Çiçeğin gür açtı {ad}."],
 oz:["Özel gününü işaretledin. Bu gün yolunu bozmaz, dilersen dua ve zikirle gününü güzelleştirebilirsin {ad}."]
 };
-const MILE={1:"İlk çiçeğin açtı {ad}! Yolculuk başladı.",3:"3 gün tamam! Çok güzel gidiyorsun {ad}.",7:"Bir hafta oldu {ad}! Kocaman bir aferin.",10:"10 çiçek oldu {ad}! Maşallah.",20:"20 çiçek! Yolun yarısı çiçeklendi {ad}.",30:"30 çiçek oldu {ad}! Az kaldı.",40:"40 çiçek oldu {ad}! Bahçen rengârenk. Allah kabul etsin."};''',
+const MILE={1:"İlk çiçeğin açtı {ad}! Yolculuk başladı.",3:"3 gün tamam! Çok güzel gidiyorsun {ad}.",7:"Bir hafta oldu {ad}! Kocaman bir aferin.",10:"10 çiçek oldu {ad}! Bahçene uğur böceği geldi.",20:"20 çiçek! Arı da geldi {ad}.",30:"30 çiçek oldu {ad}! Kuş bahçene kondu.",40:"40 çiçek oldu {ad}! Tavşan da geldi. Allah kabul etsin."};''',
     'erkek': '''const MSG={
 f:["Maşallah {ad}, bir namaz daha kıldın!","Aferin {ad}! Orman yolunda bir adım daha.","Ne güzel, Allah'ı andın {ad}.","Bir namaz daha tamam, fidanın büyüyor!","Harikasın {ad}! Namazını vaktinde kıldın.","Kalbin sevinçle dolsun {ad}."],
 s:["Sünneti de kıldın {ad}, ağacın daha da güzelleşiyor!","Sünnet namazı da tamam. Maşallah!","Fazlasını yaptın {ad}, ne güzel!"],
@@ -167,7 +167,7 @@ day:["{ad}, bugün beş vaktin hepsini kıldın! Yolunda yeni bir ağaç yetişt
 full:["Bugün sünnetleri ve vitri de kıldın {ad}! Ağacın meyve verdi.","Farzlar, sünnetler, vitir... Hepsi tamam! Ağacın meyve verdi {ad}."],
 oz:[""]
 };
-const MILE={1:"İlk ağacın yetişti {ad}! Yolculuk başladı.",3:"3 gün tamam! Çok güzel gidiyorsun {ad}.",7:"Bir hafta oldu {ad}! Kocaman bir aferin.",10:"10 ağaç oldu {ad}! Maşallah.",20:"20 ağaç! Yolun yarısı yeşerdi {ad}.",30:"30 ağaç oldu {ad}! Az kaldı.",40:"40 ağaç oldu {ad}! Ormanın yemyeşil. Allah kabul etsin."};''',
+const MILE={1:"İlk ağacın yetişti {ad}! Yolculuk başladı.",3:"3 gün tamam! Çok güzel gidiyorsun {ad}.",7:"Bir hafta oldu {ad}! Kocaman bir aferin.",10:"10 ağaç oldu {ad}! Ormanına sincap geldi.",20:"20 ağaç! Kuşlar yuva yaptı {ad}.",30:"30 ağaç oldu {ad}! Baykuş da geldi.",40:"40 ağaç oldu {ad}! Ormanın tamamlandı. Allah kabul etsin."};''',
 }
 
 
@@ -184,15 +184,16 @@ def mini_yol(cins):
     durum = ['F', 'G', 'S', 'F', 'G', 'F', 'F', 'T', 'N', 'M']
     asama = {'F': 3, 'G': 4, 'S': 1, 'T': 2}
     for i, ((x, y), d) in enumerate(zip(P, durum)):
-        R = 24 if d == 'M' else 19
+        R = 19
         st = h['bugun'] if d == 'T' else h['mil'] if d == 'M' else h['ring'] if d in 'FGS' else h['ring2']
-        s += f'<circle cx="{x}" cy="{y}" r="{R}" fill="{"#fff" if d != "N" else h["taslar"]}" stroke="{st}" stroke-width="3"/>'
+        s += f'<circle cx="{x}" cy="{y}" r="{R}" fill="{"#fff" if d not in "NM" else h["taslar"]}" stroke="{st}" stroke-width="3"/>'
         if d in asama:
             s += "${flower(" + str(asama[d]) + "," + str(i) + ").replace('<svg ','<svg x=\"" + str(x - 18) + "\" y=\"" + str(y - 26) + "\" width=\"36\" height=\"43\" ')}"
         elif d == 'N':
             s += f'<text x="{x}" y="{y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="{h["no"]}" font-family="Nunito,sans-serif">{i + 1}</text>'
         elif d == 'M':
-            s += f'<g transform="translate({x - 18} {y - 18}) scale(.75)" opacity=".4">{G[AYAR[cins]["misafir"][1][0]]}</g>'
+            s += f'<text x="{x}" y="{y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="{h["no"]}" font-family="Nunito,sans-serif">{i + 1}</text>'
+            s += f'<circle cx="{x + 19}" cy="{y - 19}" r="15" fill="#fff" stroke="{h["mil"]}" stroke-width="2"/><g transform="translate({x + 7} {y - 31}) scale(.5)" opacity=".35">{G[AYAR[cins]["misafir"][1][0]]}</g>'
         if d == 'T':
             s += f'<g transform="translate({x} {y - 37})"><rect x="-28" y="-12" width="56" height="22" rx="11" fill="{h["bugun"]}"/><text y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">Bugün</text></g>'
     return s + '</svg>'
@@ -208,11 +209,30 @@ def intro_slides(cins):
      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;border:1.5px solid var(--rose2);border-radius:16px;padding:10px">${{flower(3,2).replace('<svg ','<svg style="width:40px;height:46px;flex:none" ')}}<b style="font-size:15px">Aferin! {'Bahçe' if k else 'Orman'} yolunda bir adım daha.</b></div></div>
      <h2>Kıldıkça dokun</h2><p>Namazını kılınca o vaktin düğmesine dokun. Her dokunuşta seni bir aferin bekler. İstersen sünnetleri ve vitri de işaretleyebilirsin.{'' if k else ' Cuma günleri öğle düğmesi Cuma namazına dönüşür.'}</p></section>
    <section class="slide"><div class="ivis"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">{mis}</div></div>
-     <h2>Yolda misafirler var</h2><p>{'10, 20, 30 ve 40. taşlarda bahçene yeni misafirler gelir. 5 gün üst üste kılarsan kelebek de gelir!' if k else '10, 20, 30 ve 40. adımlarda ormanına yeni misafirler gelir. 5 gün üst üste kılarsan serçe de gelir!'}</p></section>
+     <h2>Yolda misafirler var</h2><p>{'10, 20, 30 ve 40 çiçek açtığında bahçene yeni misafirler gelir. 5 gün üst üste kılarsan kelebek de gelir!' if k else '10, 20, 30 ve 40 ağaç yetiştiğinde ormanına yeni misafirler gelir. 5 gün üst üste kılarsan serçe de gelir!'}</p></section>
    <section class="slide"><div class="ivis"><div style="display:grid;place-items:center;gap:8px"><div class="zbtn tsb itsb" style="cursor:default">${{beads(11)}}<span class="zar" lang="ar">سُبْحَانَ اللّٰهِ</span><span class="zn">11</span><span class="zt">Sübhânallâh · 33</span></div></div></div>
      <h2>Dualar ve tesbih</h2><p>Namazda okunan sûreleri ve duaları öğren, namazdan sonra tesbihini çek. Hazırsan başlayalım. Bismillah.</p>
      <p class="small muted" style="margin-top:6px">Büyüklere: Kayıt ve hesap yok. İşaretlemeler sadece bu telefonda saklanır.</p></section>
   '''
+
+
+def rehber_gorselleri(cins, dst):
+    """Ana ekrana ekleme rehberindeki isim ve adresi çocuk sürümüne göre düzeltir."""
+    from PIL import Image, ImageDraw, ImageFont
+    a = AYAR[cins]; ad = a['ad']; url = f"https://namazbahcesi.com/{a['dst']}/index.html"
+    IN = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'
+    RB = '/usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto[wdth,wght].ttf'
+    im = Image.open(os.path.join(KOK, 'kadin', 'ana-ekran-iphone.jpg')).convert('RGB'); d = ImageDraw.Draw(im)
+    f16 = ImageFont.truetype(IN, 16); f15 = ImageFont.truetype(IN, 15)
+    d.rectangle((586, 1446, 945, 1476), fill=(44, 44, 44)); d.rectangle((586, 1502, 975, 1528), fill=(44, 44, 44))
+    d.text((588, 1449), ad, font=f16, fill=(255, 255, 255))
+    x = 588 + d.textlength(ad, font=f16) + 1; d.line((x, 1450, x, 1470), fill=(10, 132, 255), width=2)
+    d.text((588, 1505), url, font=f15, fill=(97, 97, 99))
+    im.save(os.path.join(dst, 'ana-ekran-iphone.jpg'), quality=88)
+    an = Image.open(os.path.join(KOK, 'kadin', 'ana-ekran-android.jpg')).convert('RGB'); d = ImageDraw.Draw(an)
+    fr = ImageFont.truetype(RB, 27); fr.set_variation_by_name(b'Regular')
+    d.rectangle((596, 1398, 975, 1440), fill=(249, 248, 254)); d.text((598, 1402), ad, font=fr, fill=(30, 30, 34))
+    an.save(os.path.join(dst, 'ana-ekran-android.jpg'), quality=88)
 
 
 def uret(cins):
@@ -222,6 +242,7 @@ def uret(cins):
     for fn in os.listdir(src):
         if fn.endswith(('.png', '.jpg')):
             shutil.copy(os.path.join(src, fn), os.path.join(dst, fn))
+    rehber_gorselleri(cins, dst)
     ad = cins
     t = open(os.path.join(src, 'index.html'), encoding='utf-8').read()
 
@@ -243,6 +264,8 @@ def uret(cins):
     head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + a['desc'], head)
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + a['desc'], head)
     head = re.sub(r'("description": ")[^"]*', r'\g<1>' + a['desc'], head)
+    head = R(head, f"og-{a['src']}-2.jpg", f"og-cocuk-{cins}.jpg", 'all', ad)
+    head = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', r'\g<1>' + a['ad'] + (': kız çocuklar için namaz takibi' if cins == 'kiz' else ': erkek çocuklar için namaz takibi'), head)
     head = R(head, a['eski'], a['ad'], 'all', ad)
     t = head + body
 

@@ -21,12 +21,12 @@ FIX={
 os.makedirs('/tmp/brk/shots',exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for d,key in (('kadin','namazBahcem40_v1'),('erkek','namazFidanim40_v1')):
+    for d,key,tk in (('kadin','namazBahcem40_v1','kadin'),('erkek','namazFidanim40_v1','erkek'),('cocuk/kiz','namazMinikBahcem40_v1','cocukkiz'),('cocuk/erkek','namazMinikFidanim40_v1','cocukerkek')):
         for name,S in FIX.items():
             for w in (320,390):
                 c=b.new_context(viewport={'width':w,'height':760},device_scale_factor=2,bypass_csp=True)
                 c.route('https://gc.zgo.at/**',lambda r:r.fulfill(body='',content_type='application/javascript'))
-                c.add_init_script(f"localStorage.setItem('{key}',{json.dumps(json.dumps(S))});localStorage.setItem('namazTanitim_{d}','1')")
+                c.add_init_script(f"localStorage.setItem('{key}',{json.dumps(json.dumps(S))});localStorage.setItem('namazTanitim_{tk}','1')")
                 pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:120]))
                 pg.clock.set_fixed_time(datetime.datetime(2026,11,29,21,0))
                 res={}
@@ -41,7 +41,7 @@ with sync_playwright() as p:
                             except Exception: res['isaret']='TIKLANAMADI'
                     o=pg.evaluate("""(()=>{const bad=[];document.querySelectorAll('#v-%s *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>innerWidth+1||r.left<-1))bad.push((e.id||e.className||e.tagName)+':'+Math.round(r.right))});return {yatayTasma:document.documentElement.scrollWidth>innerWidth,disariTasan:[...new Set(bad)].slice(0,6)}})()"""%v)
                     res[v]=o
-                    pg.screenshot(path=f'/tmp/brk/shots/{d}_{name}_{w}_{v}.png',full_page=(v=='bahce'))
+                    pg.screenshot(path=f'/tmp/brk/shots/{d.replace("/","-")}_{name}_{w}_{v}.png',full_page=(v=='bahce'))
                 if w==390 and name in ('uzun_isim','buyuk_bahce','tek_harf','emoji'):
                     pg.goto(f'{BASE}{d}/index.html#bahce');pg.wait_for_timeout(500)
                     if pg.locator('#shareG').count():
@@ -49,7 +49,7 @@ with sync_playwright() as p:
                         src=pg.evaluate("(document.querySelector('#modal img')||{}).src||''")
                         if src:
                             b64=pg.evaluate("async s=>{const r=await fetch(s);const bl=await r.blob();return await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result.split(',')[1]);f.readAsDataURL(bl)})}",src)
-                            open(f'/tmp/brk/shots/{d}_{name}_paylas.png','wb').write(base64.b64decode(b64));res['paylas']='ok'
+                            open(f'/tmp/brk/shots/{d.replace("/","-")}_{name}_paylas.png','wb').write(base64.b64decode(b64));res['paylas']='ok'
                 print(d,name,w,json.dumps(res,ensure_ascii=False),'HATA' if errs else '',errs[:2])
                 c.close()
     b.close()
