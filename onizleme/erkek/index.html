@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-SXlHBmEMMnV7CF5oGjBB9Zn9gtynsozjLRwPqDuQL8k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-PRKPiRge/FihlBniPicT/poYNCC5GTAA4u83yn1IPrY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -249,7 +249,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 <section class="view" id="v-rehber" aria-label="Namaz rehberi">
   <h1>Namaz Rehberi</h1>
   <p class="muted">Hanefi mezhebine ve Diyanet İşleri Başkanlığı'nın namaz ilmihaline göre hazırlanmıştır.</p>
-  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-nasil" class="tnasil" id="tNasil" aria-controls="r-nasil" aria-expanded="false">Nasıl kılınır?</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a><a href="#r-cuma">Cuma</a></nav>
+  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-nasil" class="tnasil" id="tNasil">Nasıl kılınır?</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a><a href="#r-cuma">Cuma</a></nav>
 
   <div class="card" id="r-rekat">
     <h3>Beş vakit namaz kaç rekattır?</h3>
@@ -291,7 +291,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
     </ol>
   </div>
 
-  <div class="nasil" id="r-nasil" hidden>
+  <div class="nasil" id="r-nasil">
 <!--NASIL:BAS-->
   <div class="card" id="r-resim">
     <h3>Namaz nasıl kılınır?</h3>
@@ -881,7 +881,6 @@ function route(force){
   if(v!==lastV){lastV=v;gc('/'+v,{bugun:'Bugün',bahce:'Fidanlığım',rehber:'Rehber',dualar:'Dualar',ayarlar:'Ayarlar',kurulum:'Telefona kaydet'}[v]||v)}
   if(v!=='bugun')document.body.classList.remove('introOn');
   if(v==='bugun')renderBugun();if(v==='bahce')renderBahce();if(v==='dualar')renderDua();if(v==='ayarlar')renderAyarlar();
-  if(v==='rehber'){const n=document.getElementById('r-nasil'),o=h==='r-nasil'||h==='r-resim'||h==='r-kilinis';if(n){n.hidden=!o;const tn=document.getElementById('tNasil');if(tn)tn.setAttribute('aria-expanded',String(o))}}
   if(ANCH[h]){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),30)}else window.scrollTo(0,0);
 }
 function render(){route()}
