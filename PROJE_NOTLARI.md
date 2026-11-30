@@ -64,6 +64,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 
 - **Ana ekrana ekleme rehber resimleri:** Android resmi ağaç simgeli ve ortaktır; kadın sürümünde de böyle kalacak (Kübra'nın kararı, 1 Aralık 2026). Erkek sürümünde ad "Namaz Fidanım" (`erkek/ana-ekran-android-2.jpg`).
 
+- **Büyütmeyi geri alma (1 Aralık 2026, önizlemede):** Ayarlar › Bahçeni/Fidanlığını büyüt kartında, bahçe 40 günden uzunsa "Son eklenen 40 günü kaldır" düğmesi çıkar. Sadece kaldırılacak günlerde hiç işaretleme yoksa izin verir (veri kaybolmaz); varsa "Kaldırılamıyor" der. Büyütme mesajında "Yanlışlıkla eklediysen Ayarlar'dan geri alabilirsin." yazar. Sayaç olayı: bahce-kucultuldu / fidanlik-kucultuldu. Test: `araclar/test/kucultme_test.py`.
+
 ## 5. Çalışma kuralları (Kübra'nın tercihleri)
 1. **Hiçbir değişiklik onay olmadan canlıya alınmaz.** Önce önizleme (ekran görüntüsü, gerekirse /onizleme/ test sürümü), sonra "yayına al".
 2. Değişiklikler `onizleme` dalında yapılır, onaydan sonra `main`e alınır.
