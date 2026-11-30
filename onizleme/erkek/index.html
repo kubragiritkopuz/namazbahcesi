@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-sIdxOGwwnGspgCljR7wpY4ZS6eOUzacShbJUSp30sNk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-QKj6zwzk3zSw6gX2Yvr4c10MmiG0hjeaP2XTlLIVUzU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -218,6 +218,7 @@ body.introOn .nav{display:none}
 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:14px;margin-right:8px;vertical-align:middle}
 .warn{background:#fff3cd;color:#5c4400;border-radius:14px;padding:10px 14px;font-size:14px;display:none}
 @media(max-width:400px){.hero{grid-template-columns:minmax(0,1fr) 110px}.hero .big{width:110px;height:130px}.hero .day{font-size:44px}.garden{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rimg{display:block;position:relative;width:100%;max-height:320px;overflow:hidden;padding:0;margin:4px 0 12px;border:1px solid var(--line);border-radius:16px;background:none;cursor:zoom-in}.rimg img{display:block;width:100%;height:auto}.rimg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),var(--card))}.bigimg{max-height:70vh;overflow:auto;border-radius:14px;border:1px solid var(--line);margin:8px 0 12px}.bigimg img{display:block;width:100%;height:auto}
 .howimg{margin-top:12px}.howimg summary{display:inline-block;color:var(--rose);font-weight:800;cursor:pointer;list-style:none;padding:8px 0;min-height:44px}.howimg summary::-webkit-details-marker{display:none}.howimg[open] summary{margin-bottom:6px}.howimg img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 .ar.q{line-height:2.35}.ar .an{font-family:Amiri,serif;white-space:nowrap}
 a[href^="#"],.zbtn,.chip{-webkit-touch-callout:none}.nav a,.zbtn{-webkit-user-select:none;user-select:none}
@@ -248,7 +249,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 <section class="view" id="v-rehber" aria-label="Namaz rehberi">
   <h1>Namaz Rehberi</h1>
   <p class="muted">Hanefi mezhebine ve Diyanet İşleri Başkanlığı'nın namaz ilmihaline göre hazırlanmıştır.</p>
-  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-kilinis">Kılınış</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a><a href="#r-cuma">Cuma</a></nav>
+  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-resim">Resimli</a><a href="#r-kilinis">Kılınış</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a><a href="#r-cuma">Cuma</a></nav>
 
   <div class="card" id="r-rekat">
     <h3>Beş vakit namaz kaç rekattır?</h3>
@@ -288,6 +289,14 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
       <li><b>Secde:</b> Alnı ve burnu yere koymak (her rekatta iki kez).</li>
       <li><b>Ka'de-i ahîre:</b> Son oturuşta Ettehiyyâtü okunacak kadar oturmak.</li>
     </ol>
+  </div>
+
+  <div class="card" id="r-resim">
+    <h3>Resimli anlatım</h3>
+    <p class="small muted">4 rekatlı farz namazın adım adım kılınışı, erkeklere göre. Resmi telefonuna ya da bilgisayarına kaydedebilirsin.</p>
+    <button type="button" class="rimg" id="rImgOpen" aria-label="Resimli anlatımı büyük aç"><img src="namaz-kilinisi.png" alt="Namaz nasıl kılınır: 4 rekatlı farz namazın resimli anlatımı (erkekler için)" loading="lazy" width="1080" height="3854"></button>
+    <div class="row"><button class="btn" type="button" id="rImgSave">Resmi kaydet</button><button class="btn ghost" type="button" id="rImgBig">Büyük aç</button></div>
+    <p class="small muted">iPhone'da resmi büyük açıp üzerine basılı tutarak da Fotoğraflar'a ekleyebilirsin.</p>
   </div>
 
   <div class="card" id="r-kilinis">
@@ -861,7 +870,7 @@ document.getElementById('aZ').onclick=()=>setAr(arSize+3);
 
 /* ---------- yönlendirme ---------- */
 const VIEWS=['bugun','bahce','rehber','dualar','ayarlar','kurulum'];
-const ANCH={kaynaklar:'ayarlar','r-rekat':'rehber','r-sart':'rehber','r-kilinis':'rehber','r-fark':'rehber','r-vitir':'rehber','r-cuma':'rehber'};
+const ANCH={kaynaklar:'ayarlar','r-resim':'rehber','r-rekat':'rehber','r-sart':'rehber','r-kilinis':'rehber','r-fark':'rehber','r-vitir':'rehber','r-cuma':'rehber'};
 let lastV='';
 function route(force){
   const h=force||(location.hash||'').slice(1);
@@ -892,6 +901,19 @@ function dailyPing(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyPing()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(location.hash===''||location.hash==='#bugun')){view=today();renderBugun()}});
+(function(){
+  const SRC='namaz-kilinisi.png',AD='Namaz Nasil Kilinir - Erkek.png';
+  function big(){modal('<h3>Namaz nasıl kılınır?</h3><div class="bigimg"><img src="'+SRC+'" alt="Namaz nasıl kılınır resimli anlatım" width="1080" height="3854"></div><div class="row"><button class="btn" type="button" id="rImgSave2">Resmi kaydet</button><button class="btn ghost" type="button" data-close>Kapat</button></div>');const s=document.getElementById('rImgSave2');if(s)s.onclick=save;gc('rehber-resim-acildi','Resimli anlatım açıldı',1)}
+  async function save(){
+    gc('rehber-resim-kaydet','Resimli anlatım kaydet',1);
+    try{const r=await fetch(SRC);const blob=await r.blob();const file=new File([blob],AD,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
+      const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=AD;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)
+    }catch(e){toast('Resim kaydedilemedi. İnternet bağlantını kontrol edip tekrar dener misin?')}
+  }
+  const o=document.getElementById('rImgOpen'),b=document.getElementById('rImgBig'),s=document.getElementById('rImgSave');
+  if(o)o.onclick=big;if(b)b.onclick=big;if(s)s.onclick=save;
+})();
 route();
 dailyPing();
 window.__appOk=1;
