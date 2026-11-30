@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-1uK6D5N8mjBYCiILPjvuBbLAcaW+tGbJeBlPtsOeOJM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-0tW8tZ8wYd218Zy9d/PdgYhgnifSu7K6+mE6fhZ91Y0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -631,7 +631,14 @@ let view=today();
 function grow(){
   if(!S)return;S.len=L()+40;save();closeModal();
   gc('bahce-buyutuldu','Bahçeni büyüttü ('+S.len+' gün)',1);
-  view=today();render();toast(nm('Bahçen büyüdü {ad}! {n} yeni çiçek yeri seni bekliyor.'.replace('{n}','40')),1,0);
+  view=today();render();toast(nm('Bahçen büyüdü {ad}! {n} yeni çiçek yeri seni bekliyor.'.replace('{n}','40'))+' Yanlışlıkla eklediysen Ayarlar\'dan geri alabilirsin.',1,0);
+}
+function shrinkInfo(){const C=camp(),keep=L()-40,nz=C.filter(x=>!x.oz),cut=nz[keep-1].k,gone=C.filter(x=>x.k>cut);return {cut,marked:gone.filter(x=>{const d=D(x.k);return Object.keys(d).some(q=>d[q])}).length}}
+function askShrink(){
+  if(!S||L()<=40)return;const s=shrinkInfo();
+  if(s.marked){modal(`<h3>Kaldırılamıyor</h3><p>Son eklenen 40 günün ${s.marked} tanesinde işaretlemen var. İşaretlemelerin kaybolmasın diye bu günler kaldırılamaz.</p><div class="row"><button class="btn" data-close>Tamam</button></div>`);return}
+  modal(`<h3>Son eklenen 40 gün kaldırılsın mı?</h3><p>Bahçen ${L()} günden ${L()-40} güne iner. Bu günlerde hiç işaretleme yok, hiçbir şey kaybolmaz.</p><div class="row"><button class="btn" id="syes">Kaldır</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
+  document.getElementById('syes').onclick=()=>{S.len=L()-40;save();closeModal();gc('bahce-kucultuldu','Bahçe küçültüldü ('+S.len+' gün)',1);view=today();render();toast('Bahçen yeniden '+L()+' gün oldu.',1,0)};
 }
 function askGrow(){
   modal(`<h3>Bahçeni büyüt</h3><p>Bahçene 40 gün daha eklenir. Bütün çiçeklerin ve işaretlemelerin yerinde kalır, sayacın ${L()+1}. günden devam eder.</p><div class="row"><button class="btn" id="gyes">+40 gün ekle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
@@ -773,7 +780,7 @@ function renderAyarlar(){
    <a href="../../index.html#sec" data-ext>Başka bir versiyona geç<span>›</span></a>
   </div>
   ${S?`<div class="card ozel"><div><b>Özel gün düğmesi</b><br><span class="small muted">Açarsan Bugün sayfasında özel gün düğmesi görünür. İşaretlediğin özel gün yolunu bozmaz, yolun bir gün uzar.</span></div><button type="button" class="switch" id="ozOn" role="switch" aria-checked="${!!S.ozOn}" aria-label="Özel gün düğmesi"></button></div>`:''}
-  ${S?`<div class="card"><h3>Bahçeni büyüt</h3><p class="small muted">Bahçen şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; çiçeklerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button></div></div>`:''}
+  ${S?`<div class="card"><h3>Bahçeni büyüt</h3><p class="small muted">Bahçen şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; çiçeklerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button>${L()>40?'<button class="btn ghost" type="button" id="shrink">Son eklenen 40 günü kaldır</button>':''}</div></div>`:''}
   ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
   ${S?`<div class="card"><h3>Yedek</h3>
    <p class="small muted">İşaretlemelerin sadece bu telefonda saklanır. Arada bir yedek kodunu kopyalayıp WhatsApp'ta kendine gönderirsen, telefon değişse de kaldığın yerden devam edebilirsin.</p>
@@ -799,6 +806,7 @@ function renderAyarlar(){
   document.getElementById('bak').onclick=backup;
   document.getElementById('res').onclick=()=>{modal(`<h3>Yedekten geri yükle</h3><p class="small muted">Daha önce kopyaladığın yedek kodunu buraya yapıştır.</p><textarea id="rt" rows="5"></textarea><div class="row"><button class="btn" id="rgo">Geri yükle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
     document.getElementById('rgo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rt').value.trim()))));if(!o||!o.start||!o.days)throw 0;S={name:String(o.name||'').slice(0,30),start:String(o.start),days:o.days,len:Math.max(40,Math.min(4000,+o.len||40))};if(o.ozOn)S.ozOn=true;save();closeModal();view=today();render();toast(nm('Bahçen geri geldi {ad}!'),3,0)}catch(e){toast('Bu kod okunamadı. Kodun tamamını kopyaladığından emin ol.')}}};
+  const shb=document.getElementById('shrink');if(shb)shb.onclick=askShrink;
   document.getElementById('new').onclick=()=>{modal(`<h3>Yeni kamp başlatılsın mı?</h3><p>Şu anki bahçendeki bütün işaretlemeler silinir. İstersen önce yedek kodunu kopyala.</p><div class="row"><button class="btn" id="ngo">Evet, yeni kamp</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
     document.getElementById('ngo').onclick=()=>{S={name:S.name,start:today(),days:{}};save();closeModal();gc('yeni-kamp','Yeni kamp başlatıldı',1);view=today();render();toast(nm('Yeni bahçen hazır {ad}. Bismillah!'),1,0)}};
   }
