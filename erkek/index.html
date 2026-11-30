@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-EcXJE8CTlv06+33AqZVPU/FlnvvShRd59DlyQh+mF8Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-ITCmh0TzATdY4S0uHGVt6qH1qhXp7iMRRuuyBqWyPhk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -156,7 +156,7 @@ tfoot td{font-weight:800;color:var(--rose)}
 ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
 .note{background:var(--leaf);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px}
 details{border-top:1px solid var(--line);padding:10px 0}details summary{cursor:pointer;font-weight:800;color:var(--rose);min-height:32px}
-.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.toc a{flex:none;color:var(--rose);font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card)}
+.toc .tnasil{background:var(--rose);color:#fff;border-color:var(--rose)}.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.toc a{flex:none;color:var(--rose);font-weight:700;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card)}
 a{color:var(--rose)}
 .src li{margin-bottom:10px}
 /* nav */
@@ -250,7 +250,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 <section class="view" id="v-rehber" aria-label="Namaz rehberi">
   <h1>Namaz Rehberi</h1>
   <p class="muted">Hanefi mezhebine ve Diyanet İşleri Başkanlığı'nın namaz ilmihaline göre hazırlanmıştır.</p>
-  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-resim">Resimli</a><a href="#r-kilinis">Kılınış</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a><a href="#r-cuma">Cuma</a></nav>
+  <nav class="toc" aria-label="Bölümler"><a href="#r-rekat">Rekatlar</a><a href="#r-sart">Şartlar</a><a href="#r-nasil" class="tnasil" id="tNasil" aria-controls="r-nasil" aria-expanded="false">Nasıl kılınır?</a><a href="#r-fark">3-4 rekatlılar</a><a href="#r-vitir">Vitir</a><a href="#r-cuma">Cuma</a></nav>
 
   <div class="card" id="r-rekat">
     <h3>Beş vakit namaz kaç rekattır?</h3>
@@ -292,6 +292,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
     </ol>
   </div>
 
+  <div class="nasil" id="r-nasil" hidden>
   <div class="card" id="r-resim">
     <h3>Resimli anlatım</h3>
     <p class="small muted">4 rekatlı farz namazın adım adım kılınışı, erkeklere göre. Resmi telefonuna ya da bilgisayarına kaydedebilirsin.</p>
@@ -316,6 +317,8 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
       <li><b>Selam:</b> Baş önce sağa çevrilerek "Esselâmü aleyküm ve rahmetullâh" denir, sonra sola çevrilerek aynısı söylenir.</li>
       <li><b>Tesbihat:</b> Namazdan sonra istiğfar, tesbih ve dua ile vakit tamamlanır. Sırası ve metinleri <a href="#dualar">Dualar → Tesbihat</a> bölümündedir.</li>
     </ol>
+  </div>
+
   </div>
 
   <div class="card" id="r-fark">
@@ -870,7 +873,7 @@ document.getElementById('aZ').onclick=()=>setAr(arSize+3);
 
 /* ---------- yönlendirme ---------- */
 const VIEWS=['bugun','bahce','rehber','dualar','ayarlar','kurulum'];
-const ANCH={kaynaklar:'ayarlar','r-resim':'rehber','r-rekat':'rehber','r-sart':'rehber','r-kilinis':'rehber','r-fark':'rehber','r-vitir':'rehber','r-cuma':'rehber'};
+const ANCH={kaynaklar:'ayarlar','r-nasil':'rehber','r-resim':'rehber','r-rekat':'rehber','r-sart':'rehber','r-kilinis':'rehber','r-fark':'rehber','r-vitir':'rehber','r-cuma':'rehber'};
 let lastV='';
 function route(force){
   const h=force||(location.hash||'').slice(1);
@@ -880,6 +883,7 @@ function route(force){
   if(v!==lastV){lastV=v;gc('/'+v,{bugun:'Bugün',bahce:'Fidanlığım',rehber:'Rehber',dualar:'Dualar',ayarlar:'Ayarlar',kurulum:'Telefona kaydet'}[v]||v)}
   if(v!=='bugun')document.body.classList.remove('introOn');
   if(v==='bugun')renderBugun();if(v==='bahce')renderBahce();if(v==='dualar')renderDua();if(v==='ayarlar')renderAyarlar();
+  if(v==='rehber'){const n=document.getElementById('r-nasil'),o=h==='r-nasil'||h==='r-resim'||h==='r-kilinis';if(n){n.hidden=!o;const tn=document.getElementById('tNasil');if(tn)tn.setAttribute('aria-expanded',String(o))}}
   if(ANCH[h]){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),30)}else window.scrollTo(0,0);
 }
 function render(){route()}
