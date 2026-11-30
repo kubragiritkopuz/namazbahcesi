@@ -30,6 +30,7 @@ G = {
     'ugur': '<circle cx="24" cy="27" r="14" fill="#e8504a"/><path d="M24 13 V41" stroke="#3a2a2a" stroke-width="2"/><circle cx="24" cy="13" r="6" fill="#3a2a2a"/><g fill="#3a2a2a"><circle cx="17" cy="24" r="2.6"/><circle cx="31" cy="24" r="2.6"/><circle cx="18" cy="33" r="2.4"/><circle cx="30" cy="33" r="2.4"/></g>',
     'ari': '<ellipse cx="18" cy="16" rx="7" ry="9" fill="#cfe6f5"/><ellipse cx="30" cy="16" rx="7" ry="9" fill="#cfe6f5"/><ellipse cx="24" cy="29" rx="13" ry="10" fill="#f6c445"/><path d="M19 20 V38 M26 19 V39" stroke="#4a3540" stroke-width="3"/>',
     'kus': '<circle cx="22" cy="27" r="13" fill="#7cc0e8"/><circle cx="29" cy="20" r="7" fill="#7cc0e8"/><path d="M36 20 L42 22 L36 24Z" fill="#f2a93b"/><circle cx="31" cy="18" r="1.6" fill="#3d2a31"/>',
+    'tavsan': '<ellipse cx="17" cy="11" rx="4" ry="11" fill="#efe6df" transform="rotate(-12 17 11)"/><ellipse cx="29" cy="11" rx="4" ry="11" fill="#efe6df" transform="rotate(12 29 11)"/><ellipse cx="17" cy="11" rx="1.8" ry="7" fill="#f4b6c4" transform="rotate(-12 17 11)"/><ellipse cx="29" cy="11" rx="1.8" ry="7" fill="#f4b6c4" transform="rotate(12 29 11)"/><ellipse cx="25" cy="35" rx="14" ry="10" fill="#e6dcd3"/><circle cx="23" cy="25" r="9" fill="#efe6df"/><circle cx="38" cy="36" r="4" fill="#ffffff"/><circle cx="20" cy="24" r="1.5" fill="#3d2a31"/><circle cx="26" cy="24" r="1.5" fill="#3d2a31"/><ellipse cx="23" cy="28" rx="1.6" ry="1.2" fill="#e8768f"/>',
     'tavus': '<g fill="#7cc0e8"><circle cx="10" cy="22" r="6"/><circle cx="16" cy="12" r="6"/><circle cx="26" cy="8" r="6"/><circle cx="36" cy="12" r="6"/><circle cx="41" cy="22" r="6"/></g><g fill="#3e8f8a"><circle cx="10" cy="22" r="2.4"/><circle cx="16" cy="12" r="2.4"/><circle cx="26" cy="8" r="2.4"/><circle cx="36" cy="12" r="2.4"/><circle cx="41" cy="22" r="2.4"/></g><path d="M10 24 Q24 14 40 24 L30 36 L18 36Z" fill="#9fd4c6"/><ellipse cx="24" cy="34" rx="6" ry="8" fill="#2f7fc1"/><circle cx="24" cy="24" r="4.5" fill="#2f7fc1"/><path d="M24 19 L24 15 M22 16 L26 16" stroke="#2f7fc1" stroke-width="1.6" stroke-linecap="round"/><path d="M28 24 L31 25 L28 26Z" fill="#f2a93b"/>',
     'serce': '<circle cx="22" cy="28" r="13" fill="#b07a4a"/><circle cx="30" cy="20" r="8" fill="#b07a4a"/><path d="M37 20 L44 22 L37 24Z" fill="#ef8f2f"/><circle cx="32" cy="18" r="1.8" fill="#263a2b"/><path d="M12 28 C18 23 26 25 28 32 C21 34 15 33 12 28Z" fill="#8a5a33"/><circle cx="22" cy="33" r="5" fill="#f0dcc0"/>',
     'sincap': '<path d="M30 40 C44 38 46 20 38 10 C34 16 36 24 30 28Z" fill="#c8733a"/><ellipse cx="22" cy="32" rx="10" ry="9" fill="#d9874a"/><circle cx="16" cy="20" r="7" fill="#d9874a"/><path d="M12 14 L13 9 L17 13Z" fill="#c8733a"/><circle cx="14" cy="19" r="1.6" fill="#263a2b"/><ellipse cx="20" cy="34" rx="5" ry="4" fill="#f0d2b0"/>',
@@ -47,13 +48,13 @@ AYAR = {
         title='Minik Bahçem – Kız Çocuklar İçin Namaz Takibi',
         desc='Kız çocuklar için ücretsiz namaz takip uygulaması: beş vakti işaretle, bahçe yolunda her gün bir taşa çiçek dikilsin, yolda misafirler gelsin. Dualar, sûreler ve tesbihat bir arada.',
         misafir=[('kelebek', 'Kelebek', '5 gün seri'), ('ugur', 'Uğur böceği', '10. taş'), ('ari', 'Arı', '20. taş'),
-                 ('kus', 'Kuş', '30. taş'), ('tavus', 'Tavus kuşu', '40. taş')],
+                 ('kus', 'Kuş', '30. taş'), ('tavsan', 'Tavşan', '40. taş')],
         harita=dict(bg='#eaf6e6', yol='#f6e6d6', cizgi='#e9cdb5', taslar='#fbf6f1', ring='#f3d6de', ring2='#ecdfd4',
                     bugun='#b0476b', mil='#f2a93b', renk=['#ec6f96', '#b48ad9', '#f4889a', '#f2a93b'], no='#a08a90'),
-        bas='{ad}, her gün bir taş ilerliyorsun. {L}. taşta tavus kuşu seni bekliyor.',
+        bas='{ad}, her gün bir taş ilerliyorsun. {L}. taşta tavşan seni bekliyor.',
         bugun='Bugün {n}. taştasın', eksik='{x} vakit daha, sonra taşına çiçek dikilir.', tamam='Bugünün çiçeği dikildi!',
         s1='taşa çiçek dikildi', s2='taş kaldı', misbas='Bahçeme gelen misafirler',
-        not_='Çiçek: o gün 5 vakit tamam · Filiz: biraz eksik · Geçmiş günler kaybolmaz, yol sadece ileri gider.',
+        not_='Çiçek: o gün 5 vakit tamam · Gür çiçek: sünnetler ve vitir de tamam · Tomurcuk ve filiz: biraz eksik · Geçmiş günler kaybolmaz, yol sadece ileri gider.',
         paylas='Bahçemi paylaş', yolno='yol',
     ),
     'erkek': dict(
@@ -62,15 +63,15 @@ AYAR = {
         gcp='cocuk-erkek/', gct='Erkek çocuk · ', gcold="'erkek/'", gctold="'Erkek · '",
         cache='namaz-minik-fidanim', cacheold='namaz-fidanim',
         title='Minik Fidanım – Erkek Çocuklar İçin Namaz Takibi',
-        desc='Erkek çocuklar için ücretsiz namaz takip uygulaması: beş vakti işaretle, orman yolunda her gün bir adımda meyveli ağaç yetişsin, yolda misafirler gelsin. Dualar, sûreler ve tesbihat bir arada.',
+        desc='Erkek çocuklar için ücretsiz namaz takip uygulaması: beş vakti işaretle, orman yolunda her gün bir adımda ağaç yetişsin, yolda misafirler gelsin. Dualar, sûreler ve tesbihat bir arada.',
         misafir=[('serce', 'Serçe', '5 gün seri'), ('sincap', 'Sincap', '10. adım'), ('yuva', 'Kuş yuvası', '20. adım'),
                  ('baykus', 'Baykuş', '30. adım'), ('orman', 'Orman', '40. adım')],
         harita=dict(bg='#dcefd6', yol='#efe3cf', cizgi='#d7c3a3', taslar='#f4f1e8', ring='#cfe3c8', ring2='#e0d8c8',
                     bugun='#2f7d4a', mil='#ef8f2f', renk=['#4fae62', '#3f9b5c', '#62b86a', '#4aa877'], no='#7f8f82'),
         bas='{ad}, her gün bir adım ilerliyorsun. {L}. adımda ormanın tamamlanıyor.',
-        bugun='Bugün {n}. adımdasın', eksik='{x} vakit daha, sonra buraya meyveli ağaç dikilir.', tamam='Bugünün ağacı meyve verdi!',
-        s1='adımda meyveli ağaç', s2='adım kaldı', misbas='Fidanlığıma gelen misafirler',
-        not_='Meyveli ağaç: o gün 5 vakit tamam · Filiz: biraz eksik · Geçmiş günler kaybolmaz, yol sadece ileri gider.',
+        bugun='Bugün {n}. adımdasın', eksik='{x} vakit daha, sonra buraya ağaç dikilir.', tamam='Bugünün ağacı dikildi! Sünnetleri de kılarsan meyve verir.',
+        s1='adımda ağaç yetişti', s2='adım kaldı', misbas='Fidanlığıma gelen misafirler',
+        not_='Ağaç: o gün 5 vakit tamam · Meyveli ağaç: sünnetler ve vitir de tamam · Fidan ve filiz: biraz eksik · Geçmiş günler kaybolmaz, yol sadece ileri gider.',
         paylas='Fidanlığımı paylaş', yolno='yol',
     ),
 }
@@ -89,18 +90,17 @@ def bahce_js(a):
     return f'''/* ---------- BAHÇE YOLU (çocuk) ---------- */
 const MIS={mis},GL={gl};
 function gIcon(id,x,y,s,on){{return '<g transform="translate('+(x-24*s)+' '+(y-24*s)+') scale('+s+')"'+(on?'':' opacity=".35"')+'>'+GL[id]+'</g>'}}
-function yolSVG(ch,ci,t){{
+function yolSVG(ch,ci,t,N){{N=N||5;
   const H={json.dumps(h)},P=[];
-  for(let i=0;i<ch.length;i++){{const r=Math.floor(i/5),c=i%5,col=r%2?4-c:c;P.push({{x:42+col*64,y:50+r*96+(col%2?18:0)}})}}
-  const hgt=P.length?P[P.length-1].y+70:120,road='M'+P.map(p=>p.x+' '+p.y).join(' L');
-  let s='<svg viewBox="0 0 340 '+Math.max(hgt,P.length?Math.max.apply(null,P.map(p=>p.y))+70:120)+'" role="img" aria-label="'+(ci+1)+'. yol: '+ch.filter(x=>x.k<=t&&fc(x.k)===5).length+' {a['birim']} tamamlandı">';
-  s+='<path d="'+road+'" fill="none" stroke="'+H.yol+'" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="'+road+'" fill="none" stroke="'+H.cizgi+'" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round"/>';
+  for(let i=0;i<ch.length;i++){{const r=Math.floor(i/N),c=i%N,col=r%2?N-1-c:c;P.push({{x:42+col*64,y:50+r*96+(col%2?18:0)}})}}
+  const VW=84+64*(N-1),VH=P.length?Math.max.apply(null,P.map(p=>p.y))+52:120,road='M'+P.map(p=>p.x+' '+p.y).join(' L');
+  let s='<svg viewBox="0 0 '+VW+' '+VH+'" width="'+VW+'" height="'+VH+'" role="img" aria-label="'+(ci+1)+'. yol: '+ch.filter(x=>x.k<=t&&fc(x.k)===5).length+' {a['birim']} tamamlandı">';
+  s+='<rect width="'+VW+'" height="'+VH+'" rx="22" fill="'+H.bg+'"/><path d="'+road+'" fill="none" stroke="'+H.yol+'" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="'+road+'" fill="none" stroke="'+H.cizgi+'" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round"/>';
   const M={{9:1,19:2,29:3,39:4}};let bug='';
   ch.forEach((e,i)=>{{const p=P[i],x=p.x,y=p.y,past=e.k<=t,f=past?fc(e.k):0,isT=e.k===t,mi=M[i],R=mi?26:20,c=H.renk[(ci*40+i)%H.renk.length];
     s+='<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+(past||isT?'#ffffff':H.taslar)+'" stroke="'+(isT?H.bugun:mi?H.mil:past?H.ring:H.ring2)+'" stroke-width="3"/>';
     if(mi)s+=gIcon(MIS[mi][0],x,y,.75,past);
-    else if(past&&f===5)s+={tam};
-    else if(past&&f>0)s+='<g transform="translate('+x+' '+y+')"><path d="M0 11V-1" stroke="#5f9a58" stroke-width="2.5" stroke-linecap="round"/><path d="M0 3C-6 2-8-3-8-7C-2-6 0-2 0 3Z" fill="#8fc485"/><path d="M0 1C6 0 8-5 8-9C2-8 0-4 0 1Z" fill="#74b06a"/></g>';
+    else if(past&&stage(e.k)>0)s+=flower(stage(e.k),ci*40+i).replace('<svg ','<svg x="'+(x-18)+'" y="'+(y-26)+'" width="36" height="43" ');
     else if(!past)s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="13" font-weight="800" fill="'+H.no+'" font-family="Nunito,sans-serif">'+(i+1)+'</text>';
     if(isT)bug='<g transform="translate('+x+' '+(y-R-16)+')"><rect x="-28" y="-12" width="56" height="22" rx="11" fill="'+H.bugun+'"/><text y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">Bugün</text></g>';
   }});
@@ -155,7 +155,7 @@ f:["Maşallah {ad}, bir namaz daha kıldın!","Aferin {ad}! Bahçe yolunda bir a
 s:["Sünneti de kıldın {ad}, çiçeğin daha da güzelleşiyor!","Sünnet namazı da tamam. Maşallah!","Fazlasını yaptın {ad}, ne güzel!"],
 v:["Vitri de kıldın {ad}! İyi geceler, tatlı rüyalar.","Vitir tamam! Günü güzel bir namazla bitirdin."],
 day:["{ad}, bugün beş vaktin hepsini kıldın! Taşına çiçek dikildi.","Beş vakit tamam! Bahçe yolunda yeni bir çiçek açtı {ad}.","Bugün beş kez namaz kıldın, maşallah {ad}!"],
-full:["Bugün sünnetleri ve vitri de kıldın {ad}! Kocaman bir aferin!","Farzlar, sünnetler, vitir... Hepsi tamam! Maşallah {ad}."],
+full:["Bugün sünnetleri ve vitri de kıldın {ad}! Çiçeğin gür açtı.","Farzlar, sünnetler, vitir... Hepsi tamam! Çiçeğin gür açtı {ad}."],
 oz:["Özel gününü işaretledin. Bu gün yolunu bozmaz, dilersen dua ve zikirle gününü güzelleştirebilirsin {ad}."]
 };
 const MILE={1:"İlk çiçeğin açtı {ad}! Yolculuk başladı.",3:"3 gün tamam! Çok güzel gidiyorsun {ad}.",7:"Bir hafta oldu {ad}! Kocaman bir aferin.",10:"10 çiçek oldu {ad}! Maşallah.",20:"20 çiçek! Yolun yarısı çiçeklendi {ad}.",30:"30 çiçek oldu {ad}! Az kaldı.",40:"40 çiçek oldu {ad}! Bahçen rengârenk. Allah kabul etsin."};''',
@@ -163,11 +163,11 @@ const MILE={1:"İlk çiçeğin açtı {ad}! Yolculuk başladı.",3:"3 gün tamam
 f:["Maşallah {ad}, bir namaz daha kıldın!","Aferin {ad}! Orman yolunda bir adım daha.","Ne güzel, Allah'ı andın {ad}.","Bir namaz daha tamam, fidanın büyüyor!","Harikasın {ad}! Namazını vaktinde kıldın.","Kalbin sevinçle dolsun {ad}."],
 s:["Sünneti de kıldın {ad}, ağacın daha da güzelleşiyor!","Sünnet namazı da tamam. Maşallah!","Fazlasını yaptın {ad}, ne güzel!"],
 v:["Vitri de kıldın {ad}! İyi geceler, tatlı rüyalar.","Vitir tamam! Günü güzel bir namazla bitirdin."],
-day:["{ad}, bugün beş vaktin hepsini kıldın! Ağacın meyve verdi.","Beş vakit tamam! Orman yolunda yeni bir ağaç yetişti {ad}.","Bugün beş kez namaz kıldın, maşallah {ad}!"],
-full:["Bugün sünnetleri ve vitri de kıldın {ad}! Kocaman bir aferin!","Farzlar, sünnetler, vitir... Hepsi tamam! Maşallah {ad}."],
+day:["{ad}, bugün beş vaktin hepsini kıldın! Yolunda yeni bir ağaç yetişti.","Beş vakit tamam! Orman yolunda yeni bir ağaç yetişti {ad}.","Bugün beş kez namaz kıldın, maşallah {ad}!"],
+full:["Bugün sünnetleri ve vitri de kıldın {ad}! Ağacın meyve verdi.","Farzlar, sünnetler, vitir... Hepsi tamam! Ağacın meyve verdi {ad}."],
 oz:[""]
 };
-const MILE={1:"İlk ağacın meyve verdi {ad}! Yolculuk başladı.",3:"3 gün tamam! Çok güzel gidiyorsun {ad}.",7:"Bir hafta oldu {ad}! Kocaman bir aferin.",10:"10 meyveli ağaç oldu {ad}! Maşallah.",20:"20 ağaç! Yolun yarısı yeşerdi {ad}.",30:"30 ağaç oldu {ad}! Az kaldı.",40:"40 meyveli ağaç oldu {ad}! Ormanın yemyeşil. Allah kabul etsin."};''',
+const MILE={1:"İlk ağacın yetişti {ad}! Yolculuk başladı.",3:"3 gün tamam! Çok güzel gidiyorsun {ad}.",7:"Bir hafta oldu {ad}! Kocaman bir aferin.",10:"10 ağaç oldu {ad}! Maşallah.",20:"20 ağaç! Yolun yarısı yeşerdi {ad}.",30:"30 ağaç oldu {ad}! Az kaldı.",40:"40 ağaç oldu {ad}! Ormanın yemyeşil. Allah kabul etsin."};''',
 }
 
 
@@ -181,21 +181,14 @@ def mini_yol(cins):
     road = 'M' + ' L'.join(f'{x} {y}' for x, y in P)
     s = f'<svg viewBox="0 0 340 196" aria-hidden="true" style="display:block;width:100%;height:auto"><rect width="340" height="196" rx="22" fill="{h["bg"]}"/>'
     s += f'<path d="{road}" fill="none" stroke="{h["yol"]}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="{road}" fill="none" stroke="{h["cizgi"]}" stroke-width="2.5" stroke-dasharray="6 9"/>'
-    durum = ['F', 'F', 'S', 'F', 'F', 'F', 'F', 'T', 'N', 'M']
+    durum = ['F', 'G', 'S', 'F', 'G', 'F', 'F', 'T', 'N', 'M']
+    asama = {'F': 3, 'G': 4, 'S': 1, 'T': 2}
     for i, ((x, y), d) in enumerate(zip(P, durum)):
         R = 24 if d == 'M' else 19
-        st = h['bugun'] if d == 'T' else h['mil'] if d == 'M' else h['ring'] if d in 'FS' else h['ring2']
+        st = h['bugun'] if d == 'T' else h['mil'] if d == 'M' else h['ring'] if d in 'FGS' else h['ring2']
         s += f'<circle cx="{x}" cy="{y}" r="{R}" fill="{"#fff" if d != "N" else h["taslar"]}" stroke="{st}" stroke-width="3"/>'
-        c = h['renk'][i % len(h['renk'])]
-        if d == 'F':
-            if agac:
-                s += (f'<g transform="translate({x} {y}) scale(.58)"><rect x="-2.5" y="6" width="5" height="20" rx="2" fill="#8a6a3d"/>' +
-                      ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="{c}"/>' for a, b, r in ((0, -15, 10), (-12, -5, 9), (12, -5, 9), (-10, 7, 7.5), (10, 7, 7.5))) +
-                      '<g fill="#e2513f"><circle cx="-4" cy="-13" r="2.6"/><circle cx="6" cy="-17" r="2.6"/><circle cx="12" cy="-3" r="2.4"/></g></g>')
-            else:
-                s += f'<g transform="translate({x} {y}) scale(.58)">' + ''.join(f'<ellipse rx="8" ry="12" cy="-12" fill="{c}" transform="rotate({r})"/>' for r in (0, 72, 144, 216, 288)) + '<circle r="6.5" fill="#f6c445"/></g>'
-        elif d in 'ST':
-            s += f'<g transform="translate({x} {y})"><path d="M0 11V-1" stroke="#5f9a58" stroke-width="2.5" stroke-linecap="round"/><path d="M0 3C-6 2-8-3-8-7C-2-6 0-2 0 3Z" fill="#8fc485"/><path d="M0 1C6 0 8-5 8-9C2-8 0-4 0 1Z" fill="#74b06a"/></g>'
+        if d in asama:
+            s += "${flower(" + str(asama[d]) + "," + str(i) + ").replace('<svg ','<svg x=\"" + str(x - 18) + "\" y=\"" + str(y - 26) + "\" width=\"36\" height=\"43\" ')}"
         elif d == 'N':
             s += f'<text x="{x}" y="{y + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="{h["no"]}" font-family="Nunito,sans-serif">{i + 1}</text>'
         elif d == 'M':
@@ -210,7 +203,7 @@ def intro_slides(cins):
     mis = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0"><svg viewBox="0 0 48 48" style="width:44px;height:44px">{G[m[0]]}</svg><span class="small" style="font-size:11px;line-height:1.2;text-align:center"><b>{m[1]}</b><br>{m[2]}</span></div>' for m in a['misafir'])
     vak = ''.join("${chip('" + v + "'," + ('true' if i < 3 else 'false') + ",1)}" for i, v in enumerate(['Sabah', 'Öğle', 'İkindi', 'Akşam', 'Yatsı']))
     return f'''<div class="slides" id="slides">
-   <section class="slide"><div class="ivis">{mini_yol(cins)}</div><h2>{'Her gün bir taş' if k else 'Her gün bir adım'}</h2><p>{'Beş vaktini kıldığın her gün bahçe yolunda bir taşa çiçek dikilir. Biraz eksik kalırsa filiz çıkar.' if k else 'Beş vaktini kıldığın her gün orman yolunda bir ağaç meyve verir. Biraz eksik kalırsa filiz çıkar.'}</p></section>
+   <section class="slide"><div class="ivis">{mini_yol(cins)}</div><h2>{'Her gün bir taş' if k else 'Her gün bir adım'}</h2><p>{'Beş vaktini kıldığın her gün bahçe yolunda bir taşa çiçek dikilir. Sünnetleri de kılarsan çiçeğin daha gür açar.' if k else 'Beş vaktini kıldığın her gün orman yolunda bir ağaç yetişir. Sünnetleri de kılarsan ağacın meyve verir.'}</p></section>
    <section class="slide"><div class="ivis" style="text-align:left"><div class="chips">{vak}</div>
      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;border:1.5px solid var(--rose2);border-radius:16px;padding:10px">${{flower(3,2).replace('<svg ','<svg style="width:40px;height:46px;flex:none" ')}}<b style="font-size:15px">Aferin! {'Bahçe' if k else 'Orman'} yolunda bir adım daha.</b></div></div>
      <h2>Kıldıkça dokun</h2><p>Namazını kılınca o vaktin düğmesine dokun. Her dokunuşta seni bir aferin bekler. İstersen sünnetleri ve vitri de işaretleyebilirsin.{'' if k else ' Cuma günleri öğle düğmesi Cuma namazına dönüşür.'}</p></section>
@@ -267,7 +260,7 @@ def uret(cins):
         t = R(t, 'Her vakit için farz, sünnet ve vitri ayrı ayrı işaretleyebilirsin. Özel günler kampı bozmaz.',
               'Kıldığın her namazı işaretle. İstersen sünnetleri ve vitri de ekleyebilirsin.', 1, ad)
     else:
-        t = R(t, 'Her kıldığın gün fidanlığında bir ağaç büyüyecek.', 'Beş vaktini kıldığın her gün orman yolunda bir ağaç meyve verir.', 1, ad)
+        t = R(t, 'Her kıldığın gün fidanlığında bir ağaç büyüyecek.', 'Beş vaktini kıldığın her gün orman yolunda bir ağaç yetişir.', 1, ad)
 
     # --- tanıtım ekranları
     t = blok(t, '<div class="slides" id="slides">', '</div>\n  <div class="dots" id="dots">', intro_slides(cins), ad)
@@ -288,6 +281,11 @@ def uret(cins):
         t = R(t, "  document.getElementById('saveSet').onclick=",
               "  const oo=document.getElementById('ozOn');if(oo)oo.onclick=()=>{S.ozOn=!S.ozOn;if(!S.ozOn)delete S.ozOn;save();renderAyarlar()};\n  document.getElementById('saveSet').onclick=", 1, ad)
         t = R(t, "len:Math.max(40,Math.min(4000,+o.len||40))};", "len:Math.max(40,Math.min(4000,+o.len||40))};if(o.ozOn)S.ozOn=true;", 1, ad)
+
+
+    # --- paylaşılan görsel: ekrandaki yolun aynısı
+    a1 = t.index('const cw=(W-160)/8,top=350'); a2 = t.index('imgs.forEach((im,i)=>{if(im)x.drawImage(', a1); a2 = t.index('});', a2) + 3
+    t = t[:a1] + "const top=340,ah=vStart-50-top,yim=await svgImg(yolSVG(ch,ci,t,8));if(yim){const r=yim.width/yim.height;let w2=W-140,h2=w2/r;if(h2>ah){h2=ah;w2=h2*r}x.drawImage(yim,(W-w2)/2,top,w2,h2)}" + t[a2:]
 
     # --- bahçe sayfası
     t = blok(t, 'function renderBahce(){', 'function renderAyarlar(){', bahce_js(a), ad)
