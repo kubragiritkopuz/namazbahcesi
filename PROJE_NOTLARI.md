@@ -8,6 +8,7 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 
 - **Kadın versiyonu:** Namaz Bahçem (pembe, çiçekli) – `/kadin/`
 - **Erkek versiyonu:** Namaz Fidanım (yeşil, fidanlı) – `/erkek/`
+- **Çocuk versiyonları (30 Kasım 2026, önizlemede):** Minik Bahçem (kız) – `/cocuk/kiz/`, Minik Fidanım (erkek) – `/cocuk/erkek/`. Seçim ekranında "Çocuklar için" başlığı altında iki kart.
 - **Seçim ekranı:** `/` ("Günlük Namaz Takibi"). Seçim telefonda hatırlanır; `/#sec` seçim ekranını yeniden açar.
 - **Hedef kitle:** Türkiye'deki kullanıcılar, link WhatsApp'tan paylaşılıyor.
 
@@ -44,6 +45,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
   - Günlük aktiflik: aktif, aktif-gun-N, aktif-bitti, aktif-ozel-gun
   - Tanıtım ve paylaşım: tanitim-bitti, tanitim-atlandi, bahce-paylasildi
 - Tek kullanıcıyı izleyen kimlik numarası **kullanılmaz** (gizlilik sözü).
+
+- **Çocuk sürümleri nasıl üretilir:** `cocuk/kiz/` ve `cocuk/erkek/` elle düzenlenmez; `python3 araclar/cocuk_uret.py` yetişkin sürümlerden (kadin, erkek) üretir, sonra `python3 araclar/csp.py`. Yetişkin sürümde değişiklik yapınca bu iki komutu çalıştır ki çocuk sürümleri de güncellensin. Betik aradığı metni bulamazsa durur ve hangisi olduğunu söyler. Farklar: ad (Minik Bahçem / Minik Fidanım), ayrı veri anahtarları (`namazMinikBahcem40_v1`, `namazMinikFidanim40_v1`), sayaç yolu `cocuk-kiz/`, `cocuk-erkek/`, çocuk diliyle mesajlar ve kurulum metni, Bahçe sekmesi "Bahçe yolu / Orman yolu" tasarımı (40 taş/adım, 10-20-30-40'ta misafir, 5 gün seride kelebek/serçe; yüzde ve rekat istatistiği yok). Kız sürümünde özel gün düğmesi başta kapalı, Ayarlar'dan açılır (`S.ozOn`). Dualar, Rehber ve Kurulum yetişkin sürümle aynı. SW önbellekleri `namaz-minik-bahcem-vN`, `namaz-minik-fidanim-vN` (sürüm numarası `cocuk/*/sw.js` içinde, betik korur). Test: `python3 araclar/test/cocuk_test.py`.
 
 ## 4. İçerik kararları
 - Fıkıh: Hanefi mezhebi. Kaynaklar: Diyanet Namaz İlmihali, İlmihal I, Diyanet Kur'an Meali, Din İşleri Yüksek Kurulu. Kaynaklar Ayarlar sayfasının altında.

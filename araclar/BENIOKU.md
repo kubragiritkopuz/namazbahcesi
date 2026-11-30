@@ -6,3 +6,6 @@
   - `es2017_kontrol.py` (depo kökünden çalıştır), `tam_test.py` (190 kontrol), `tanitim_paylasim_test.py`, `csp_test.py`, `sw_olcum.py <depo> <port>` + `sw_sunucu.py`, `yazitipi_kayma.py <depo> <port>`.
 
 - `rehber_gorsel.py`: Rehber sekmesindeki resimli namaz anlatımını (kadin/erkek namaz-kilinisi.png) üretir. Figürler `rehber_figur.py` içinde. Gerekenler: playwright.
+
+- `cocuk_uret.py`: Çocuk sürümlerini (cocuk/kiz, cocuk/erkek) yetişkin sürümlerden üretir. Sonra `csp.py` çalıştır.
+- `test/cocuk_test.py`: Çocuk sürümlerinin testi (sunucu: python3 -m http.server 8797, depo kökünden).

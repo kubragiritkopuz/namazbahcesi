@@ -19,4 +19,12 @@
     <image:image><image:loc>https://namazbahcesi.com/erkek/ana-ekran-iphone.jpg</image:loc></image:image>
     <image:image><image:loc>https://namazbahcesi.com/erkek/ana-ekran-android.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://namazbahcesi.com/cocuk/kiz/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://namazbahcesi.com/cocuk/erkek/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
 </urlset>

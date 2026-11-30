@@ -3,7 +3,7 @@ import sys
 from playwright.sync_api import sync_playwright
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8767/nb/'
 INIT="""window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective+' '+e.blockedURI));
-try{for(const k of ['namazTanitim_kadin','namazTanitim_erkek','oniz_namazTanitim_kadin','oniz_namazTanitim_erkek'])localStorage.setItem(k,'1')}catch(e){}"""
+try{for(const k of ['namazTanitim_kadin','namazTanitim_erkek','namazTanitim_cocukkiz','namazTanitim_cocukerkek','oniz_namazTanitim_kadin','oniz_namazTanitim_erkek','oniz_namazTanitim_cocukkiz','oniz_namazTanitim_cocukerkek'])localStorage.setItem(k,'1')}catch(e){}"""
 STUB="""(function(){window.goatcounter={count:function(o){var u='https://namazbahcem.goatcounter.com/count?p='+encodeURIComponent(o.path||'');try{navigator.sendBeacon(u)}catch(e){};var i=new Image();i.src=u;}};})();"""
 hits={'gc_beacon':0,'web3':0}
 with sync_playwright() as p:
@@ -14,11 +14,11 @@ with sync_playwright() as p:
     def w3(r): hits['web3']+=1; r.fulfill(status=200,content_type='application/json',body='{"success":true}')
     ctx.route('https://api.web3forms.com/**',w3)
     bad=[]
-    for d,key in (('kadin','namazBahcem40_v1'),('erkek','namazFidanim40_v1')):
+    for d,key in (('kadin','namazBahcem40_v1'),('erkek','namazFidanim40_v1'),('cocuk/kiz','namazMinikBahcem40_v1'),('cocuk/erkek','namazMinikFidanim40_v1')):
         pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.goto(BASE+d+'/index.html');pg.wait_for_timeout(800)
         if pg.locator('#v-bugun input').count():
-            pg.locator('#v-bugun input').first.fill('Test');pg.locator('#v-bugun button',has_text='Kampa başla').first.click();pg.wait_for_timeout(500)
+            pg.locator('#v-bugun input').first.fill('Test');pg.locator('#setup button[type=submit]').first.click();pg.wait_for_timeout(500)
         for ch in pg.locator('#v-bugun .chip').all()[:5]: ch.click();pg.wait_for_timeout(80)
         for v in ['bahce','rehber','dualar','ayarlar','kurulum','bugun']:
             pg.evaluate(f"location.hash='#{v}'");pg.wait_for_timeout(300)
