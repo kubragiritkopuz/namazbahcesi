@@ -145,8 +145,7 @@ def parca(g):
     return f"""<!--NASIL:BAS-->
   <div class="card" id="r-resim">
     <h3>Namaz nasıl kılınır?</h3>
-    <p class="small muted">4 rekatlı farz namaz, örnek: öğle namazının farzı. Duruşlar {kim} göre anlatılmıştır. Duaların metinleri "Dualar" sekmesindedir.</p>
-    <div class="row"><button class="btn rsave" type="button">Resim olarak kaydet</button></div>
+    <p class="small muted">4 rekatlı farz namaz, örnek: öğle namazının farzı. Duruşlar {kim} göre anlatılmıştır. Sûreler ve duaların metinleri "Dualar" sekmesindedir.</p>
     <ol class="nadim" id="r-kilinis">
 {li}    </ol>
     <div class="nhar"><h4>Dört rekatta neler okunur?</h4>{har}</div>
