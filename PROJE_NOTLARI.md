@@ -62,6 +62,8 @@ Beş vakit namazı düzenli kılma alışkanlığı kazanmak isteyenler için g�
 - Telefonuna Kaydet sayfasında WhatsApp bölümü yok (kaldırıldı). iPhone adımları yeni Safari'ye göre (≡ → Paylaş → Daha Fazla → Ana Ekrana Ekle), Android adımları Chrome 150'ye göre (⋮ → "Yükle ve kısayol oluştur" → Yükle → Yükle). Her bölümde "Resimli anlatımı göster" linki var: `ana-ekran-iphone.jpg` (pembe) ve `ana-ekran-android.jpg` (yeşil), iki versiyonda da aynı görseller. Kaynak PNG'ler masaüstündeki klasörde. iOS ya da Chrome menüsü değişirse metin ve görsel birlikte güncellenir.
 - Arapça metinler ve erkek duruşları bir hocaya kontrol ettirilmeli (açık iş).
 
+- **Ana ekrana ekleme rehber resimleri:** Android resmi ağaç simgeli ve ortaktır; kadın sürümünde de böyle kalacak (Kübra'nın kararı, 1 Aralık 2026). Erkek sürümünde ad "Namaz Fidanım" (`erkek/ana-ekran-android-2.jpg`).
+
 ## 5. Çalışma kuralları (Kübra'nın tercihleri)
 1. **Hiçbir değişiklik onay olmadan canlıya alınmaz.** Önce önizleme (ekran görüntüsü, gerekirse /onizleme/ test sürümü), sonra "yayına al".
 2. Değişiklikler `onizleme` dalında yapılır, onaydan sonra `main`e alınır.
