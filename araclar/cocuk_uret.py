@@ -228,11 +228,15 @@ def rehber_gorselleri(cins, dst):
     d.text((588, 1449), ad, font=f16, fill=(255, 255, 255))
     x = 588 + d.textlength(ad, font=f16) + 1; d.line((x, 1450, x, 1470), fill=(10, 132, 255), width=2)
     d.text((588, 1505), url, font=f15, fill=(97, 97, 99))
-    im.save(os.path.join(dst, 'ana-ekran-iphone.jpg'), quality=88)
+    hi = re.search(r'ana-ekran-iphone[a-z0-9-]*\.jpg', open(os.path.join(KOK, a['src'], 'index.html'), encoding='utf-8').read()).group(0)
+    im.save(os.path.join(dst, hi), quality=88)
     an = Image.open(os.path.join(KOK, 'kadin', 'ana-ekran-android.jpg')).convert('RGB'); d = ImageDraw.Draw(an)
     fr = ImageFont.truetype(RB, 27); fr.set_variation_by_name(b'Regular')
     d.rectangle((596, 1398, 975, 1440), fill=(249, 248, 254)); d.text((598, 1402), ad, font=fr, fill=(30, 30, 34))
-    an.save(os.path.join(dst, 'ana-ekran-android.jpg'), quality=88)
+    hedef = re.search(r'ana-ekran-android[a-z0-9-]*\.jpg', open(os.path.join(KOK, a['src'], 'index.html'), encoding='utf-8').read()).group(0)
+    an.save(os.path.join(dst, hedef), quality=88)
+    for fn in os.listdir(dst):
+        if fn.startswith('ana-ekran-android') and fn != hedef: os.remove(os.path.join(dst, fn))
 
 
 def uret(cins):
