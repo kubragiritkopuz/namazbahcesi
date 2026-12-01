@@ -1,4 +1,4 @@
-const C='namaz-bahcem-kadin-v19';
+const C='namaz-bahcem-kadin-v20';
 const S='namaz-statik-v1';
 const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const STATIK=/\.(?:woff2|png|jpe?g|svg|ico)$/i;
