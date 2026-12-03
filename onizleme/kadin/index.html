@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-UGEMNmmTkwpMQOob2xKmyLlo4Nc7DvfH1aZIjkxaTDA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-ZGe7jnAzzldh69esShvp2Lk0a/r957MoPv6FN74KQAA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -176,7 +176,7 @@ a{color:var(--rose)}
 .tlink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;min-height:40px;padding:0 2px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}.tlink:hover{color:var(--rose)}
 .modal{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(40,20,25,.45);display:none;place-items:center;z-index:30;padding:20px}
 .modal.on{display:grid}.modal .card{max-width:420px;width:100%}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.arrow{align-items:center;justify-content:center}.arrow .btn{min-width:64px}.arrow span{min-width:84px;text-align:center}
 #miniF{position:fixed;left:0;right:0;top:var(--nh,62px);z-index:9;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-130%);transition:transform .25s,opacity .25s}#miniF.on{opacity:1;transform:none}#v-bugun:not(.on)+#miniF{display:none}#miniF .mb{width:100%;max-width:640px;display:flex;align-items:center;gap:10px;padding:4px 16px;background:linear-gradient(160deg,var(--blush),var(--card));border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.06)}#miniF .mf{width:40px;height:46px;flex:none}#miniF .mf svg{width:100%;height:100%;display:block}#miniF .md{font-weight:800;font-size:22px;line-height:1;color:var(--rose);letter-spacing:-.02em;font-variant-numeric:tabular-nums}#miniF .md span{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:0}#miniF .ms{margin-left:auto;font-weight:700;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .pop{animation:pop .6s ease}
 body.introOn .nav{display:none}
@@ -352,8 +352,6 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
     <button type="button" data-f="dua" aria-pressed="true">Dualar</button>
     <button type="button" data-f="sure" aria-pressed="false">Sûreler</button>
     <button type="button" data-f="tesb" aria-pressed="false">Tesbihat</button>
-    <button type="button" id="az" aria-label="Arapça yazıyı küçült">A−</button>
-    <button type="button" id="aZ" aria-label="Arapça yazıyı büyüt">A+</button>
   </div>
   <div id="duaList"></div>
 </section>
@@ -782,6 +780,7 @@ function renderAyarlar(){
    <a href="#kaynaklar">Kaynaklar ve gizlilik<span>›</span></a>
    <a href="../index.html#sec" data-ext>Kadın / erkek versiyonunu değiştir<span>›</span></a>
   </div>
+  <div class="card"><h3>Arapça yazı boyutu</h3><p class="small muted">Dualar ve sûrelerdeki Arapça metnin büyüklüğü. Okunuş ve anlam metinleri değişmez.</p><p class="ar" lang="ar" style="text-align:center;margin:6px 0">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</p><div class="row arrow"><button type="button" class="btn ghost" id="az" aria-label="Arapça yazıyı küçült">A−</button><span id="arVal" class="small muted" aria-live="polite"></span><button type="button" class="btn ghost" id="aZ" aria-label="Arapça yazıyı büyüt">A+</button></div></div>
   ${S?`<div class="card"><h3>Bahçeni büyüt</h3><p class="small muted">Bahçen şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; çiçeklerin ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button>${L()>40?'<button class="btn ghost" type="button" id="shrink">Son eklenen 40 günü kaldır</button>':''}</div></div>`:''}
   ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
   ${S?`<div class="card"><h3>Yedek</h3>
@@ -811,6 +810,7 @@ function renderAyarlar(){
   document.getElementById('new').onclick=()=>{modal(`<h3>Yeni kamp başlatılsın mı?</h3><p>Şu anki bahçendeki bütün işaretlemeler silinir. İstersen önce yedek kodunu kopyala.</p><div class="row"><button class="btn" id="ngo">Evet, yeni kamp</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
     document.getElementById('ngo').onclick=()=>{S={name:S.name,start:today(),days:{}};save();closeModal();gc('yeni-kamp','Yeni kamp başlatıldı',1);view=today();render();toast(nm('Yeni bahçen hazır {ad}. Bismillah!'),1,0)}};
   }
+  arUI();document.getElementById('az').onclick=()=>setAr(arSize-3);document.getElementById('aZ').onclick=()=>setAr(arSize+3);
   const nameIn=document.getElementById('cfName');if(S&&S.name)nameIn.value=S.name;
   document.getElementById('cf').addEventListener('submit',sendContact);
   bindDone(el);
@@ -873,6 +873,8 @@ function renderTesb(){
 }
 let filt='dua',arSize=27;
 try{arSize=+localStorage.getItem(K+'_ar')||27}catch(e){}
+document.documentElement.style.setProperty('--arsize',arSize+'px');
+function arUI(){const v=document.getElementById('arVal');if(v)v.textContent=arSize===27?'Varsayılan':(arSize>27?'+':'−')+Math.round(Math.abs(arSize-27)/3);const a=document.getElementById('az'),z=document.getElementById('aZ');if(a)a.disabled=arSize<=20;if(z)z.disabled=arSize>=40}
 function renderDua(){
   document.documentElement.style.setProperty('--arsize',arSize+'px');
   document.querySelectorAll('.seg [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
@@ -883,9 +885,7 @@ function renderDua(){
   document.querySelectorAll('.seg [data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
 }
 document.querySelectorAll('.seg [data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;renderDua()});
-const setAr=v=>{arSize=Math.max(20,Math.min(40,v));try{localStorage.setItem(K+'_ar',arSize)}catch(e){}renderDua()};
-document.getElementById('az').onclick=()=>setAr(arSize-3);
-document.getElementById('aZ').onclick=()=>setAr(arSize+3);
+const setAr=v=>{arSize=Math.max(20,Math.min(40,v));try{localStorage.setItem(K+'_ar',arSize)}catch(e){}document.documentElement.style.setProperty('--arsize',arSize+'px');arUI()};
 
 /* ---------- yönlendirme ---------- */
 const VIEWS=['bugun','bahce','rehber','dualar','ayarlar','kurulum'];
