@@ -68,7 +68,7 @@ LAYOUT: one calm mobile column, bottom tab bar, cards per prayer time
 */
 :root,:root[data-theme]{color-scheme:light only;
 --bg:#fcf1ef;--card:#fffaf9;--ink:#3b272b;
---soft:#7a5f64;--rose:#b8506b;--rose2:#e8a3b3;
+--soft:#7a5f64;--rose:#b8506b;--rose2:#e8a3b3;--tik:#bf5f86;
 --blush:#f7dde1;--sage:#5f805d;--leaf:#e3ecdd;
 --gold:#e5b45a;--line:#efd3d8;--shadow:0 6px 20px rgba(184,80,107,.10)}
 
@@ -110,10 +110,10 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:46px;padding:6px 14px;border-radius:16px;border:1.5px dashed var(--rose2);background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--soft);transition:transform .15s}
 .chip .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--rose2);flex:none;display:grid;place-items:center}
-.chip[aria-pressed=true]{background:var(--blush);border-style:solid;border-color:var(--rose);color:var(--ink)}
-.chip[aria-pressed=true] .dot{background:var(--rose);border-color:var(--rose)}
+.chip[aria-pressed=true]{background:var(--blush);border-style:solid;border-color:var(--tik);color:var(--ink)}
+.chip[aria-pressed=true] .dot{background:var(--tik);border-color:var(--tik)}
 .chip[aria-pressed=true] .dot::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.chip.farz{border-color:var(--rose)}.chip.farz:not([aria-pressed=true]){color:var(--rose)}
+.chip.farz{border-color:var(--rose)}.chip.farz[aria-pressed=true]{border-color:var(--tik)}.chip.farz:not([aria-pressed=true]){color:var(--rose)}
 .chip small{font-weight:600;opacity:.75}
 .ozel{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--leaf)}
 .switch{width:62px;height:36px;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
