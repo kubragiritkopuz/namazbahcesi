@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-iRruuYzuqxrDch1MCOWmJWCKTSZc2fGj7pwtMAsRjyQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-7AgQjWhONfRz1R1+bgXEzul2AV6FeGZn5pK6FkvNGok='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -100,7 +100,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .card{overflow:hidden}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;background:linear-gradient(160deg,var(--blush),var(--card));border-radius:28px;padding:20px;border:1px solid var(--line)}
-.hero .big{width:150px;height:170px}
+.hero .big{width:150px;height:170px}.hero .day{white-space:nowrap}.nw{white-space:nowrap}@media (max-width:360px){.hero{grid-template-columns:minmax(0,1fr) 108px}.hero .big{width:108px;height:124px}.hero .day{font-size:38px}.hero .day span{font-size:19px!important}}
 .hero .day{font-family:Nunito,system-ui,sans-serif;font-size:46px;font-weight:800;letter-spacing:-.02em;color:var(--rose);line-height:1;font-variant-numeric:tabular-nums}
 .datenav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}
 .round{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--rose);font-size:22px;font-weight:800;cursor:pointer}
@@ -682,8 +682,8 @@ function renderBugun(){
   else if(t>last)head=doneCard();
   else head='';
   el.innerHTML=`<div class="hero"><div><p class="muted" style="margin:0">Hoş geldin, <b>${esc(ad1())}</b></p>
-  <div class="day">${d.ozel?'<span style="font-size:30px">Özel gün</span>':n+'<span style="font-size:24px;font-weight:700;color:var(--soft);letter-spacing:0">/'+L()+'</span>'}</div>
-  <p style="margin:6px 0 0;font-weight:700">${esc(STAGE_TXT[st])}</p><p class="small muted" style="margin:0">${fc(view)}/5 farz · ${rk(view)}/40 rekat</p></div>
+  <div class="day">${d.ozel?'<span style="font-size:30px">Özel gün</span>':n+'<span style="font-size:24px;font-weight:700;color:var(--soft);letter-spacing:0">/'+L()+' gün</span>'}</div>
+  <p style="margin:6px 0 0;font-weight:700">${esc(STAGE_TXT[st])}</p><p class="small muted" style="margin:0"><span class="nw">${fc(view)}/5 farz</span> · <span class="nw">${rk(view)}/40 rekat</span></p></div>
   <div class="big" id="bigF">${flower(st,idx)}</div></div>
   ${head}
   <div class="datenav"><button class="round" id="prev" aria-label="Önceki gün" ${view<=first?'disabled':''}>‹</button>
@@ -698,7 +698,7 @@ function renderBugun(){
   <div class="card verse">“${esc(ay[0])}”<small>${esc(ay[1])} · anlamı</small></div>
   <p class="small muted" style="text-align:center">Toplam ${done} gün tamamlandı · Seri: ${streak()} gün<br><a href="#kurulum">Telefonuma nasıl kaydederim?</a></p>`;
   bindDone(el);
-  miniF(d.ozel?'<span style="font-size:18px">Özel gün</span>':n+'<span>/'+L()+'</span>',fc(view)+'/5 farz');
+  miniF(d.ozel?'<span style="font-size:18px">Özel gün</span>':n+'<span>/'+L()+' gün</span>',fc(view)+'/5 farz');
   document.getElementById('prev').onclick=()=>{view=addD(view,-1);renderBugun()};
   document.getElementById('next').onclick=()=>{view=addD(view,1);renderBugun()};
   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>toggle(b.dataset.k));

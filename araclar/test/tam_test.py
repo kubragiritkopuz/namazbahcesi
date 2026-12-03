@@ -38,7 +38,7 @@ with sync_playwright() as p:
             ok(pre+'Uyarı kutusu gizli',not pg.is_visible('#jsErr'))
             pg.fill('#nm','Test');pg.click('#setup button[type=submit]');pg.wait_for_timeout(400)
             ok(pre+'Bugün açıldı',pg.is_visible('.day'))
-            ok(pre+'Sayaç 1/40',pg.inner_text('.day').replace('\n','').strip()=='1/40',pg.inner_text('.day'))
+            ok(pre+'Sayaç 1/40',pg.inner_text('.day').replace('\n','').strip()=='1/40 gün',pg.inner_text('.day'))
             chips=pg.locator('#v-bugun .chip').count();ok(pre+'13 işaret düğmesi',chips==13,chips)
             for k in ['sabah_s','sabah_f','ogle_s1','ogle_f','ogle_s2','ikindi_s','ikindi_f','aksam_f','aksam_s','yatsi_s1','yatsi_f','yatsi_s2','yatsi_v']:
                 pg.click(f'[data-k={k}]')
