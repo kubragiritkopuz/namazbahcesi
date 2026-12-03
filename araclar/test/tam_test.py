@@ -60,7 +60,7 @@ with sync_playwright() as p:
             pg.click('[data-f=dua]');pg.wait_for_timeout(150);n1=pg.locator('#duaList article').count()
             pg.click('[data-f=sure]');pg.wait_for_timeout(150);n2=pg.locator('#duaList article').count()
             ok(pre+'Dualar 9 / Sureler 11',(n1,n2)==(9,11),(n1,n2))
-            fs=pg.evaluate("getComputedStyle(document.querySelector('.ar')).fontSize");pg.click('#aZ');fs2=pg.evaluate("getComputedStyle(document.querySelector('.ar')).fontSize");ok(pre+'A+ yazı büyütüyor',fs!=fs2)
+            fs=pg.evaluate("getComputedStyle(document.querySelector('#duaList .ar')).fontSize");ok(pre+'Dualar sayfasında A düğmesi yok',pg.locator('#v-dualar #aZ').count()==0);pg.click('.nav a[data-v=ayarlar]');pg.wait_for_timeout(200);pg.click('#aZ');pg.click('.nav a[data-v=dualar]');pg.wait_for_timeout(200);fs2=pg.evaluate("getComputedStyle(document.querySelector('#duaList .ar')).fontSize");ok(pre+'Ayarlar A+ Arapçayı büyütüyor',fs!=fs2,(fs,fs2));pg.click('.nav a[data-v=ayarlar]');pg.wait_for_timeout(150);pg.click('#az');pg.click('.nav a[data-v=dualar]');pg.wait_for_timeout(150)
             pg.click('.nav a[data-v=rehber]');pg.wait_for_timeout(200)
             rt=pg.inner_text('#v-rehber')
             ok(pre+'Rehber açıldı',('Beş vakit namaz kaç rekattır' in rt))
