@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-VFXNj4MPHYOqLqPmQF3bwvIK8cKUx+Zecoy9weg8Mbs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-KkwjDodO/oJHxZsOdj0SAVWYVGppdFLviLhxbmyQSaw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -173,10 +173,11 @@ a{color:var(--rose)}
 #toast.on{pointer-events:auto}
 .tbody{display:grid;gap:8px;justify-items:start}
 .tact{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--rose);color:#fff;font-weight:800;cursor:pointer}
-.tlink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--sage);background:var(--leaf);color:var(--sage);font-weight:800;cursor:pointer}
+.tlink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;min-height:40px;padding:0 2px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}.tlink:hover{color:var(--rose)}
 .modal{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(20,35,28,.45);display:none;place-items:center;z-index:30;padding:20px}
 .modal.on{display:grid}.modal .card{max-width:420px;width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#miniF{position:fixed;left:0;right:0;top:var(--nh,62px);z-index:9;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-130%);transition:transform .25s,opacity .25s}#miniF.on{opacity:1;transform:none}#v-bugun:not(.on)+#miniF{display:none}#miniF .mb{width:100%;max-width:640px;display:flex;align-items:center;gap:10px;padding:4px 16px;background:linear-gradient(160deg,var(--blush),var(--card));border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.06)}#miniF .mf{width:40px;height:46px;flex:none}#miniF .mf svg{width:100%;height:100%;display:block}#miniF .md{font-weight:800;font-size:22px;line-height:1;color:var(--rose);letter-spacing:-.02em;font-variant-numeric:tabular-nums}#miniF .md span{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:0}#miniF .ms{margin-left:auto;font-weight:700;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .pop{animation:pop .6s ease}
 body.introOn .nav{display:none}
 .intro{display:flex;flex-direction:column;padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
@@ -243,6 +244,7 @@ window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.p
 
 <!-- BUGÜN -->
 <section class="view" id="v-bugun" aria-label="Bugün"></section>
+<div id="miniF" aria-hidden="true"><div class="mb"><div class="mf"></div><b class="md"></b><span class="ms"></span></div></div>
 
 <!-- FİDANLIĞIM -->
 <section class="view" id="v-bahce" aria-label="Fidanlığım"></section>
@@ -667,8 +669,19 @@ function bindDone(el){
   el.querySelectorAll('[data-grow]').forEach(b=>b.onclick=askGrow);
   el.querySelectorAll('[data-newcamp]').forEach(b=>b.onclick=()=>{location.hash='#ayarlar';setTimeout(()=>{const n=document.getElementById('new');if(n)n.click()},120)});
 }
+let mfIO=null;
+function miniF(dayHTML,farz){
+  const m=document.getElementById('miniF'),h=document.querySelector('#v-bugun .hero'),bf=document.getElementById('bigF');if(!m)return;
+  if(!h||!bf){m.classList.remove('on');return}
+  const nv=document.querySelector('.nav'),nh=nv?nv.offsetHeight:0;document.documentElement.style.setProperty('--nh',nh+'px');
+  m.querySelector('.mf').innerHTML=bf.innerHTML;m.querySelector('.md').innerHTML=dayHTML;m.querySelector('.ms').textContent=farz;
+  m.classList.toggle('on',h.getBoundingClientRect().bottom<nh);
+  if(!('IntersectionObserver' in window))return;if(mfIO)mfIO.disconnect();
+  mfIO=new IntersectionObserver(e=>{m.classList.toggle('on',!e[0].isIntersecting)},{rootMargin:'-'+nh+'px 0px 0px 0px'});mfIO.observe(h);
+}
 function renderBugun(){
   const el=document.getElementById('v-bugun');
+  if(!S){const mf=document.getElementById('miniF');if(mf)mf.classList.remove('on')}
   if(!S&&!introSeen()){el.innerHTML=introHTML();bindIntro();return}
   document.body.classList.remove('introOn');
   if(!S){el.innerHTML=setupHTML();bindSetup();return}
@@ -697,6 +710,7 @@ function renderBugun(){
   <div class="card verse">“${esc(ay[0])}”<small>${esc(ay[1])} · anlamı</small></div>
   <p class="small muted" style="text-align:center">Toplam ${done} gün tamamlandı · Seri: ${streak()} gün<br><a href="#kurulum">Telefonuma nasıl kaydederim?</a></p>`;
   bindDone(el);
+  miniF(n+'<span>/'+L()+'</span>',fc(view)+'/5 farz');
   document.getElementById('prev').onclick=()=>{view=addD(view,-1);renderBugun()};
   document.getElementById('next').onclick=()=>{view=addD(view,1);renderBugun()};
   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>toggle(b.dataset.k));
@@ -710,6 +724,7 @@ function toggle(key){
   const on=!!d[key];const st=stage(view);const idx=camp().findIndex(x=>x.k===view);
   renderBugun();
   const bf=document.getElementById('bigF');if(bf){bf.classList.remove('pop');void bf.offsetWidth;bf.classList.add('pop')}
+  const mfl=document.querySelector('#miniF .mf');if(mfl){mfl.classList.remove('pop');void mfl.offsetWidth;mfl.classList.add('pop')}
   if(!on)return;
   let msg;const part=key.split('_')[1];
   if(fc(view)===5&&!d.c){d.c=1;save();gc('gun-tamamlandi','Bir gün tamamlandı (5 vakit)',1);const nd2=camp().filter(x=>!x.oz&&fc(x.k)===5).length;if(nd2===40)gc('kamp-bitti','40 gün tamamlandı',1);if(nd2>=40&&nd2%40===0){gc('bahce-tamamlandi','Bahçe tamamlandı ('+nd2+' gün)',1);if(nd2===L())setTimeout(()=>{modal(doneCard().replace('class="card"','class="card" style="box-shadow:none;margin:0"')+'<div class="row" style="justify-content:center"><button class="btn ghost" data-close>Sonra karar veririm</button></div>');bindDone(document.getElementById('modalBody'))},1600)}}
