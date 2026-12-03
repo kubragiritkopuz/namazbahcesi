@@ -38,7 +38,7 @@ with sync_playwright() as p:
             ok(pre+'Uyarı kutusu gizli',not pg.is_visible('#jsErr'))
             pg.fill('#nm','Test');pg.click('#setup button[type=submit]');pg.wait_for_timeout(400)
             ok(pre+'Bugün açıldı',pg.is_visible('.day'))
-            ok(pre+'Sayaç 1 / 40',pg.inner_text('.day').replace('\n','').strip()=='1 / 40',pg.inner_text('.day'))
+            ok(pre+'Sayaç 1/40',pg.inner_text('.day').replace('\n','').strip()=='1/40',pg.inner_text('.day'))
             chips=pg.locator('#v-bugun .chip').count();ok(pre+'13 işaret düğmesi',chips==13,chips)
             for k in ['sabah_s','sabah_f','ogle_s1','ogle_f','ogle_s2','ikindi_s','ikindi_f','aksam_f','aksam_s','yatsi_s1','yatsi_f','yatsi_s2','yatsi_v']:
                 pg.click(f'[data-k={k}]')
@@ -86,7 +86,7 @@ with sync_playwright() as p:
             pg.click('#v-ayarlar [data-grow]');pg.click('#gyes');pg.wait_for_timeout(400)
             ok(pre+'Büyüt -> 80 gün',pg.evaluate(f"JSON.parse(localStorage.getItem('{K}')).len")==80)
             pg.click('.nav a[data-v=bahce]');pg.wait_for_timeout(200);ok(pre+'2 bahçe bölümü',pg.locator('.gsec').count()==2)
-            pg.click('.nav a[data-v=bugun]');pg.wait_for_timeout(200);ok(pre+'Sayaç / 80',('/ 80' in pg.inner_text('.day')),pg.inner_text('.day'))
+            pg.click('.nav a[data-v=bugun]');pg.wait_for_timeout(200);ok(pre+'Sayaç /80',('/80' in pg.inner_text('.day')),pg.inner_text('.day'))
             pg.click('text=Telefonuma nasıl kaydederim?');pg.wait_for_timeout(200);ok(pre+'Kurulum sayfası',pg.is_visible('#v-kurulum'))
             for hv in ['bugun','bahce','rehber','dualar','ayarlar','kurulum']:
                 pg.goto(U+v+'/index.html#'+hv);pg.wait_for_timeout(250)
