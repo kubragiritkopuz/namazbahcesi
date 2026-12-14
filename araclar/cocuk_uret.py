@@ -250,6 +250,8 @@ def uret(cins):
     ad = cins
     t = open(os.path.join(src, 'index.html'), encoding='utf-8').read()
 
+    # --- nafile namazlar şimdilik sadece yetişkin sürümlerde
+    t = R(t, 'const NAFILE=true;', 'const NAFILE=false;', 1, ad)
     # --- yollar ve kimlik
     t = R(t, '../fonts/', '../../fonts/', 'all', ad)
     t = R(t, '../index.html#sec', '../../index.html#sec', 'all', ad)
