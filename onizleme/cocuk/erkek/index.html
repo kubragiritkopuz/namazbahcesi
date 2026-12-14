@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-tlcwBrGwobXtCFQx6d1ZSmRMQCD+YO8cRuUy2fMnuVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-bpWQ6LkPTBix8ugEnqC3yzkQUqBrDwKutGLaY60/+30=' 'sha256-2qhf+wkY9arSgYZpFa1/lOm9Mkud/Zz+2KiwoKHlRI8=' 'sha256-yDehf1QDgZaJTlskWmPemCAV5aZSeITvSz6VDIaItr4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://namazbahcem.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://namazbahcem.goatcounter.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -178,6 +178,7 @@ a{color:var(--rose)}
 .modal.on{display:grid}.modal .card{max-width:420px;width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.arrow{align-items:center;justify-content:center}.arrow .btn{min-width:64px}.arrow span{min-width:84px;text-align:center}
 #miniF{position:fixed;left:0;right:0;top:var(--nh,62px);z-index:9;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-130%);transition:transform .25s,opacity .25s}#miniF.on{opacity:1;transform:none}#v-bugun:not(.on)+#miniF{display:none}#miniF .mb{width:100%;max-width:640px;display:flex;align-items:center;gap:10px;padding:4px 16px;background:linear-gradient(160deg,var(--blush),var(--card));border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.06)}#miniF .mf{width:40px;height:46px;flex:none}#miniF .mf svg{width:100%;height:100%;display:block}#miniF .md{font-weight:800;font-size:22px;line-height:1;color:var(--rose);letter-spacing:-.02em;font-variant-numeric:tabular-nums}#miniF .md span{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:0}#miniF .ms{margin-left:auto;font-weight:700;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.nfl{display:flex;align-items:center;gap:10px;margin:-2px 8px 14px;padding:4px 4px 4px 12px;border-radius:999px;background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid var(--line)}.nfl .nfi svg{width:26px;height:26px;display:block}.nfl .nft{flex:1;min-width:0;line-height:1.25}.nfl b{font-size:15px}.nfl .nft span{font-size:12px;color:var(--soft);font-weight:700;white-space:nowrap}.nfk{width:44px;height:44px;border-radius:50%;border:2px dashed var(--rose2);background:transparent;display:grid;place-items:center;cursor:pointer;flex:none;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nfk svg{width:20px;height:20px;opacity:0}.nfk[aria-pressed=true]{background:var(--tik,var(--rose));border:2px solid var(--tik,var(--rose))}.nfk[aria-pressed=true] svg{opacity:1}.disabled-day .nfk{opacity:.45;pointer-events:none}.nafset{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pop{animation:pop .6s ease}
 body.introOn .nav{display:none}
 .intro{display:flex;flex-direction:column;padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 110px)}
@@ -542,6 +543,25 @@ function flower(st,i){
 }
 const STAGE_TXT={0:'Tohum',1:'Filiz',2:'Fidan',3:'Ağaç',4:'Meyveli ağaç','oz':''};
 
+/* ---------- nafile namazlar (Kuşluk, Evvâbîn, Teheccüd): sadece süsleme, sayımı etkilemez ---------- */
+const NAFILE=false;
+const NAF=[{id:'kusluk',v:'sabah',ad:'Kuşluk',rk:'2–12 rekat'},{id:'evvabin',v:'aksam',ad:'Evvâbîn',rk:'6 rekat'},{id:'teheccud',v:'yatsi',ad:'Teheccüd',rk:'2–8 rekat'}];
+const NAFSVG={kusluk:'<g class="n-sun"><circle cx="15" cy="16" r="5.5" fill="#f2c14e"/><line x1="15" y1="16" x2="25.0" y2="16.0" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/><line x1="15" y1="16" x2="22.1" y2="23.1" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/><line x1="15" y1="16" x2="15.0" y2="26.0" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/><line x1="15" y1="16" x2="7.9" y2="23.1" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/><line x1="15" y1="16" x2="5.0" y2="16.0" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/><line x1="15" y1="16" x2="7.9" y2="8.9" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/><line x1="15" y1="16" x2="15.0" y2="6.0" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/><line x1="15" y1="16" x2="22.1" y2="8.9" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 6.5 4"/></g>',evvabin:'<g transform="translate(74 60)"><path d="M0 -4 V4" stroke="#8a6a3d" stroke-width="1"/><circle cx="0" cy="12" r="10" fill="#ffd98a" opacity=".35"/><path d="M-4 4 h8 l-1 2 h-6z" fill="#b98a3c"/><path d="M-5 6 h10 l-1.5 10 h-7z" fill="#f6c25a" stroke="#b98a3c" stroke-width=".8"/><path d="M-1 9 q1 -3 2 0 q0 3 -1 3 q-1 0 -1 -3z" fill="#fff4cf"/><path d="M-4 16 h8 l-1 2 h-6z" fill="#b98a3c"/></g>',teheccud:'<g class="n-moon"><path d="M86 7 A8.5 8.5 0 1 0 92 22 A7 7 0 1 1 86 7Z" fill="#aeb6e3"/><path d="M72 10 l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#c3c9ee"/><path d="M94 30 l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#c3c9ee"/></g>'};
+const NAFMSG={kusluk:'Kuşluk namazın kabul olsun {ad}. Fidanlığına güneş doğdu.',evvabin:'Evvâbîn namazın kabul olsun {ad}. Ağacında bir kandil yandı.',teheccud:'Teheccüd namazın kabul olsun {ad}. Gecene ay doğdu.'};
+const nafOn=()=>!!(NAFILE&&S&&S.nafOn);
+function sus(svg,k,g){if(!nafOn())return svg;const d=D(k);let a='';NAF.forEach(n=>{if(d['n_'+n.id])a+=(g&&n.id==='kusluk')?'<g transform="translate(2 30)">'+NAFSVG[n.id]+'</g>':NAFSVG[n.id]});return a?svg.replace(/<\/svg>$/,a+'</svg>'):svg}
+function nafRow(vid,d){if(!nafOn())return '';const n=NAF.find(x=>x.v===vid);if(!n)return '';const on=!!d['n_'+n.id];return `<div class="nfl"><span class="nfi"><svg viewBox="${n.id==='kusluk'?'4 5 22 22':n.id==='teheccud'?'68 4 28 28':(NAFSVG.evvabin.indexOf('n-bfly')>0?'70 62 24 24':'62 54 24 26')}" aria-hidden="true">${NAFSVG[n.id]}</svg></span><div class="nft"><b>${n.ad}</b> <span>· nafile · ${n.rk}</span></div><button type="button" class="nfk" data-n="${n.id}" aria-pressed="${on}" aria-label="${n.ad} namazını kıldım"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`}
+function nafToggle(id){
+  if(view>today())return;
+  const d=S.days[view]||(S.days[view]={});const key='n_'+id;
+  d[key]=!d[key];if(!d[key])delete d[key];save();
+  const on=!!d[key];const st=stage(view);const idx=camp().findIndex(x=>x.k===view);
+  renderBugun();
+  const bf=document.getElementById('bigF');if(bf){bf.classList.remove('pop');void bf.offsetWidth;bf.classList.add('pop')}
+  const mfl=document.querySelector('#miniF .mf');if(mfl){mfl.classList.remove('pop');void mfl.offsetWidth;mfl.classList.add('pop')}
+  if(on)toast(nm(NAFMSG[id]),st,idx);
+}
+
 /* ---------- toast & modal ---------- */
 let tt;function toast(msg,st,i,act){const t=document.getElementById('toast');t.innerHTML=(st!==undefined?flower(st,i):'')+'<div class="tbody"><p></p></div>';t.querySelector('p').textContent=msg;
  if(act){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=act[0];b.onclick=()=>{t.classList.remove('on');act[1]()};t.querySelector('.tbody').appendChild(b)}
@@ -696,7 +716,7 @@ function renderBugun(){
   el.innerHTML=`<div class="hero"><div><p class="muted" style="margin:0">Hoş geldin, <b>${esc(ad1())}</b></p>
   <div class="day">${n+'<span style="font-size:24px;font-weight:700;color:var(--soft);letter-spacing:0">/'+L()+' gün</span>'}</div>
   <p style="margin:6px 0 0;font-weight:700">${esc(STAGE_TXT[st])}</p><p class="small muted" style="margin:0"><span class="nw">${fc(view)}/5 farz</span> · <span class="nw">${rk(view)}/40 rekat</span></p></div>
-  <div class="big" id="bigF">${flower(st,idx)}</div></div>
+  <div class="big" id="bigF">${sus(flower(st,idx),view)}</div></div>
   ${head}
   <div class="datenav"><button class="round" id="prev" aria-label="Önceki gün" ${view<=first?'disabled':''}>‹</button>
   <div style="text-align:center"><b>${esc(fmt(view))}</b>${view===t?'<br><span class="small muted">Bugün</span>':''}</div>
@@ -704,7 +724,7 @@ function renderBugun(){
   <div class="${fut||d.ozel?'disabled-day':''}">
   ${VK(view).map(v=>`<div class="card vakit"><div class="vhead"><h3>${v.ad}</h3><span class="small muted">${v.p.reduce((a,p)=>a+p[2],0)} rekat${v.ad==='Cuma'?' · cemaatle':''}</span></div><div class="chips">
   ${v.p.map(p=>`<button type="button" class="chip ${p[0]==='f'?'farz':''}" data-k="${v.id}_${p[0]}" aria-pressed="${!!d[v.id+'_'+p[0]]}"><span class="dot"></span>${p[1]} <small>${p[2]}</small></button>`).join('')}
-  </div>${d[v.id+'_f']?`<button type="button" class="tlink" data-tesb>Tesbih çek →</button>`:''}</div>`).join('')}</div>
+  </div>${d[v.id+'_f']?`<button type="button" class="tlink" data-tesb>Tesbih çek →</button>`:''}</div>${nafRow(v.id,d)}`).join('')}</div>
   <div class="card verse">“${esc(ay[0])}”<small>${esc(ay[1])} · anlamı</small></div>
   <p class="small muted" style="text-align:center">Toplam ${done} gün tamamlandı · Seri: ${streak()} gün<br><a href="#kurulum">Telefonuma nasıl kaydederim?</a></p>`;
   bindDone(el);
@@ -713,6 +733,7 @@ function renderBugun(){
   document.getElementById('next').onclick=()=>{view=addD(view,1);renderBugun()};
   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>toggle(b.dataset.k));
   el.querySelectorAll('[data-tesb]').forEach(b=>b.onclick=goTesb);
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>nafToggle(b.dataset.n));
 }
 function toggle(key){
   if(view>today())return;
@@ -799,6 +820,7 @@ function renderAyarlar(){
    <a href="../../index.html#sec" data-ext>Başka bir versiyona geç<span>›</span></a>
   </div>
   <div class="card"><h3>Arapça yazı boyutu</h3><p class="small muted">Dualar ve sûrelerdeki Arapça metnin büyüklüğü. Okunuş ve anlam metinleri değişmez.</p><p class="ar" lang="ar" style="text-align:center;margin:6px 0">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</p><div class="row arrow"><button type="button" class="btn ghost" id="az" aria-label="Arapça yazıyı küçült">A−</button><span id="arVal" class="small muted" aria-live="polite"></span><button type="button" class="btn ghost" id="aZ" aria-label="Arapça yazıyı büyüt">A+</button></div></div>
+  ${S&&NAFILE?`<div class="card nafset"><div><b>Nafile namazlar</b><br><span class="small muted">Açarsan Bugün sayfasında Kuşluk, Evvâbîn ve Teheccüd görünür. Kıldıkça ağacına bir güzellik eklenir; günün tamamlanmasını ve serini etkilemez.</span></div><button type="button" class="switch" id="nafOn" role="switch" aria-checked="${!!S.nafOn}" aria-label="Nafile namazlar"></button></div>`:''}
   ${S?`<div class="card"><h3>Fidanlığını büyüt</h3><p class="small muted">Fidanlığın şu an <b>${L()} gün</b>. 40 gün daha ekleyebilirsin; ağaçların ve işaretlemelerin yerinde kalır.</p><div class="row"><button class="btn" data-grow>+40 gün ekle</button>${L()>40?'<button class="btn ghost" type="button" id="shrink">Son eklenen 40 günü kaldır</button>':''}</div></div>`:''}
   ${S?`<div class="card"><h3>Yeni kamp</h3><p class="small muted">40 günü bitirdiysen ya da baştan başlamak istersen.</p><div class="row"><button class="btn ghost" id="new">Yeni kamp başlat</button></div></div>`:''}
   ${S?`<div class="card"><h3>Yedek</h3>
@@ -823,11 +845,12 @@ function renderAyarlar(){
   document.getElementById('saveSet').onclick=()=>{const n=document.getElementById('en').value.trim();const s=document.getElementById('es').value;if(n)S.name=n;if(s)S.start=s;save();renderAyarlar();toast('Kaydedildi.')};
   document.getElementById('bak').onclick=backup;
   document.getElementById('res').onclick=()=>{modal(`<h3>Yedekten geri yükle</h3><p class="small muted">Daha önce kopyaladığın yedek kodunu buraya yapıştır.</p><textarea id="rt" rows="5"></textarea><div class="row"><button class="btn" id="rgo">Geri yükle</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
-    document.getElementById('rgo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rt').value.trim()))));if(!o||!o.start||!o.days)throw 0;S={name:String(o.name||'').slice(0,30),start:String(o.start),days:o.days,len:Math.max(40,Math.min(4000,+o.len||40))};save();closeModal();view=today();render();toast(nm('Fidanlığın geri geldi {ad}!'),3,0)}catch(e){toast('Bu kod okunamadı. Kodun tamamını kopyaladığından emin ol.')}}};
+    document.getElementById('rgo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rt').value.trim()))));if(!o||!o.start||!o.days)throw 0;S={name:String(o.name||'').slice(0,30),start:String(o.start),days:o.days,len:Math.max(40,Math.min(4000,+o.len||40))};if(o.nafOn)S.nafOn=true;save();closeModal();view=today();render();toast(nm('Fidanlığın geri geldi {ad}!'),3,0)}catch(e){toast('Bu kod okunamadı. Kodun tamamını kopyaladığından emin ol.')}}};
   const shb=document.getElementById('shrink');if(shb)shb.onclick=askShrink;
   document.getElementById('new').onclick=()=>{modal(`<h3>Yeni kamp başlatılsın mı?</h3><p>Şu anki fidanlığındaki bütün işaretlemeler silinir. İstersen önce yedek kodunu kopyala.</p><div class="row"><button class="btn" id="ngo">Evet, yeni kamp</button><button class="btn ghost" data-close>Vazgeç</button></div>`);
     document.getElementById('ngo').onclick=()=>{S={name:S.name,start:today(),days:{}};save();closeModal();gc('yeni-kamp','Yeni kamp başlatıldı',1);view=today();render();toast(nm('Yeni fidanlığın hazır {ad}. Bismillah!'),1,0)}};
   }
+  const nfo=document.getElementById('nafOn');if(nfo)nfo.onclick=()=>{S.nafOn=!S.nafOn;if(!S.nafOn)delete S.nafOn;save();renderAyarlar();renderBugun();toast(S.nafOn?'Nafile namazlar açıldı. Bugün sayfasında Kuşluk, Evvâbîn ve Teheccüd görünür.':'Nafile namazlar kapatıldı.')};
   arUI();document.getElementById('az').onclick=()=>setAr(arSize-3);document.getElementById('aZ').onclick=()=>setAr(arSize+3);
   const nameIn=document.getElementById('cfName');if(S&&S.name)nameIn.value=S.name;
   document.getElementById('cf').addEventListener('submit',sendContact);
